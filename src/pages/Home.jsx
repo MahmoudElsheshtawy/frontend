@@ -11,18 +11,27 @@ import FAQ from "../components/FAQ";
 import ParentCorner from "../components/Parentcorner";
 import Stories from "../components/Stories";
 import Discover from "../components/Discover";
+import TeachingSystem from "../components/TeachingSystem";
+import JourneySection from "../components/JourneySection";
+import WhyUs from "../components/WhyUs";
+import Testimonials from "../components/Testimonials";
 
 const Home = () => {
   return (
     <div className="shadow-2xl">
       <Hero />
+      <TeachingSystem />
+        <JourneySection />
       <Tracks />
-      <ParentCorner />
-      <Stories/>
-      <Discover/>
+      {/* <ParentCorner /> */}
+      <WhyUs/>
+      <Testimonials/>
+    
+      {/* <Stories/> */}
+      {/* <Discover/> */}
 
       {/* <ScreenTime/> */}
-      <Pricing/>
+      {/* <Pricing/> */}
       <FAQ/>
    
     </div>
