@@ -1,15 +1,22 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Values from "./Values";
 import {
-  Gamepad2,
-  BarChart3,
-  Palette,
   Clock3,
   CalendarDays,
   Users,
+  X,
+  Check,
+  GraduationCap,
+  Compass,
+  Sparkles,
+  Info,
+  MessageCircle,
+  Heart,
 } from "lucide-react";
+import { assets } from "../assets/frontend_assets/assets";
 
 const EASE = [0.25, 0.1, 0.25, 1];
 
@@ -22,55 +29,61 @@ const C = {
 };
 
 const FONT = "'Cairo', sans-serif";
+const WHATSAPP = "https://wa.me/201121360736"; // واتساب الأكاديمية
+const COURSE_LABELS = ["الكورس الأول", "الكورس الثاني", "الكورس الثالث"];
 
 /* ==============================
    COURSE LOGOS
 ================================ */
 
+/* لوجو كامل على مربع (Scratch / Python): الخلفية والاسم جوه الـ SVG نفسه */
 const PythonIcon = () => (
-  <svg viewBox="0 0 64 64" className="h-9 w-9 sm:h-10 sm:w-10">
-    <path
-      fill="#3776AB"
-      d="M32 5C17 5 18 12 18 18v7h15v3H12C5 28 4 36 4 42s4 11 11 11h7v-9c0-6 5-10 11-10h12c6 0 10-4 10-10V17C55 8 45 5 32 5Z"
-    />
-    <circle cx="26" cy="14" r="3" fill="white" />
-    <path
-      fill="#FFD43B"
-      d="M32 59c15 0 14-7 14-13v-7H31v-3h21c7 0 8-8 8-14s-4-11-11-11h-7v9c0 6-5 10-11 10H19c-6 0-10 4-10 10v7c0 9 10 12 23 12Z"
-    />
-    <circle cx="38" cy="50" r="3" fill="white" />
+  <svg viewBox="0 0 64 64" className="h-full w-full" role="img" aria-label="Python">
+    <defs>
+      <linearGradient id="pyBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#5B3AA8" />
+        <stop offset="1" stopColor="#2D1469" />
+      </linearGradient>
+    </defs>
+    <rect width="64" height="64" fill="url(#pyBg)" />
+    <g transform="translate(15.5 7) scale(0.54)">
+      <path
+        fill="#3C8DD9"
+        d="M32 5C17 5 18 12 18 18v7h15v3H12C5 28 4 36 4 42s4 11 11 11h7v-9c0-6 5-10 11-10h12c6 0 10-4 10-10V17C55 8 45 5 32 5Z"
+      />
+      <circle cx="26" cy="14" r="3" fill="white" />
+      <path
+        fill="#FFD43B"
+        d="M32 59c15 0 14-7 14-13v-7H31v-3h21c7 0 8-8 8-14s-4-11-11-11h-7v9c0 6-5 10-11 10H19c-6 0-10 4-10 10v7c0 9 10 12 23 12Z"
+      />
+      <circle cx="38" cy="50" r="3" fill="white" />
+    </g>
+    <text
+      x="32"
+      y="55.5"
+      textAnchor="middle"
+      fontSize="9.5"
+      fontWeight="800"
+      fill="#FFFFFF"
+      fontFamily="Cairo, Arial, sans-serif"
+    >
+      Python
+    </text>
   </svg>
 );
 
+/* لوجو سكراتش: صورة القطة الأصلية (حطها في public/scratch-cat.png) */
+// const scratcht = "/scratcht.png";
+
 const ScratchIcon = () => (
-  <svg viewBox="0 0 64 64" className="h-9 w-9 sm:h-10 sm:w-10">
-    {/* block 1 */}
-    <path
-      d="M8 8h26a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-2 3h-4l-2-3H8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z"
-      fill="#FFAB19"
-      stroke="#CF8B17"
-      strokeWidth="1.5"
+  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#8A5CF5] to-[#4B2D8F]">
+    <img
+      src={assets.scratchtt}
+      alt="Scratch"
+      draggable={false}
+      className="h-[82%] w-[82%] object-contain"
     />
-    <circle cx="13" cy="15.5" r="2.5" fill="white" opacity=".9" />
-    <rect x="19" y="13.5" width="12" height="4" rx="2" fill="white" opacity=".9" />
-    {/* block 2 */}
-    <path
-      d="M22 29h30a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-2 3h-4l-2-3h-14a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z"
-      fill="#4C97FF"
-      stroke="#3373CC"
-      strokeWidth="1.5"
-    />
-    <circle cx="28" cy="36.5" r="2.5" fill="white" opacity=".9" />
-    <rect x="34" y="34.5" width="15" height="4" rx="2" fill="white" opacity=".9" />
-    {/* block 3 */}
-    <path
-      d="M8 50h26a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3Z"
-      fill="#9966FF"
-      stroke="#774DCB"
-      strokeWidth="1.5"
-    />
-    <rect x="12" y="53" width="18" height="3" rx="1.5" fill="white" opacity=".9" />
-  </svg>
+  </div>
 );
 
 const HtmlIcon = () => (
@@ -93,6 +106,41 @@ const FlutterIcon = () => (
   </svg>
 );
 
+const GameIcon = () => (
+  <svg viewBox="0 0 64 64" className="h-9 w-9 sm:h-10 sm:w-10" role="img" aria-label="Game Development">
+    <rect x="4" y="16" width="56" height="32" rx="16" fill="#7545D5" />
+    <rect x="13" y="29" width="14" height="4" rx="2" fill="#FFFFFF" />
+    <rect x="18" y="24" width="4" height="14" rx="2" fill="#FFFFFF" />
+    <circle cx="42" cy="28" r="3" fill="#FFFFFF" />
+    <circle cx="49" cy="34" r="3" fill="#FFFFFF" />
+  </svg>
+);
+
+const DataIcon = () => (
+  <svg viewBox="0 0 64 64" className="h-9 w-9 sm:h-10 sm:w-10" role="img" aria-label="Data Analysis">
+    <rect x="9" y="30" width="12" height="22" rx="3" fill="#25A765" />
+    <rect x="26" y="18" width="12" height="34" rx="3" fill="#3CCB86" />
+    <rect x="43" y="8" width="12" height="44" rx="3" fill="#178A52" />
+    <rect x="5" y="54" width="54" height="3.5" rx="1.75" fill="#BFE3CF" />
+  </svg>
+);
+
+const ArtIcon = () => (
+  <svg viewBox="0 0 64 64" className="h-9 w-9 sm:h-10 sm:w-10" role="img" aria-label="Digital Art">
+    <path
+      d="M32 6C17 6 6 16.5 6 30c0 12 9.5 22 22 22 4 0 5.5-2.5 5.5-5 0-3-2.5-4-2.5-7s2.5-5 6-5h7C53 35 58 31 58 25 58 14 46 6 32 6Z"
+      fill="#FFE3F0"
+      stroke="#E64B9A"
+      strokeWidth="2.5"
+      strokeLinejoin="round"
+    />
+    <circle cx="20" cy="29" r="4.2" fill="#E64B9A" />
+    <circle cx="30" cy="17.5" r="4.2" fill="#FFB020" />
+    <circle cx="44" cy="18.5" r="4.2" fill="#4C97FF" />
+    <circle cx="49" cy="30" r="4.2" fill="#25A765" />
+  </svg>
+);
+
 /* ==============================
    COURSE DATA
 ================================ */
@@ -109,8 +157,46 @@ const FOUNDATION = [
     sessions: "12 حصة",
     price: "4,332",
     unit: "جنيه / الكورس",
+    details: {
+      intro:
+        "كورس متكامل يُعرّف طفلك بعالم البرمجة عن طريق Scratch بأسلوب بسيط وتفاعلي يعتمد على التلعيب (Gamification)، فيصنع أكثر من 24 مشروعًا وألعابه الخاصة وينمو بإبداع وثقة.",
+      learns: [
+        "أساسيات البرمجة باستخدام Scratch",
+        "التعرف على الكمبيوتر وطرق التعامل معه",
+        "Debugging وحل المشكلات البرمجية",
+        "تصميم الألعاب والقصص التفاعلية",
+        "مهارات البحث والتفكير وحل المشكلات",
+        "اكتشاف قيم تربوية من خلال قصص الأنبياء",
+      ],
+      extras: [
+        "تعلم عملي وتطبيقي",
+        "أسلوب ممتع قائم على التلعيب",
+        "يبني الثقة والاستقلالية",
+        "أكثر من 24 مشروعًا من تنفيذ الطالب",
+      ],
+      story: {
+        title: "البرمجة بقصص الأنبياء والصحابة",
+        intro:
+          "نُقدّم للطفل تعلّم البرمجة من خلال رحلة تربط بين الأساسيات البرمجية والقيم والمعاني العظيمة في قصص الأنبياء، بأسلوب عملي وتفاعلي مناسب لعمره.",
+        rows: [
+          {
+            tag: "60 دقيقة",
+            text: "يتعلّم الطفل **أساسيات برمجية** من خلال أنشطة ومشاريع تطبيقية.",
+          },
+          {
+            tag: "آخر 15 دقيقة",
+            text: "نحكي **قصة** من قصص الأنبياء بطريقة تفاعلية ملهمة ونربطها بحياة الطفل.",
+          },
+          {
+            tag: "مثال",
+            text: "**قصة سيدنا أيوب عليه السلام:** نتعلّم الصبر، ونطبّقه بمهمة عملية — الطفل يزرع نبتة ويرعاها ويراقب نموها، فيتعلّم الصبر والمسؤولية والرحمة.",
+          },
+        ],
+      },
+      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
+    },
     icon: <ScratchIcon />,
-    tile: "linear-gradient(135deg,#FFF3DC,#FFD58A)",
+    fullTile: true,
   },
   {
     id: 2,
@@ -118,13 +204,39 @@ const FOUNDATION = [
     english: "Python",
     description:
       "مسار متكامل لتعليم البرمجة بلغة Python من الأساسيات للمفاهيم المتقدمة.",
-    age: "12 - 16 سنة",
+    age: "12 - 15 سنة",
     duration: "6 شهور (كورسين)",
     sessions: "24 حصة",
     price: "5,205",
     unit: "جنيه / المسار",
+    details: {
+      intro:
+        "رحلة عملية وتفاعلية يبدأ فيها الطالب من أساسيات Python ويتطور خطوة بخطوة حتى المفاهيم المتقدمة، مع تنمية التفكير المنطقي وحل المشكلات والتحليل.",
+      learns: [
+        "التفكير المنطقي",
+        "حل المشكلات",
+        "مهارات التحليل",
+        "إتقان لغة Python",
+        "خبرة عملية للمسابقات البرمجية",
+      ],
+      modules: [
+        {
+          name: "Python Basics",
+          text: "أساسيات Python — 3 شهور.",
+        },
+        {
+          name: "Advanced Python",
+          text: "التطبيقات والمشروعات والمفاهيم المتقدمة — 3 شهور.",
+        },
+      ],
+      extras: [
+        "مسابقة خاصة بين طلاب الأكاديمية بجوائز",
+        "تدريب مكثف على أجواء المسابقات العالمية مثل ICPC",
+      ],
+      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
+    },
     icon: <PythonIcon />,
-    tile: "linear-gradient(135deg,#4B2D8F,#2D1469)",
+    fullTile: true,
   },
 ];
 
@@ -139,6 +251,31 @@ const SPECIALIZED = [
     sessions: "12 حصة/كورس",
     price: "5,997",
     unit: "جنيه / الكورس",
+    details: {
+      intro:
+        "مسار تدريبي عملي يعلّم الطالب تطوير مواقع ويب حديثة من الأساسيات حتى بناء مواقع احترافية باستخدام أحدث التقنيات (Frameworks) — ومن أول يوم بيبني مواقع بإيده.",
+      learns: [
+        "تطبيق عملي من أول يوم",
+        "أكثر من 24 مشروعًا في كل كورس",
+        "بناء مواقع حقيقية ومتنوعة",
+        "تنمية التفكير المنطقي وحل المشكلات",
+      ],
+      modules: [
+        {
+          name: "HTML & CSS",
+          text: "بناء مواقع وتعلم أساسيات تصميم وتنسيق صفحات الويب.",
+        },
+        {
+          name: "HTML, CSS & JavaScript",
+          text: "إضافة التفاعل والحركة وبناء مشاريع ديناميكية.",
+        },
+        {
+          name: "Frameworks",
+          text: "تطوير مواقع متقدمة بأطر حديثة مثل React.",
+        },
+      ],
+      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
+    },
     icon: <HtmlIcon />,
   },
   {
@@ -151,7 +288,32 @@ const SPECIALIZED = [
     sessions: "12 حصة/كورس",
     price: "5,997",
     unit: "جنيه / كل 3 شهور",
-    icon: <Gamepad2 size={34} strokeWidth={2} color="#7545D5" />,
+    details: {
+      intro:
+        "مسار عملي يتدرّج بالطالب من بناء أولى ألعابه باستخدام Python و Godot، ثم تطوير ألعاب أكثر احترافية باستخدام Unity، مع التركيز على بناء مشاريع حقيقية.",
+      learns: [
+        "تنمية التفكير المنطقي وحل المشكلات والإبداع",
+        "تصميم وتطوير ألعاب بمستويات",
+        "أكثر من 24 مشروعًا في المسار",
+        "بناء ألعاب حقيقية من أول يوم",
+      ],
+      modules: [
+        {
+          name: "Python + Godot",
+          text: "بناء ألعاب 2D و 3D بسيطة وتصميم الشخصيات والمراحل.",
+        },
+        {
+          name: "Unity",
+          text: "تطوير ألعاب احترافية وإنتاج لعبة متكاملة قابلة للنشر.",
+        },
+      ],
+      extras: [
+        "Portfolio يضم ألعاب الطالب ومشاريعه",
+        "إتقان أدوات احترافية: Python · Godot · Unity",
+      ],
+      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
+    },
+    icon: <GameIcon />,
   },
   {
     id: 5,
@@ -163,6 +325,31 @@ const SPECIALIZED = [
     sessions: "12 حصة/كورس",
     price: "5,997",
     unit: "جنيه / كل 3 شهور",
+    details: {
+      intro:
+        "مسار متكامل لتعلم تطوير تطبيقات الموبايل، يبدأ ببناء تطبيقات حقيقية بسهولة وسرعة باستخدام FlutterFlow، ثم التعمق في تطبيقات احترافية باستخدام Dart و Flutter.",
+      learns: [
+        "بناء تطبيق حقيقي من أول يوم",
+        "التعلّم بالتطبيق والمشاريع العملية",
+        "تدرّج واضح من التصميم للتطوير الكامل",
+        "مخرجات حقيقية (تطبيقات جاهزة) للـ Portfolio",
+      ],
+      modules: [
+        {
+          name: "FlutterFlow",
+          text: "تصميم وتطوير تطبيقات احترافية بدون كود.",
+        },
+        {
+          name: "Flutter & Dart",
+          text: "تطوير تطبيقات احترافية باستخدام الكود.",
+        },
+      ],
+      extras: [
+        "بناء تطبيقين متكاملين",
+        "Portfolio قوي يعرض مشاريع الطالب",
+      ],
+      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
+    },
     icon: <FlutterIcon />,
   },
   {
@@ -175,7 +362,34 @@ const SPECIALIZED = [
     sessions: "12 حصة/كورس",
     price: "5,997",
     unit: "جنيه / كل 3 شهور",
-    icon: <BarChart3 size={34} strokeWidth={2} color="#25A765" />,
+    details: {
+      intro:
+        "مسار عملي يُعدّ الطالب ليصبح محلل بيانات (Data Analyst) قادرًا على جمع البيانات وتحليلها واكتشاف الأنماط واستخراج رؤى وتوصيات، مع مدخل تطبيقي لعالم الذكاء الاصطناعي (AI).",
+      learns: [
+        "التعامل مع البيانات وتنظيمها",
+        "تحليل البيانات واكتشاف الأنماط",
+        "طرح الأسئلة الصحيحة لاستخلاص معلومات",
+        "تحويل النتائج لتوصيات عملية",
+        "مدخل لتطبيقات الذكاء الاصطناعي",
+        "عرض النتائج بشكل احترافي",
+      ],
+      modules: [
+        {
+          name: "Data Analysis Fundamentals",
+          text: "أساسيات تحليل البيانات — Excel/Sheets · SQL · Python.",
+        },
+        {
+          name: "Advanced Analysis & AI Intro",
+          text: "تحليل متقدم بـ Python ولوحات تفاعلية ومدخل للـ AI.",
+        },
+      ],
+      extras: [
+        "Portfolio يضم مشاريع وتقارير احترافية",
+        "استخراج رؤى وتوصيات من البيانات",
+      ],
+      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
+    },
+    icon: <DataIcon />,
   },
   {
     id: 7,
@@ -187,7 +401,25 @@ const SPECIALIZED = [
     sessions: "12 حصة",
     price: "5,997",
     unit: "جنيه / الكورس",
-    icon: <Palette size={34} strokeWidth={2} color="#E64B9A" />,
+    details: {
+      intro:
+        "رحلة إبداعية تجمع بين الفن والقيم، يتعلّم فيها الطالب مهارات الرسم الرقمي الحديثة من خلال قصص ملهمة لصحابة رسول الله ﷺ، ويحوّل دروسهم وقيمهم إلى أعمال فنية إبداعية.",
+      learns: [
+        "أساسيات الرسم الرقمي واستخدام أدواته",
+        "التكوين الفني وبناء المشهد",
+        "الألوان والتظليل وإضاءة المشهد",
+        "تصميم مشاهد معبّرة عن القصة",
+        "تنمية الخيال والإبداع البصري",
+        "إخراج أعمال متكاملة (Posters · Scenes · Characters)",
+      ],
+      extras: [
+        "مثال: قصة الصحابي أبو هريرة رضي الله عنه",
+        "نحوّل رمزًا من القصة لرسمة رقمية خطوة بخطوة",
+      ],
+      note: "يتطلب تابلت للرسم أو Pen Tablet",
+      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
+    },
+    icon: <ArtIcon />,
   },
 ];
 
@@ -225,8 +457,8 @@ const Chip = ({ icon: Icon, children }) => (
   </span>
 );
 
-const CourseCard = ({ course, index }) => {
-  const { title, english, description, age, duration, sessions, price, unit, icon, tile } =
+const CourseCard = ({ course, index, onOpen }) => {
+  const { title, english, description, age, duration, sessions, price, unit, icon, fullTile } =
     course;
 
   return (
@@ -261,8 +493,9 @@ const CourseCard = ({ course, index }) => {
 
         {/* Icon tile */}
         <div
-          className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-2xl border border-[#F1ECF8] bg-white shadow-[0_5px_16px_rgba(45,20,105,0.10)] sm:h-[68px] sm:w-[68px]"
-          style={tile ? { background: tile } : undefined}
+          className={`flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-2xl shadow-[0_5px_16px_rgba(45,20,105,0.14)] sm:h-[68px] sm:w-[68px] ${
+            fullTile ? "" : "border border-[#F1ECF8] bg-white"
+          }`}
         >
           {icon}
         </div>
@@ -292,15 +525,315 @@ const CourseCard = ({ course, index }) => {
           {unit}
         </p>
 
-        <Link
-          to="/register"
+        <button
+          type="button"
+          onClick={() => onOpen(course)}
           className="flex h-8 shrink-0 items-center justify-center rounded-full px-4 text-[10px] font-bold text-white transition duration-300 hover:bg-[#4B2D8F] sm:h-9 sm:px-5 sm:text-xs"
           style={{ backgroundColor: C.purple }}
         >
           اعرف المزيد
-        </Link>
+        </button>
       </div>
     </motion.article>
+  );
+};
+
+/* ==============================
+   COURSE DETAILS MODAL
+================================ */
+
+const SectionTitle = ({ icon: Icon, children }) => (
+  <div className="mb-3.5 flex items-center gap-3">
+    <span
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
+      style={{ backgroundColor: "#F5F1FB", color: C.purple }}
+    >
+      <Icon size={19} strokeWidth={2.2} />
+    </span>
+    <h4 className="text-base font-extrabold sm:text-[17px]" style={{ color: C.purple }}>
+      {children}
+    </h4>
+  </div>
+);
+
+/* نص فيه **كلمة مميزة** بتتحول لخط عريض */
+const Rich = ({ text }) =>
+  text.split("**").map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-black" style={{ color: C.purple }}>
+        {part}
+      </strong>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    )
+  );
+
+const MetaChip = ({ icon: Icon, children }) => (
+  <span className="flex items-center gap-1.5 rounded-full bg-[#F5F1FB] px-3.5 py-2 text-[13px] font-bold text-[#3B3552]">
+    <Icon size={14} />
+    {children}
+  </span>
+);
+
+const CourseModal = ({ course, onClose }) => {
+  const closeRef = useRef(null);
+  const { title, english, description, age, duration, sessions, price, unit, icon, fullTile, details } =
+    course;
+
+  // قفل سكرول الصفحة + إغلاق بزر Esc
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    closeRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <motion.div
+      dir="rtl"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      style={{ fontFamily: FONT }}
+      className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+    >
+      {/* الخلفية */}
+      <div
+        onClick={onClose}
+        className="absolute inset-0 bg-[#1D1433]/60 backdrop-blur-[2px]"
+      />
+
+      {/* النافذة */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 30 }}
+        transition={{ duration: 0.35, ease: EASE }}
+        className="relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl sm:max-h-[88vh] sm:max-w-[680px] sm:rounded-[28px]"
+      >
+        {/* الرأس */}
+        <div
+          className="relative flex items-center gap-4 px-5 py-5 sm:px-7"
+          style={{ background: "linear-gradient(135deg, #2F1569 0%, #48298C 100%)" }}
+        >
+          <div
+            className={`flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/20 shadow-[0_5px_16px_rgba(0,0,0,0.2)] sm:h-[66px] sm:w-[66px] ${
+              fullTile ? "" : "bg-white"
+            }`}
+          >
+            {icon}
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <span
+              dir="ltr"
+              className="block text-start text-[11px] font-bold text-[#F5B82E] sm:text-xs"
+            >
+              {english}
+            </span>
+            <h3 className="mt-0.5 text-lg font-black leading-[1.6] text-white sm:text-xl">
+              {title}
+            </h3>
+          </div>
+
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="إغلاق"
+            className="grid h-10 w-10 shrink-0 place-items-center self-start rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-white/20"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        {/* المحتوى */}
+        <div className="flex-1 space-y-7 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6">
+          <p className="text-sm font-medium leading-[2.15] text-[#3B3552] sm:text-[15px]">
+            {details?.intro || description}
+          </p>
+
+          {/* معلومات سريعة */}
+          <div className="flex flex-wrap items-center gap-2">
+            <MetaChip icon={Users}>{age}</MetaChip>
+            <MetaChip icon={CalendarDays}>{duration}</MetaChip>
+            <MetaChip icon={Clock3}>{sessions}</MetaChip>
+          </div>
+
+          <div
+            className="flex items-baseline gap-2 rounded-2xl px-5 py-4"
+            style={{ backgroundColor: "#FFF8E6" }}
+          >
+            <strong className="text-2xl font-black" style={{ color: C.gold }}>
+              {price}
+            </strong>
+            <span className="text-sm font-bold text-[#6B5A2A]">{unit}</span>
+          </div>
+
+          {/* ماذا يتعلّم طفلك */}
+          {details?.learns && (
+            <div>
+              <SectionTitle icon={GraduationCap}>ماذا يتعلّم طفلك؟</SectionTitle>
+              <ul className="grid gap-2.5 sm:grid-cols-2">
+                {details.learns.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 rounded-xl bg-[#F8F5FD] p-3 text-sm font-semibold leading-[1.9] text-[#2B2540]"
+                  >
+                    <span
+                      className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full"
+                      style={{ backgroundColor: "#F5B82E", color: C.purple }}
+                    >
+                      <Check size={12} strokeWidth={3.5} />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* محتوى المسار */}
+          {details?.modules && (
+            <div>
+              <SectionTitle icon={Compass}>محتوى المسار</SectionTitle>
+              <div className="space-y-3">
+                {details.modules.map((m, i) => (
+                  <div
+                    key={m.name}
+                    className="flex items-start gap-3.5 rounded-2xl border border-[#EDE6F8] p-4"
+                  >
+                    <span
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-base font-black"
+                      style={{ backgroundColor: C.purple, color: "#F5B82E" }}
+                    >
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-extrabold" style={{ color: C.gold }}>
+                        {COURSE_LABELS[i]}
+                      </span>
+                      <h5
+                        dir="ltr"
+                        className="text-start text-base font-extrabold leading-[1.6]"
+                        style={{ color: C.purple }}
+                      >
+                        {m.name}
+                      </h5>
+                      <p className="mt-1 text-sm font-medium leading-[1.95] text-[#4A4560]">
+                        {m.text}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* مميزات إضافية */}
+          {details?.extras && (
+            <div>
+              <SectionTitle icon={Sparkles}>مميزات إضافية</SectionTitle>
+              <ul className="space-y-2">
+                {details.extras.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-semibold leading-[1.9] text-[#2B2540]"
+                  >
+                    <span
+                      className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: C.gold }}
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* قصص الأنبياء */}
+          {details?.story && (
+            <div>
+              <SectionTitle icon={Heart}>{details.story.title}</SectionTitle>
+              <p className="mb-4 text-sm font-medium leading-[2.1] text-[#3B3552]">
+                {details.story.intro}
+              </p>
+
+              <div className="rounded-2xl border border-[#E4DAF5] bg-[#F5F1FB] p-3 sm:p-4">
+                {details.story.rows.map((row, i) => (
+                  <div
+                    key={row.tag}
+                    className={`flex flex-col gap-2.5 px-2 py-3.5 sm:flex-row sm:items-start sm:gap-4 ${
+                      i > 0 ? "border-t border-dashed border-[#D2C3EE]" : ""
+                    }`}
+                  >
+                    <span
+                      className="w-fit shrink-0 rounded-lg px-3 py-1.5 text-center text-[13px] font-black sm:w-[116px]"
+                      style={{ backgroundColor: "#F5B82E", color: C.purple }}
+                    >
+                      {row.tag}
+                    </span>
+                    <p className="text-sm font-medium leading-[2] text-[#3B3552]">
+                      <Rich text={row.text} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ملاحظة */}
+          {details?.note && (
+            <div className="flex items-start gap-2.5 rounded-2xl bg-[#F5F1FB] p-4 text-sm font-bold leading-[1.9] text-[#3B3552]">
+              <Info size={18} className="mt-0.5 shrink-0" style={{ color: C.purple }} />
+              {details.note}
+            </div>
+          )}
+        </div>
+
+        {/* الأزرار (ثابتة تحت) */}
+        <div className="border-t border-[#EDE6F8] bg-white px-5 py-4 sm:px-7">
+          <div className="flex flex-col gap-2.5 sm:flex-row">
+            <Link
+              to="/register"
+              onClick={onClose}
+              className="inline-flex h-12 flex-1 items-center justify-center rounded-full text-sm font-black transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+              style={{ backgroundColor: "#F5B82E", color: C.purple }}
+            >
+              احجز حصة تجريبية
+            </Link>
+
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 text-sm font-black transition duration-300 hover:-translate-y-0.5 hover:bg-[#F5F1FB]"
+              style={{ borderColor: C.purple, color: C.purple }}
+            >
+              <MessageCircle size={18} strokeWidth={2.2} />
+              استفسر على الواتساب
+            </a>
+          </div>
+
+          {details?.footnote && (
+            <p className="mt-3 text-center text-xs font-semibold text-[#6B6880] sm:text-[13px]">
+              {details.footnote}
+            </p>
+          )}
+        </div>
+      </motion.div>
+    </motion.div>,
+    document.body
   );
 };
 
@@ -309,12 +842,16 @@ const CourseCard = ({ course, index }) => {
 ================================ */
 
 const Tracks = () => {
+  const [selected, setSelected] = useState(null);
+  const closeModal = React.useCallback(() => setSelected(null), []);
+
   return (
     <>
     <section
+      id="courses"
       dir="rtl"
       style={{ fontFamily: FONT }}
-      className="w-full overflow-hidden bg-white py-12 sm:py-16 lg:py-20"
+      className="w-full scroll-mt-20 overflow-hidden bg-white py-12 sm:py-16 lg:py-20"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
@@ -361,7 +898,7 @@ const Tracks = () => {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
             {FOUNDATION.map((course, index) => (
-              <CourseCard key={course.id} course={course} index={index} />
+              <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
             ))}
           </div>
         </div>
@@ -372,12 +909,18 @@ const Tracks = () => {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {SPECIALIZED.map((course, index) => (
-              <CourseCard key={course.id} course={course} index={index} />
+              <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
             ))}
           </div>
         </div>
       </div>
     </section>
+
+    <AnimatePresence>
+      {selected && (
+        <CourseModal key={selected.id} course={selected} onClose={closeModal} />
+      )}
+    </AnimatePresence>
 
     <Values />
     </>

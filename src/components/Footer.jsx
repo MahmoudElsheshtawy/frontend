@@ -119,7 +119,7 @@ const FallbackLogo = () => (
 
 const Logo = () => {
   const [failed, setFailed] = useState(false);
-  const src = assets?.logoooooooooo;
+  const src = assets?.logowhite;
 
   if (!src || failed) return <FallbackLogo />;
 

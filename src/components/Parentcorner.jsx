@@ -2,40 +2,36 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  BookOpen,
   CalendarDays,
   Check,
   ChevronLeft,
   ClipboardCheck,
   Hourglass,
   Sprout,
-  Star,
   X,
-  Sparkles,
 } from "lucide-react";
- 
-/* ---------- Palette (matches the site: green + cream) ---------- */
+
+/* ---------- نفس لوحة ألوان باقي الصفحة (بنفسجي + ذهبي) ---------- */
 const C = {
-  cream: "#FBF6EA",
-  paper: "#FFFDF7",
-  green: "#4F8A3C",
-  greenDeep: "#2F5D2A",
-  greenSoft: "#EAF3E3",
-  gold: "#E9B949",
-  amber: "#E8892B",
-  amberSoft: "#FCF0E1",
-  ink: "#3B3226",
-  muted: "#7A6A55",
-  line: "#B9D3A8",
+  purple: "#2D1469",
+  purpleLight: "#4B2D8F",
+  gold: "#E3A008",
+  goldBright: "#F6BC3B",
+  goldSoft: "#FDF3D8",
+  lavender: "#F3EFFC",
+  tile: "#EAE3FB",
+  border: "#E8E1F8",
+  text: "#6B6880",
 };
- 
+const FONT = "'Cairo', system-ui, sans-serif";
+
 /* ---------- Content ---------- */
 const ITEMS = [
   {
     id: "choose-course",
     title: "كيف أختار الكورس المناسب؟",
     icon: ClipboardCheck,
-    tone: "green",
+    tone: "purple",
     intro: "كل طفل له طريقه، والمهم نبدأ من اللي بيحبه.",
     points: [
       "ابدأ بسؤال بسيط: طفلك بيحب إيه؟ الألعاب، الحكايات، الاختراعات، ولا التصميم؟",
@@ -48,7 +44,7 @@ const ITEMS = [
     id: "start-age",
     title: "متى يبدأ طفلي؟",
     icon: CalendarDays,
-    tone: "green",
+    tone: "purple",
     intro: "عهد أكاديمي لأطفال من ٥ إلى ١٧ سنة، والرحلة بتختلف حسب العمر والخبرة.",
     points: [
       "كل رحلة تعليمية مكتوب فيها العمر المناسب، فتقدر تعرف قبل ما تشترك.",
@@ -60,7 +56,7 @@ const ITEMS = [
     id: "motivate",
     title: "كيف أحفّزه على التعلم؟",
     icon: Sprout,
-    tone: "green",
+    tone: "purple",
     intro: "الطفل بيتحمس لما يحس إنه بطل الحكاية.",
     points: [
       "الحكايات جزء من التعلم: بعد قصة نوح عليه السلام مثلًا، يظهر له تحدٍّ يحوّلها لفكرة لعبة.",
@@ -73,7 +69,7 @@ const ITEMS = [
     id: "screen-time",
     title: "توازن وقت الشاشة؟",
     icon: Hourglass,
-    tone: "amber",
+    tone: "gold",
     intro: "فيه فرق بين شاشة بنتفرج عليها، وشاشة بنصنع بيها.",
     points: [
       "في عهد الطفل مش بيتفرج على الحكاية، هو بيشارك فيها ويصنع لعبته ومشروعه بنفسه.",
@@ -82,18 +78,18 @@ const ITEMS = [
     ],
   },
 ];
- 
+
 const TONES = {
-  green: { fg: C.green, bg: C.greenSoft },
-  amber: { fg: C.amber, bg: C.amberSoft },
+  purple: { fg: C.purpleLight, bg: C.tile },
+  gold: { fg: C.gold, bg: C.goldSoft },
 };
- 
-/* ---------- Portal modal (بزر إغلاق فقط) ---------- */
+
+/* ---------- Portal modal ---------- */
 function InfoPortal({ item, onClose, reduce }) {
   const closeRef = useRef(null);
   const tone = TONES[item.tone];
   const Icon = item.icon;
- 
+
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
@@ -105,11 +101,12 @@ function InfoPortal({ item, onClose, reduce }) {
       document.body.style.overflow = prevOverflow;
     };
   }, [onClose]);
- 
+
   return createPortal(
     <motion.div
       dir="rtl"
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-[#2B2418]/50 p-0 backdrop-blur-xs sm:items-center sm:p-6"
+      style={{ fontFamily: FONT, backgroundColor: "rgba(45,20,105,0.55)" }}
+      className="fixed inset-0 z-[100] flex items-end justify-center p-0 backdrop-blur-xs sm:items-center sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -120,29 +117,33 @@ function InfoPortal({ item, onClose, reduce }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={`pc-title-${item.id}`}
-        className="relative w-full max-w-lg overflow-hidden rounded-t-[28px] bg-[#FFFDF7] shadow-2xl sm:rounded-[28px]"
+        className="relative w-full max-w-lg overflow-hidden rounded-t-[28px] bg-white shadow-2xl sm:rounded-[28px]"
         initial={reduce ? false : { opacity: 0, scale: 0.96, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 15 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
       >
-        {/* شريط تلوين علوي */}
-        <div className="h-2 w-full" style={{ backgroundColor: tone.fg }} />
- 
+        {/* شريط علوي بنفسجي */}
+        <div
+          className="h-2 w-full"
+          style={{ background: `linear-gradient(90deg, ${C.purple}, ${C.purpleLight})` }}
+        />
+
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="إغلاق"
-          className="absolute left-4 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3EEDC]/60 text-[#7A6A55] transition-colors hover:bg-[#F3EEDC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4F8A3C]"
+          style={{ backgroundColor: C.lavender, color: C.purple }}
+          className="absolute left-4 top-5 flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#EAE3FB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4B2D8F]"
         >
           <X className="h-5 w-5" aria-hidden />
         </button>
- 
+
         <div className="max-h-[80vh] overflow-y-auto px-6 pb-8 pt-7 sm:px-8">
           <div className="flex items-center gap-3">
             <span
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-xs"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
               style={{ backgroundColor: tone.bg, color: tone.fg }}
             >
               <Icon className="h-7 w-7" strokeWidth={1.8} aria-hidden />
@@ -150,43 +151,43 @@ function InfoPortal({ item, onClose, reduce }) {
             <h3
               id={`pc-title-${item.id}`}
               className="pl-10 text-xl font-extrabold leading-snug"
-              style={{ color: C.ink }}
+              style={{ color: C.purple }}
             >
               {item.title}
             </h3>
           </div>
- 
+
           <p
-            className="mt-4 rounded-2xl px-4 py-3.5 text-[15px] font-semibold leading-relaxed shadow-xs"
-            style={{ backgroundColor: tone.bg, color: C.greenDeep }}
+            className="mt-4 rounded-2xl px-4 py-3.5 text-[15px] font-semibold leading-relaxed"
+            style={{ backgroundColor: C.lavender, color: C.purple }}
           >
             {item.intro}
           </p>
- 
+
           <ul className="mt-5 space-y-3.5">
             {item.points.map((p) => (
               <li key={p} className="flex items-start gap-3">
                 <span
-                  className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full shadow-xs"
-                  style={{ backgroundColor: tone.fg }}
+                  className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                  style={{ backgroundColor: C.goldBright }}
                 >
-                  <Check className="h-3 w-3 text-white" strokeWidth={3} aria-hidden />
+                  <Check className="h-3 w-3" style={{ color: C.purple }} strokeWidth={3.5} aria-hidden />
                 </span>
-                <span className="text-[15px] leading-relaxed" style={{ color: C.ink }}>
+                <span className="text-[15px] font-medium leading-relaxed" style={{ color: C.text }}>
                   {p}
                 </span>
               </li>
             ))}
           </ul>
- 
-          {/* زر إغلاق فقط في الأسفل */}
+
           <div className="mt-8">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex w-full items-center justify-center rounded-2xl bg-[#F3EEDC]/70 py-3.5 text-[15px] font-bold text-[#3B3226] transition-colors hover:bg-[#EADBBE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F8A3C]"
+              style={{ backgroundColor: C.goldBright, color: C.purple }}
+              className="inline-flex w-full items-center justify-center rounded-full py-3.5 text-[15px] font-extrabold transition-colors hover:bg-[#E3A008] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B2D8F]"
             >
-              إغلاق القصة
+              إغلاق
             </button>
           </div>
         </div>
@@ -195,14 +196,14 @@ function InfoPortal({ item, onClose, reduce }) {
     document.body
   );
 }
- 
+
 /* ---------- Section ---------- */
 export default function ParentCorner({ onAction }) {
   const reduce = useReducedMotion();
   const [activeId, setActiveId] = useState(null);
   const triggerRef = useRef(null);
   const active = ITEMS.find((i) => i.id === activeId);
- 
+
   const open = (id, el) => {
     triggerRef.current = el;
     setActiveId(id);
@@ -211,57 +212,41 @@ export default function ParentCorner({ onAction }) {
     setActiveId(null);
     triggerRef.current?.focus?.();
   };
- 
+
   return (
-    <section dir="rtl" className="w-full px-4 py-12 sm:px-6">
-      {/* الديف المميز بتصميم فخم وإطار تزييني هادئ */}
-      <div
-        className="relative mx-auto max-w-5xl overflow-hidden rounded-[36px] border border-[#E5DAC0] px-5 py-12 shadow-xl shadow-[#3B3226]/5 sm:px-10 sm:py-16"
-        style={{ background: `linear-gradient(135deg, ${C.cream} 0%, #F5EEDD 50% , #EDE4CC 100%)` }}
-      >
-        {/* دوائر خلفية مضيئة لإعطاء طابع تفاعلي ودافئ */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full opacity-40 blur-3xl"
-          style={{ backgroundColor: C.greenSoft }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full opacity-30 blur-3xl"
-          style={{ backgroundColor: C.amberSoft }}
-        />
- 
-        {/* العنوان المميز */}
+    <section dir="rtl" style={{ fontFamily: FONT }} className="w-full bg-white px-4 py-12 sm:px-6 sm:py-16">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');`}</style>
+
+      <div className="mx-auto max-w-5xl">
+        {/* العنوان */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="relative mx-auto max-w-xl text-center"
+          className="mx-auto flex max-w-xl flex-col items-center gap-2 text-center sm:gap-3"
         >
-          {/* شارة علوية مميزة */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D5C5A1] bg-[#FFFDF7]/80 px-4 py-1.5 shadow-xs backdrop-blur-xs">
-            <Sparkles className="h-4 w-4 text-[#E8892B]" aria-hidden />
-            <span className="text-xs font-bold tracking-wide" style={{ color: C.greenDeep }}>
-              مساحة خاصة للآباء والأمهات
-            </span>
-          </div>
+          <span className="text-sm font-extrabold sm:text-base" style={{ color: C.gold }}>
+            مساحة خاصة للآباء والأمهات
+          </span>
 
-          <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl" style={{ color: C.ink }}>
-            ركن <span className="relative inline-block text-[#4F8A3C]">ولي الأمر</span>
+          <h2 className="text-3xl font-black leading-[1.6] sm:text-4xl lg:text-5xl">
+            <span style={{ color: C.purple }}>ركن</span>{" "}
+            <span style={{ color: C.gold }}>ولي الأمر</span>
           </h2>
-          
-          <p className="mt-3 text-base font-medium leading-relaxed sm:text-lg" style={{ color: C.muted }}>
+
+          <p className="text-[15px] font-semibold leading-[1.9] sm:text-base lg:text-lg" style={{ color: C.text }}>
             دليلك الشامل لدعم وتوجيه رحلة تعلّم طفلك في عالم البرمجة والابتكار بكل ثقة.
           </p>
         </motion.div>
- 
-        {/* الكروت (المحطات) */}
+
+        {/* الكروت */}
         <motion.ul
-          className="relative mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
+          transition={{ staggerChildren: reduce ? 0 : 0.08 }}
         >
           {ITEMS.map((item) => {
             const Icon = item.icon;
@@ -269,7 +254,6 @@ export default function ParentCorner({ onAction }) {
             return (
               <motion.li
                 key={item.id}
-                className="relative z-10"
                 variants={{
                   hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 15 },
                   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
@@ -279,25 +263,23 @@ export default function ParentCorner({ onAction }) {
                   type="button"
                   onClick={(e) => open(item.id, e.currentTarget)}
                   aria-haspopup="dialog"
-                  className="group flex h-full w-full flex-col items-center gap-4 rounded-3xl bg-[#FFFDF7] px-5 pb-6 pt-8 text-center shadow-[0_4px_20px_rgba(59,50,38,0.06)] ring-1 ring-[#E8E0CB] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(59,50,38,0.12)] hover:ring-[#4F8A3C]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F8A3C]"
+                  style={{ borderColor: C.border }}
+                  className="group flex h-full w-full flex-col items-center gap-4 rounded-3xl border bg-white px-5 pb-6 pt-7 text-center shadow-[0_14px_34px_-22px_rgba(75,45,143,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#7155B6] hover:shadow-[0_18px_36px_-18px_rgba(75,45,143,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B2D8F]"
                 >
                   <span
-                    className="flex h-16 w-16 items-center justify-center rounded-2xl shadow-xs transition-transform duration-300 group-hover:scale-105"
+                    className="flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105"
                     style={{ backgroundColor: tone.bg, color: tone.fg }}
                   >
-                    <Icon className="h-8 w-8" strokeWidth={1.7} aria-hidden />
+                    <Icon className="h-8 w-8" strokeWidth={1.8} aria-hidden />
                   </span>
-                  
-                  <span
-                    className="text-base font-extrabold leading-snug"
-                    style={{ color: C.ink }}
-                  >
+
+                  <span className="text-base font-extrabold leading-snug" style={{ color: C.purple }}>
                     {item.title}
                   </span>
- 
+
                   <span
-                    className="mt-auto inline-flex items-center gap-1 rounded-xl bg-[#F8F4EA] px-3 py-1.5 text-xs font-bold transition-colors group-hover:bg-[#EFE5CC]"
-                    style={{ color: tone.fg }}
+                    className="mt-auto inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold transition-colors group-hover:bg-[#EAE3FB]"
+                    style={{ backgroundColor: C.lavender, color: C.purpleLight }}
                   >
                     اقرأ الدليل
                     <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden />
@@ -307,25 +289,10 @@ export default function ParentCorner({ onAction }) {
             );
           })}
         </motion.ul>
- 
-        {/* النجمة الزخرفية في الأسفل */}
-        <div
-          aria-hidden
-          className="relative mt-8 hidden items-center justify-start sm:flex"
-        >
-          <Star className="h-5 w-5 animate-pulse" style={{ color: C.gold, fill: C.gold }} />
-        </div>
       </div>
- 
+
       <AnimatePresence>
-        {active && (
-          <InfoPortal
-            key={active.id}
-            item={active}
-            onClose={close}
-            reduce={reduce}
-          />
-        )}
+        {active && <InfoPortal key={active.id} item={active} onClose={close} reduce={reduce} />}
       </AnimatePresence>
     </section>
   );

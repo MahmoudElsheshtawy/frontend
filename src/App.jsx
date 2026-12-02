@@ -9,6 +9,7 @@ import LearningJourney from "./pages/LearningJourney";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ParentCorner from "./components/Parentcorner";
 
 const App = () => {
   return (
@@ -18,7 +19,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contect />} />
+        <Route path="/parents" element={<ParentCorner />} />
         <Route path="/LearningJourney" element={<LearningJourney />} />
         <Route path="/login" element={<Login />} />
       </Routes>

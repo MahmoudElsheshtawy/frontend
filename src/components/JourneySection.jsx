@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronsLeft, ChevronRight, Star, Palette, BarChart3, Gamepad2 } from "lucide-react";
+import { assets } from "../assets/frontend_assets/assets";
 
 const EASE = [0.25, 0.1, 0.25, 1];
 
@@ -18,56 +19,54 @@ const C = {
 const FONT = "'Cairo', system-ui, sans-serif";
 
 /* =====================================================
-   لوجوهات SVG مرسومة بالكود (بدون صور خارجية)
+   اللوجوهات
    ===================================================== */
 const PythonLogo = ({ className }) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} aria-hidden>
+    {/* الثعبان الأزرق */}
     <path
-      d="M16 3c-6 0-6 2.6-6 4.4V10h6.2v1H7.6C5 11 3 13 3 16.5s1.7 5.5 4 5.5h2v-3c0-2.2 1.9-4 4-4h6c1.7 0 3-1.4 3-3V7.4C22 5.5 20 3 16 3z"
-      fill="#3E8BD6"
+      fill="#3776AB"
+      d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09z"
     />
-    <circle cx="12.6" cy="6.6" r="1.1" fill="#fff" />
-    <g transform="rotate(180 16 16)">
-      <path
-        d="M16 3c-6 0-6 2.6-6 4.4V10h6.2v1H7.6C5 11 3 13 3 16.5s1.7 5.5 4 5.5h2v-3c0-2.2 1.9-4 4-4h6c1.7 0 3-1.4 3-3V7.4C22 5.5 20 3 16 3z"
-        fill="#FFC832"
-      />
-      <circle cx="12.6" cy="6.6" r="1.1" fill="#fff" />
-    </g>
+    {/* الثعبان الأصفر */}
+    <path
+      fill="#FFD43B"
+      d="M21.04 6.11l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"
+    />
   </svg>
 );
 
-const ScratchCat = ({ className }) => (
-  <svg viewBox="0 0 60 60" className={className} aria-hidden>
-    <polygon points="11,24 13,6 27,15" fill="#FFAB19" stroke="#CF8B17" strokeWidth="2" strokeLinejoin="round" />
-    <polygon points="49,24 47,6 33,15" fill="#FFAB19" stroke="#CF8B17" strokeWidth="2" strokeLinejoin="round" />
-    <ellipse cx="30" cy="31" rx="19" ry="16" fill="#FFAB19" stroke="#CF8B17" strokeWidth="2" />
-    <path d="M24 16l1 5M30 15v6M36 16l-1 5" stroke="#CF8B17" strokeWidth="2" strokeLinecap="round" />
-    <ellipse cx="30" cy="38" rx="10" ry="7" fill="#fff" />
-    <circle cx="22.5" cy="29" r="4.3" fill="#fff" stroke="#3A2A12" strokeWidth="1.2" />
-    <circle cx="37.5" cy="29" r="4.3" fill="#fff" stroke="#3A2A12" strokeWidth="1.2" />
-    <circle cx="23.3" cy="29.4" r="2" fill="#2B1B0A" />
-    <circle cx="36.7" cy="29.4" r="2" fill="#2B1B0A" />
-    <ellipse cx="30" cy="34.5" rx="2.3" ry="1.6" fill="#E0587A" />
-    <path d="M30 36v2.5M26.5 39.5c1.5 1.4 5.5 1.4 7 0" stroke="#3A2A12" strokeWidth="1.2" fill="none" strokeLinecap="round" />
-    <path d="M10 33l8 1.5M10 38l8-1M50 33l-8 1.5M50 38l-8-1" stroke="#3A2A12" strokeWidth="1" strokeLinecap="round" />
-  </svg>
+/* قطة سكراتش: صورتك الأصلية */
+const ScratchCat = ({ className = "" }) => (
+  <img
+    src={assets.scratchtt}
+    alt="Scratch"
+    draggable={false}
+    className={`object-contain ${className}`}
+  />
 );
 
 const Html5Logo = ({ className }) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden>
-    <polygon points="4,2 6.4,28.9 16,31.7 25.6,28.9 28,2" fill="#E44D26" />
-    <polygon points="16,29.4 23.8,27.2 25.9,4.4 16,4.4" fill="#F16529" />
-    <text x="16" y="21.5" textAnchor="middle" fontSize="15" fontWeight="900" fill="#fff" fontFamily="Cairo, sans-serif">5</text>
+  <svg viewBox="0 0 24 24" className={className} aria-hidden>
+    {/* الدرع */}
+    <path fill="#E34F26" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0z" />
+    <path fill="#EF652A" d="M12 22.1l6.94-1.92L20.4 1.9H12z" />
+    {/* رقم 5 */}
+    <path
+      fill="#fff"
+      d="M8.531 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"
+    />
   </svg>
 );
 
 const FlutterLogo = ({ className }) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden>
-    <polygon points="18,3 28,3 11,20 6,15" fill="#47C5FB" />
-    <polygon points="18,16 28,16 22,22 12,22" fill="#47C5FB" />
-    <polygon points="12,22 17,27 22,22" fill="#00569E" />
-    <polygon points="17,27 28,27 22,21.5 12,21.5" fill="#00B5F8" opacity="0.9" />
+  <svg viewBox="0 0 24 24" className={className} aria-hidden>
+    <path
+      fill="#47C5FB"
+      d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.372z"
+    />
+    {/* الظل الغامق عند الطية */}
+    <path fill="#00569E" d="M7.857 17.53l3.74 3.74 2.73-2.72z" />
   </svg>
 );
 
@@ -122,13 +121,21 @@ const StageOne = ({ className = "" }) => (
     transition={{ duration: 0.6, ease: EASE }}
     className={`relative flex flex-col items-center rounded-3xl bg-white px-4 pb-5 pt-5 shadow-[0_14px_34px_-18px_rgba(75,45,143,0.35)] xl:rounded-[28px] xl:px-0 xl:pt-[22px] ${className}`}
   >
-    {/* علامة النجمة */}
+    {/* علامة النجمة: الشكل بس هو اللي بيتدوّر، والنجمة متثبتة في نص الحاوية */}
     <span
       aria-hidden
-      style={{ backgroundColor: C.goldBright, transform: "rotate(45deg)" }}
-      className="absolute -right-3 top-3 flex h-11 w-11 items-center justify-center rounded-[14px] xl:-right-[22px] xl:top-[10px] xl:h-[62px] xl:w-[62px] xl:rounded-[18px]"
+      className="absolute -right-3 top-3 h-11 w-11 xl:-right-[22px] xl:top-[10px] xl:h-[62px] xl:w-[62px]"
     >
-      <Star className="h-4 w-4 -rotate-45 xl:h-5 xl:w-5" fill="currentColor" style={{ color: C.purple }} strokeWidth={0} />
+      <span
+        style={{ backgroundColor: C.goldBright, transform: "rotate(45deg)" }}
+        className="absolute inset-0 rounded-[14px] xl:rounded-[18px]"
+      />
+      <Star
+        className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 xl:h-5 xl:w-5"
+        fill="currentColor"
+        style={{ color: C.purple }}
+        strokeWidth={0}
+      />
     </span>
 
     {/* شارة المرحلة */}
@@ -149,8 +156,8 @@ const StageOne = ({ className = "" }) => (
           style={{ color: C.goldBright }}
           strokeWidth={3.2}
         />
-        <Tile name="Scratch" label="سكراتش">
-          <ScratchCat className="h-8 w-8 sm:h-9 sm:w-9 xl:h-[60px] xl:w-[60px]" />
+        <Tile label="سكراتش">
+          <ScratchCat className="h-10 w-10 sm:h-11 sm:w-11 xl:h-[70px] xl:w-[70px]" />
         </Tile>
       </div>
 

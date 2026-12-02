@@ -34,6 +34,8 @@ import changelogo from './changelogo.jpeg'
 import heeeroo from './heeeroo.png'
 import logoooooooooo from './logoooooooooo.png'
 import herooooo from './herooooo.jpg'
+import logowhite from './logowhite.png'
+import scratchtt from './scratchtt.png'
 
 
 
@@ -45,7 +47,9 @@ export const assets = {
     cart_icon,
     herooooo,
     ggggg,
-   logoooooooooo,
+    logowhite,
+    scratchtt,
+    logoooooooooo,
     dropdown_icon,
     exchange_icon,
     profile_icon,

@@ -6,7 +6,7 @@ import { assets } from "../assets/frontend_assets/assets";
 const FONT = "'Cairo', sans-serif";
 const NAV_HEIGHT = 72; // ارتفاع النافبار الثابت
 
-/* روابط الأقسام:
+/* روابط الأقسام (سكرول داخل الصفحة الرئيسية):
    ids   = أي id ممكن يكون على السكشن (بيجرب واحد واحد)
    match = نص من عنوان السكشن، بيدوّر بيه لو مفيش id شغال */
 const links = [
@@ -14,8 +14,10 @@ const links = [
   { name: "الكورسات", ids: ["courses"], match: "كورسات ومسارات طفلك" },
   { name: "ليه عهد", ids: ["whyUs", "why"], match: "عهد أكاديمي مختلفة" },
   { name: "آراء الأهالي", ids: ["testimonials"], match: "أولياء الأمور يقولون عنا" },
-  { name: "الأسئلة", ids: ["faq"], match: "إجابات على أهم أسئلتكم" },
 ];
+
+/* صفحات مستقلة (راوت) */
+const pageLinks = [{ name: "للآباء", to: "/parents" }];
 
 const Navbar = () => {
   const [showSidebar, setShowSidebar] = useState(false);
@@ -152,6 +154,20 @@ const Navbar = () => {
                 </button>
               </li>
             ))}
+
+            {pageLinks.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  onClick={scrollToTop}
+                  className={`${linkClass} ${
+                    pathname === item.to ? "!text-[#E3A008]" : ""
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
           </ul>
 
           {/* Actions */}
@@ -219,6 +235,24 @@ const Navbar = () => {
               >
                 {item.name}
               </button>
+            ))}
+
+            {pageLinks.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => {
+                  setShowSidebar(false);
+                  scrollToTop();
+                }}
+                className={`rounded-2xl px-4 py-3 text-start font-bold transition-colors duration-200 hover:bg-[#F5F1FB] hover:text-[#2D1469] ${
+                  pathname === item.to
+                    ? "bg-[#F5F1FB] text-[#2D1469]"
+                    : "text-[#1F1637]"
+                }`}
+              >
+                {item.name}
+              </Link>
             ))}
           </nav>
 
