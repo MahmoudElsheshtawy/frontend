@@ -92,17 +92,48 @@ const STEPS = [
 /* ---------- أدوات ---------- */
 const toLatinDigits = (v) => v.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 
-// يرجّع 10 أرقام (من غير 0 ولا 20)
-const cleanPhone = (v) => {
+// علم الدولة من كود الدولة (من غير ما نكتب إيموجي في الملف)
+const flag = (iso) =>
+  String.fromCodePoint(...[...iso].map((ch) => 0x1f1e6 + ch.charCodeAt(0) - 65));
+
+/* الدول المدعومة: مصر + الخليج + أوروبا
+   min/max = عدد أرقام الموبايل من غير كود الدولة ومن غير الصفر */
+const COUNTRIES = [
+  { iso: "EG", group: "مصر", name: "مصر", dial: "20", min: 10, max: 10, re: /^1[0125]\d{8}$/, ph: "1012345678" },
+
+  { iso: "SA", group: "الخليج العربي", name: "السعودية", dial: "966", min: 9, max: 9, ph: "512345678" },
+  { iso: "AE", group: "الخليج العربي", name: "الإمارات", dial: "971", min: 9, max: 9, ph: "501234567" },
+  { iso: "KW", group: "الخليج العربي", name: "الكويت", dial: "965", min: 8, max: 8, ph: "51234567" },
+  { iso: "QA", group: "الخليج العربي", name: "قطر", dial: "974", min: 8, max: 8, ph: "33123456" },
+  { iso: "BH", group: "الخليج العربي", name: "البحرين", dial: "973", min: 8, max: 8, ph: "36001234" },
+  { iso: "OM", group: "الخليج العربي", name: "عُمان", dial: "968", min: 8, max: 8, ph: "92123456" },
+
+  { iso: "GB", group: "أوروبا", name: "بريطانيا", dial: "44", min: 10, max: 10, ph: "7400123456" },
+  { iso: "DE", group: "أوروبا", name: "ألمانيا", dial: "49", min: 10, max: 11, ph: "15123456789" },
+  { iso: "FR", group: "أوروبا", name: "فرنسا", dial: "33", min: 9, max: 9, ph: "612345678" },
+  { iso: "IT", group: "أوروبا", name: "إيطاليا", dial: "39", min: 9, max: 10, ph: "3123456789" },
+  { iso: "ES", group: "أوروبا", name: "إسبانيا", dial: "34", min: 9, max: 9, ph: "612345678" },
+  { iso: "NL", group: "أوروبا", name: "هولندا", dial: "31", min: 9, max: 9, ph: "612345678" },
+  { iso: "BE", group: "أوروبا", name: "بلجيكا", dial: "32", min: 8, max: 9, ph: "470123456" },
+  { iso: "CH", group: "أوروبا", name: "سويسرا", dial: "41", min: 9, max: 9, ph: "781234567" },
+  { iso: "AT", group: "أوروبا", name: "النمسا", dial: "43", min: 10, max: 13, ph: "6641234567" },
+  { iso: "SE", group: "أوروبا", name: "السويد", dial: "46", min: 7, max: 9, ph: "701234567" },
+];
+
+const GROUPS = ["مصر", "الخليج العربي", "أوروبا"];
+
+// يرجّع الرقم من غير كود الدولة ومن غير الصفر الأول
+const cleanPhone = (v, c) => {
   let d = toLatinDigits(v).replace(/\D/g, "");
-  if (d.startsWith("0020")) d = d.slice(4);
-  else if (d.startsWith("20") && d.length > 10) d = d.slice(2);
+  if (d.startsWith(`00${c.dial}`)) d = d.slice(2 + c.dial.length);
+  else if (d.startsWith(c.dial) && d.length > c.max) d = d.slice(c.dial.length);
   if (d.startsWith("0")) d = d.slice(1);
   return d;
 };
-const PHONE_OK = /^1[0125]\d{8}$/;
 
-const initial = { childName: "", age: "", parentName: "", phone: "" };
+const isValidPhone = (n, c) => (c.re ? c.re.test(n) : n.length >= c.min && n.length <= c.max);
+
+const initial = { childName: "", age: "", parentName: "", phone: "", country: "EG" };
 
 /* ---------- الحقول ---------- */
 const tileClass = (error) =>
@@ -203,6 +234,99 @@ const AgeSelect = ({ value, onChange, error, open, setOpen }) => {
                 );
               })}
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+/* ---------- حقل الواتساب مع اختيار الدولة ---------- */
+const PhoneField = ({ phone, country, onPhone, onCountry, error, open, setOpen }) => {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", handler);
+    return () => document.removeEventListener("pointerdown", handler);
+  }, [open, setOpen]);
+
+  return (
+    <div ref={ref} className="relative">
+      <div className={`${tileClass(error)} ${open ? "!border-[color:var(--a)] !bg-white" : ""}`}>
+        <span className={tileLabel} style={{ color: "var(--a)" }}>
+          رقم الواتساب
+        </span>
+        <span dir="ltr" className="mt-1.5 flex h-7 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-label="اختر الدولة"
+            className="flex h-7 shrink-0 items-center gap-1.5 border-r border-[#D9CEF0] pr-2 text-sm font-black text-[#2D1469]"
+          >
+            <span className="text-base leading-none">{flag(country.iso)}</span>
+            <span>+{country.dial}</span>
+            <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} className="text-[#9A94AE]">
+              <ChevronDown size={14} />
+            </motion.span>
+          </button>
+          <input
+            type="tel"
+            inputMode="tel"
+            value={phone}
+            onChange={onPhone}
+            placeholder={country.ph}
+            className="h-7 min-w-0 flex-1 bg-transparent text-[15px] font-bold text-[#2B2540] outline-none placeholder:font-medium placeholder:text-[#B5AECB]"
+          />
+        </span>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="listbox"
+            initial={{ opacity: 0, y: -10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.96 }}
+            transition={{ duration: 0.18, ease: EASE }}
+            style={{ transformOrigin: "top center" }}
+            className="absolute inset-x-0 top-full z-30 mt-2 max-h-[220px] overflow-y-auto overscroll-contain rounded-2xl border border-[#E4DCF3] bg-white p-2 shadow-[0_20px_40px_-16px_rgba(45,20,105,0.45)]"
+          >
+            {GROUPS.map((g) => (
+              <div key={g}>
+                <p className="px-2 pb-1 pt-2 text-[11px] font-extrabold text-[#9A94AE]">{g}</p>
+                {COUNTRIES.filter((c) => c.group === g).map((c) => {
+                  const active = c.iso === country.iso;
+                  return (
+                    <button
+                      key={c.iso}
+                      type="button"
+                      role="option"
+                      aria-selected={active}
+                      onClick={() => {
+                        onCountry(c.iso);
+                        setOpen(false);
+                      }}
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-[13px] font-extrabold transition-colors ${
+                        active ? "text-white" : "text-[#2D1469] hover:bg-[#F3EFFB]"
+                      }`}
+                      style={active ? { backgroundColor: "var(--a)" } : undefined}
+                    >
+                      <span className="text-base leading-none">{flag(c.iso)}</span>
+                      <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                      <span dir="ltr" className={`shrink-0 ${active ? "text-white/90" : "text-[#7B7592]"}`}>
+                        +{c.dial}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </motion.div>
         )}
       </AnimatePresence>
@@ -338,9 +462,29 @@ const RegistrationModal = ({ onClose }) => {
   const [track, setTrack] = useState(null);
   const [trackError, setTrackError] = useState("");
   const [ageOpen, setAgeOpen] = useState(false);
+  const [countryOpen, setCountryOpen] = useState(false);
   const firstRef = useRef(null);
   const ageOpenRef = useRef(false);
   ageOpenRef.current = ageOpen;
+  const countryOpenRef = useRef(false);
+  countryOpenRef.current = countryOpen;
+
+  const country = COUNTRIES.find((c) => c.iso === form.country) || COUNTRIES[0];
+
+  // فتح قايمة بيقفل التانية
+  const toggleAge = (v) => {
+    setAgeOpen(v);
+    if (v) setCountryOpen(false);
+  };
+  const toggleCountry = (v) => {
+    setCountryOpen(v);
+    if (v) setAgeOpen(false);
+  };
+
+  const setCountry = (iso) => {
+    setForm((f) => ({ ...f, country: iso }));
+    if (errors.phone) setErrors((er) => ({ ...er, phone: undefined }));
+  };
 
   const stage = STAGES.find((s) => s.id === stageId);
   const stepColors = [C.purple, stage.color, C.send];
@@ -354,7 +498,8 @@ const RegistrationModal = ({ onClose }) => {
     document.body.style.overflow = "hidden";
     const onKey = (e) => {
       if (e.key !== "Escape") return;
-      if (ageOpenRef.current) setAgeOpen(false);
+      if (countryOpenRef.current) setCountryOpen(false);
+      else if (ageOpenRef.current) setAgeOpen(false);
       else onClose();
     };
     window.addEventListener("keydown", onKey);
@@ -367,6 +512,7 @@ const RegistrationModal = ({ onClose }) => {
   useEffect(() => {
     if (step === 1) firstRef.current?.focus();
     setAgeOpen(false);
+    setCountryOpen(false);
   }, [step]);
 
   const set = (k) => (e) => {
@@ -388,7 +534,8 @@ const RegistrationModal = ({ onClose }) => {
     const er = {};
     if (form.childName.trim().length < 2) er.childName = "اكتب اسم الطالب";
     if (form.parentName.trim().length < 2) er.parentName = "اكتب اسم ولي الأمر";
-    if (!PHONE_OK.test(cleanPhone(form.phone))) er.phone = "اكتب رقم واتساب مصري صحيح";
+    if (!isValidPhone(cleanPhone(form.phone, country), country))
+      er.phone = country.iso === "EG" ? "اكتب رقم واتساب مصري صحيح" : "اكتب رقم واتساب صحيح للدولة المختارة";
     if (!form.age) er.age = "اختر عمر الطفل";
     setErrors(er);
     return Object.keys(er).length === 0;
@@ -406,7 +553,7 @@ const RegistrationModal = ({ onClose }) => {
     if (track && track.id !== "unsure" && !s.tracks.some((t) => t.id === track.id)) setTrack(null);
   };
 
-  const phoneIntl = `+20${cleanPhone(form.phone)}`;
+  const phoneIntl = `+${country.dial}${cleanPhone(form.phone, country)}`;
 
   /* الإيموجي مكتوبة بـ Unicode escape عشان متتأثرش بترميز الملف */
   const buildMessage = () =>
@@ -569,24 +716,15 @@ const RegistrationModal = ({ onClose }) => {
                     </Field>
 
                     <Field error={errors.phone}>
-                      <label className={tileClass(errors.phone)}>
-                        <span className={tileLabel} style={{ color: "var(--a)" }}>
-                          رقم الواتساب
-                        </span>
-                        <span dir="ltr" className="mt-1.5 flex h-7 items-center gap-2">
-                          <span className="flex shrink-0 items-center gap-1.5 border-r border-[#D9CEF0] pr-2 text-sm font-black text-[#2D1469]">
-                            <span className="text-base leading-none">🇪🇬</span>+20
-                          </span>
-                          <input
-                            type="tel"
-                            inputMode="tel"
-                            value={form.phone}
-                            onChange={set("phone")}
-                            placeholder="1012345678"
-                            className="h-7 min-w-0 flex-1 bg-transparent text-[15px] font-bold text-[#2B2540] outline-none placeholder:font-medium placeholder:text-[#B5AECB]"
-                          />
-                        </span>
-                      </label>
+                      <PhoneField
+                        phone={form.phone}
+                        country={country}
+                        onPhone={set("phone")}
+                        onCountry={setCountry}
+                        error={errors.phone}
+                        open={countryOpen}
+                        setOpen={toggleCountry}
+                      />
                     </Field>
 
                     <Field error={errors.age}>
@@ -595,7 +733,7 @@ const RegistrationModal = ({ onClose }) => {
                         onChange={setAge}
                         error={errors.age}
                         open={ageOpen}
-                        setOpen={setAgeOpen}
+                        setOpen={toggleAge}
                       />
                     </Field>
                   </div>
