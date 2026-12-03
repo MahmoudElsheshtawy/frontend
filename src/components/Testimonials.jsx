@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { RegistrationModal } from "./Hero";
 import {
   ChevronLeft,
   ChevronRight,
@@ -230,7 +230,7 @@ const CTA_POINTS = [
   { icon: Wallet, label: "تقسيط شهري متاح", color: "#7CE3AC" },
 ];
 
-const CtaCard = ({ duplicate }) => (
+const CtaCard = ({ duplicate, onRegister }) => (
   <motion.article
     whileHover={{
       y: -4,
@@ -275,14 +275,15 @@ const CtaCard = ({ duplicate }) => (
       ))}
     </ul>
 
-    <Link
-      to="/register"
+    <button
+      type="button"
+      onClick={onRegister}
       tabIndex={duplicate ? -1 : undefined}
       className="relative mt-6 inline-flex h-12 items-center justify-center rounded-full px-8 text-base font-black shadow-[0_12px_24px_-12px_rgba(245,184,46,0.9)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
       style={{ backgroundColor: C.gold, color: C.purple }}
     >
       احجز دلوقتي
-    </Link>
+    </button>
   </motion.article>
 );
 
@@ -309,6 +310,7 @@ const ArrowButton = ({ onClick, label, side, children }) => (
 ================================ */
 
 const Testimonials = () => {
+  const [isRegistrationOpen, setIsRegistrationOpen] = useState(false);
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const itemRefs = useRef([]);
@@ -465,6 +467,7 @@ const Testimonials = () => {
   };
 
   return (
+    <>
     <section
       id="testimonials"
       ref={sectionRef}
@@ -571,7 +574,10 @@ const Testimonials = () => {
               style={{ width: "var(--card)" }}
             >
               {item.cta ? (
-                <CtaCard duplicate={item.copy !== 1} />
+                <CtaCard
+                  duplicate={item.copy !== 1}
+                  onRegister={() => setIsRegistrationOpen(true)}
+                />
               ) : (
                 <ReviewCard review={item} />
               )}
@@ -580,6 +586,13 @@ const Testimonials = () => {
         </div>
       </div>
     </section>
+
+    <AnimatePresence>
+      {isRegistrationOpen && (
+        <RegistrationModal onClose={() => setIsRegistrationOpen(false)} />
+      )}
+    </AnimatePresence>
+    </>
   );
 };
 

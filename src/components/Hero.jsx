@@ -814,4 +814,6 @@ const Hero = () => {
   );
 };
 
+export { RegistrationModal };
+
 export default Hero;
