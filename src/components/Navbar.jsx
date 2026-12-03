@@ -29,7 +29,7 @@ import { assets } from "../assets/frontend_assets/assets";
 const FONT = "'Cairo', sans-serif";
 const EASE = [0.25, 0.1, 0.25, 1];
 const NAV_HEIGHT = 72; // ارتفاع النافبار الثابت
-const WHATSAPP_NUMBER = "201093482958"; // رقم استقبال الطلبات (صيغة دولية)
+const WHATSAPP_NUMBER = "201121360736"; // رقم استقبال الطلبات (صيغة دولية)
 
 /* =====================================================
    بيانات الموديل
