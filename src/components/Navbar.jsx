@@ -108,19 +108,9 @@ const COUNTRIES = [
   { iso: "BH", group: "الخليج العربي", name: "البحرين", dial: "973", min: 8, max: 8, ph: "36001234" },
   { iso: "OM", group: "الخليج العربي", name: "عُمان", dial: "968", min: 8, max: 8, ph: "92123456" },
 
-  { iso: "GB", group: "أوروبا", name: "بريطانيا", dial: "44", min: 10, max: 10, ph: "7400123456" },
-  { iso: "DE", group: "أوروبا", name: "ألمانيا", dial: "49", min: 10, max: 11, ph: "15123456789" },
-  { iso: "FR", group: "أوروبا", name: "فرنسا", dial: "33", min: 9, max: 9, ph: "612345678" },
-  { iso: "IT", group: "أوروبا", name: "إيطاليا", dial: "39", min: 9, max: 10, ph: "3123456789" },
-  { iso: "ES", group: "أوروبا", name: "إسبانيا", dial: "34", min: 9, max: 9, ph: "612345678" },
-  { iso: "NL", group: "أوروبا", name: "هولندا", dial: "31", min: 9, max: 9, ph: "612345678" },
-  { iso: "BE", group: "أوروبا", name: "بلجيكا", dial: "32", min: 8, max: 9, ph: "470123456" },
-  { iso: "CH", group: "أوروبا", name: "سويسرا", dial: "41", min: 9, max: 9, ph: "781234567" },
-  { iso: "AT", group: "أوروبا", name: "النمسا", dial: "43", min: 10, max: 13, ph: "6641234567" },
-  { iso: "SE", group: "أوروبا", name: "السويد", dial: "46", min: 7, max: 9, ph: "701234567" },
 ];
 
-const GROUPS = ["مصر", "الخليج العربي", "أوروبا"];
+const GROUPS = ["مصر", "الخليج العربي", ];
 
 // يرجّع الرقم من غير كود الدولة ومن غير الصفر الأول
 const cleanPhone = (v, c) => {
