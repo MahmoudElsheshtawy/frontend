@@ -1,10 +1,9 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus, MessageCircle, Sparkles, ArrowLeft } from "lucide-react";
+import { Plus, Minus, MessageCircle, ArrowLeft } from "lucide-react";
 
 const EASE = [0.25, 0.1, 0.25, 1];
-const WHATSAPP = "https://wa.me/201000000000"; // واتساب الأكاديمية (عدّله)
+const WHATSAPP = "https://wa.me/201121360736"; // واتساب الأكاديمية
 const FONT = "'Cairo', sans-serif";
 
 const C = {
@@ -61,7 +60,7 @@ const FaqItem = ({ data, index, open, onToggle }) => {
         className="flex w-full items-center justify-between gap-4 px-6 py-6 text-start sm:py-7"
       >
         <span
-          className="flex-1 text-[15px] font-extrabold leading-snug sm:text-base"
+          className="flex-1 text-[15px] font-extrabold leading-[1.8] sm:text-base"
           style={{ color: C.purple }}
         >
           {data.q}
@@ -98,84 +97,65 @@ const FaqItem = ({ data, index, open, onToggle }) => {
   );
 };
 
-/* ---------- قسم التواصل ---------- */
+/* ---------- قسم التواصل (واتساب فقط) ---------- */
 const ContactCard = () => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-30px" }}
     transition={{ duration: 0.5, ease: EASE }}
-    whileHover={{
-      y: -3,
-      boxShadow: "0 24px 48px -24px rgba(45,20,105,0.55)",
-    }}
-    className="relative mt-8 overflow-hidden rounded-[24px] px-6 py-8 shadow-[0_16px_40px_-26px_rgba(45,20,105,0.5)] sm:mt-10 sm:px-8"
+    className="relative mt-8 overflow-hidden rounded-[26px] px-6 py-9 shadow-[0_20px_44px_-26px_rgba(45,20,105,0.6)] sm:mt-10 sm:px-10 sm:py-10"
     style={{
       background: "linear-gradient(135deg, #2F1569 0%, #48298C 100%)",
     }}
   >
-    {/* دوائر زخرفية */}
+    {/* زخرفة هادية بألوان الهوية */}
     <span
       aria-hidden="true"
-      className="absolute -right-8 -top-10 h-[120px] w-[120px] rounded-full"
-      style={{ backgroundColor: "rgba(235,140,120,0.2)" }}
+      className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full border border-white/10"
     />
     <span
       aria-hidden="true"
-      className="absolute -bottom-10 -left-8 h-[100px] w-[100px] rounded-full"
-      style={{ backgroundColor: "rgba(235,140,120,0.2)" }}
+      className="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-[#F5B82E]/15 blur-2xl"
     />
 
-    <div className="relative flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:justify-between md:text-start">
-      <div className="flex flex-col items-center gap-4 md:flex-row md:items-center">
-        <div className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-white/15 bg-white/10 text-white">
-          <MessageCircle size={26} strokeWidth={2} />
-          <Sparkles
-            size={14}
-            strokeWidth={2.4}
-            className="absolute -left-1 -top-1"
-            style={{ color: C.goldLight }}
-          />
-        </div>
+    <div className="relative flex flex-col items-center gap-7 text-center md:flex-row md:justify-between md:gap-8 md:text-start">
+      <div className="flex flex-col items-center gap-5 md:flex-row md:items-center md:gap-6">
+        <span className="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-[22px] bg-[#F5B82E] text-[#2D1469] shadow-[0_12px_26px_-12px_rgba(245,184,46,0.85)]">
+          <MessageCircle size={32} strokeWidth={2.2} />
+        </span>
 
         <div>
-          <h3 className="text-lg font-black text-white sm:text-xl">
+          <span className="block text-xs font-extrabold text-[#F5B82E] sm:text-sm">
+            تواصل معنا
+          </span>
+          <h3 className="mt-1 text-[22px] font-black leading-[1.8] text-white sm:text-[28px]">
             ما لقيتش إجابة سؤالك؟
           </h3>
-          <p className="mt-1.5 max-w-md text-xs font-medium leading-[2] text-white/80 sm:text-sm">
-            فريقنا جاهز يرد على أي استفسار، وبنساعدك تختار المسار المناسب لعمر
-            ومستوى طفلك بكل سهولة.
+          <p className="mt-1 max-w-md text-[13px] font-medium leading-[2.1] text-white/80 sm:text-sm">
+            فريقنا جاهز يرد على أي استفسار على واتساب، وبنساعدك تختار المسار
+            المناسب لعمر ومستوى طفلك بكل سهولة.
           </p>
         </div>
       </div>
 
-      <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-        <motion.a
-          href={WHATSAPP}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ duration: 0.2 }}
-          className="group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-black transition-[filter] duration-300 hover:brightness-105"
-          style={{ backgroundColor: C.goldLight, color: C.purple }}
-        >
-          كلمنا على واتساب
-          <ArrowLeft
-            size={16}
-            strokeWidth={2.6}
-            className="transition-transform duration-300 group-hover:-translate-x-1"
-          />
-        </motion.a>
-
-        <Link
-          to="/contact"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 bg-white/5 px-6 text-sm font-bold text-white transition-colors duration-300 hover:bg-white/15"
-        >
-          صفحة التواصل
-        </Link>
-      </div>
+      <motion.a
+        href={WHATSAPP}
+        target="_blank"
+        rel="noopener noreferrer"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ duration: 0.2 }}
+        className="group inline-flex h-[54px] w-full shrink-0 items-center justify-center gap-2.5 rounded-full px-9 text-base font-black shadow-[0_14px_28px_-14px_rgba(245,184,46,0.9)] transition-[filter] duration-300 hover:brightness-105 sm:w-auto"
+        style={{ backgroundColor: C.goldLight, color: C.purple }}
+      >
+        كلمنا على واتساب
+        <ArrowLeft
+          size={18}
+          strokeWidth={2.8}
+          className="transition-transform duration-300 group-hover:-translate-x-1"
+        />
+      </motion.a>
     </div>
   </motion.div>
 );
@@ -189,15 +169,15 @@ const FAQ = () => {
       id="faq"
       dir="rtl"
       style={{ fontFamily: FONT, backgroundColor: "#F3F0FA" }}
-      className="w-full overflow-hidden py-14 sm:py-20"
+      className="w-full overflow-hidden px-3 py-12 sm:px-0 sm:py-20"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
       `}</style>
 
-      <div className="mx-auto max-w-[780px] px-5 sm:px-7">
+      <div className="mx-auto max-w-[780px] sm:px-7">
         {/* العنوان */}
-        <div className="mb-10 text-center sm:mb-12">
+        <div className="mb-8 text-center sm:mb-12">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -214,7 +194,7 @@ const FAQ = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: EASE }}
             style={{ color: C.purple }}
-            className="mt-2 text-2xl font-black sm:text-3xl lg:text-4xl"
+            className="mt-2 text-[26px] font-black leading-[1.8] sm:text-3xl lg:text-4xl"
           >
             إجابات على أهم أسئلتكم
           </motion.h2>

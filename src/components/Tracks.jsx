@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Values from "./Values";
 import {
   Clock3,
@@ -15,6 +15,10 @@ import {
   Info,
   MessageCircle,
   Heart,
+  ChevronsDown,
+  ChevronLeft,
+  Rocket,
+  Flag,
 } from "lucide-react";
 import { assets } from "../assets/frontend_assets/assets";
 
@@ -71,9 +75,6 @@ const PythonIcon = () => (
     </text>
   </svg>
 );
-
-/* لوجو سكراتش: صورة القطة الأصلية (حطها في public/scratch-cat.png) */
-// const scratcht = "/scratcht.png";
 
 const ScratchIcon = () => (
   <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#8A5CF5] to-[#4B2D8F]">
@@ -145,6 +146,7 @@ const ArtIcon = () => (
    COURSE DATA
 ================================ */
 
+/* المرحلة الأولى: التأسيس (سكراتش · بايثون · فن رقمي) */
 const FOUNDATION = [
   {
     id: 1,
@@ -238,8 +240,39 @@ const FOUNDATION = [
     icon: <PythonIcon />,
     fullTile: true,
   },
+  {
+    id: 7,
+    title: "كورس الفن الرقمي",
+    english: "Digital Art",
+    description: "فن الرسم الرقمي مع قصص الصحابة — إبداع وقيم مع بعض.",
+    age: "7 - 15 سنة",
+    duration: "3 شهور",
+    sessions: "12 حصة",
+    price: "5,997",
+    unit: "جنيه / الكورس",
+    details: {
+      intro:
+        "رحلة إبداعية تجمع بين الفن والقيم، يتعلّم فيها الطالب مهارات الرسم الرقمي الحديثة من خلال قصص ملهمة لصحابة رسول الله ﷺ، ويحوّل دروسهم وقيمهم إلى أعمال فنية إبداعية.",
+      learns: [
+        "أساسيات الرسم الرقمي واستخدام أدواته",
+        "التكوين الفني وبناء المشهد",
+        "الألوان والتظليل وإضاءة المشهد",
+        "تصميم مشاهد معبّرة عن القصة",
+        "تنمية الخيال والإبداع البصري",
+        "إخراج أعمال متكاملة (Posters · Scenes · Characters)",
+      ],
+      extras: [
+        "مثال: قصة الصحابي أبو هريرة رضي الله عنه",
+        "نحوّل رمزًا من القصة لرسمة رقمية خطوة بخطوة",
+      ],
+      note: "يتطلب تابلت للرسم أو Pen Tablet",
+      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
+    },
+    icon: <ArtIcon />,
+  },
 ];
 
+/* المرحلة الثانية: المسارات المتخصصة (4 مجالات في صف واحد) */
 const SPECIALIZED = [
   {
     id: 3,
@@ -391,71 +424,76 @@ const SPECIALIZED = [
     },
     icon: <DataIcon />,
   },
-  {
-    id: 7,
-    title: "كورس الفن الرقمي",
-    english: "Digital Art",
-    description: "فن الرسم الرقمي مع قصص الصحابة — إبداع وقيم مع بعض.",
-    age: "7 - 15 سنة",
-    duration: "3 شهور",
-    sessions: "12 حصة",
-    price: "5,997",
-    unit: "جنيه / الكورس",
-    details: {
-      intro:
-        "رحلة إبداعية تجمع بين الفن والقيم، يتعلّم فيها الطالب مهارات الرسم الرقمي الحديثة من خلال قصص ملهمة لصحابة رسول الله ﷺ، ويحوّل دروسهم وقيمهم إلى أعمال فنية إبداعية.",
-      learns: [
-        "أساسيات الرسم الرقمي واستخدام أدواته",
-        "التكوين الفني وبناء المشهد",
-        "الألوان والتظليل وإضاءة المشهد",
-        "تصميم مشاهد معبّرة عن القصة",
-        "تنمية الخيال والإبداع البصري",
-        "إخراج أعمال متكاملة (Posters · Scenes · Characters)",
-      ],
-      extras: [
-        "مثال: قصة الصحابي أبو هريرة رضي الله عنه",
-        "نحوّل رمزًا من القصة لرسمة رقمية خطوة بخطوة",
-      ],
-      note: "يتطلب تابلت للرسم أو Pen Tablet",
-      footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
-    },
-    icon: <ArtIcon />,
-  },
 ];
 
 /* ==============================
-   SECTION HEADING
+   STAGE HEADER
 ================================ */
 
-const SectionHeading = ({ number, title }) => (
-  <div className="mb-5 flex items-center gap-2 sm:mb-7">
-    <div
-      className="flex items-center gap-2 rounded-full px-4 py-2 text-white sm:px-5"
-      style={{ backgroundColor: C.purple }}
-    >
+const StageHeader = ({ number, label, title, subtitle, badge, BadgeIcon }) => (
+  <div className="mb-4 flex flex-col gap-2.5 px-1 sm:mb-7 sm:px-0 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex items-center gap-3">
       <span
-        className="flex h-6 w-6 items-center justify-center rounded-full text-sm font-black"
-        style={{ backgroundColor: C.gold, color: C.purple }}
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-xl font-black shadow-[0_8px_18px_-10px_rgba(45,20,105,0.6)] sm:h-12 sm:w-12"
+        style={{ backgroundColor: C.purple, color: "#F5B82E" }}
       >
         {number}
       </span>
-      <h3 className="text-xs font-extrabold sm:text-sm">{title}</h3>
+
+      <div className="min-w-0">
+        <span className="block text-[11px] font-extrabold sm:text-xs" style={{ color: C.gold }}>
+          {label}
+        </span>
+        <h3 className="text-lg font-black leading-[1.5] sm:text-2xl" style={{ color: C.purple }}>
+          {title}
+        </h3>
+        <p className="mt-0.5 text-[11px] font-semibold leading-[1.8] text-[#6B6880] sm:text-[13px]">
+          {subtitle}
+        </p>
+      </div>
     </div>
 
-    <div className="h-px flex-1 bg-[#EDE6F8]" />
+    {badge && (
+      <span
+        className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#EADFFB] px-3.5 py-1.5 text-[11px] font-extrabold sm:text-xs"
+        style={{ color: C.purple }}
+      >
+        <BadgeIcon size={13} />
+        {badge}
+      </span>
+    )}
   </div>
 );
 
 /* ==============================
-   COURSE CARD
+   SHARED SMALL PIECES
 ================================ */
 
+const CHIP_ICON_COLORS = (Icon) =>
+  Icon === Users ? "#3C8DD9" : Icon === CalendarDays ? "#E64B9A" : "#25A765";
+
 const Chip = ({ icon: Icon, children }) => (
-  <span className="flex items-center gap-1 rounded-full bg-[#F5F1FB] px-2 py-1 text-[10px] font-bold text-[#51476A]">
-    <Icon size={11} />
+  <span className="flex items-center gap-1.5 rounded-full bg-[#F5F1FB] px-2.5 py-1.5 text-[10.5px] font-extrabold text-[#3B3552]">
+    <Icon size={13} strokeWidth={2.4} style={{ color: CHIP_ICON_COLORS(Icon) }} />
     {children}
   </span>
 );
+
+const PriceLine = ({ price, unit, size = "lg" }) => (
+  <div className="flex items-baseline gap-1.5">
+    <strong
+      className={`font-black leading-none ${size === "lg" ? "text-[26px]" : "text-[22px]"}`}
+      style={{ color: C.gold }}
+    >
+      {price}
+    </strong>
+    <span className="text-[11px] font-extrabold text-[#5E5876] sm:text-xs">{unit}</span>
+  </div>
+);
+
+/* ==============================
+   COURSE CARD (موحّد: التأسيس 300px · المتخصصة 320px)
+================================ */
 
 const CourseCard = ({ course, index, onOpen }) => {
   const { title, english, description, age, duration, sessions, price, unit, icon, fullTile } =
@@ -468,70 +506,67 @@ const CourseCard = ({ course, index, onOpen }) => {
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.5, delay: index * 0.07, ease: EASE }}
       whileHover={{
-        y: -5,
-        boxShadow: "0 16px 35px -18px rgba(45,20,105,0.25)",
+        y: -4,
+        boxShadow: "0 14px 30px -18px rgba(45,20,105,0.3)",
       }}
-      className="flex h-full min-h-[220px] flex-col rounded-2xl border border-[#EDE6F8] bg-white p-4 shadow-[0_8px_24px_-16px_rgba(45,20,105,0.2)] transition-shadow sm:min-h-[230px] sm:p-5"
+      className={`flex h-full w-full flex-col gap-3.5 rounded-2xl bg-white px-4 py-[17px] sm:gap-4 sm:px-5 shadow-[0_10px_28px_-18px_rgba(45,20,105,0.28)] transition-shadow`}
     >
-      {/* Header */}
-      <div className="flex items-start justify-between gap-3">
+      {/* الأيقونة + الاسم */}
+      <div className="flex items-center gap-3.5">
+        <div
+          className={`grid h-[60px] w-[60px] shrink-0 place-items-center overflow-hidden rounded-2xl shadow-[0_4px_12px_-4px_rgba(45,20,105,0.25)] ${
+            fullTile ? "" : "bg-[#F5F1FB]"
+          }`}
+        >
+          {icon}
+        </div>
+
         <div className="min-w-0 flex-1">
           <span
             dir="ltr"
-            className="block text-start text-[10px] font-semibold text-[#77718B] sm:text-xs"
+            className="block text-start text-[11px] font-bold leading-none text-[#5E5876]"
           >
             {english}
           </span>
-
           <h4
-            className="mt-1 text-base font-extrabold leading-[1.7] sm:text-lg"
+            className="mt-1.5 text-[17px] font-black leading-[1.45]"
             style={{ color: C.purple }}
           >
             {title}
           </h4>
         </div>
-
-        {/* Icon tile */}
-        <div
-          className={`flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-2xl shadow-[0_5px_16px_rgba(45,20,105,0.14)] sm:h-[68px] sm:w-[68px] ${
-            fullTile ? "" : "border border-[#F1ECF8] bg-white"
-          }`}
-        >
-          {icon}
-        </div>
       </div>
 
-      {/* Description */}
-      <p className="mt-3 min-h-[44px] text-right text-[12px] font-semibold leading-[1.9] text-[#77718B] sm:text-[13px]">
+      {/* الوصف */}
+      <p className="text-[12.5px] sm:min-h-[74px] font-bold leading-[1.95] text-[#5E5876]">
         {description}
       </p>
 
-      {/* Details */}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      {/* المعلومات */}
+      <div className="flex flex-wrap items-center gap-2">
         <Chip icon={Users}>{age}</Chip>
         <Chip icon={CalendarDays}>{duration}</Chip>
         <Chip icon={Clock3}>{sessions}</Chip>
       </div>
 
-      {/* Footer */}
-      <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-        <p className="whitespace-nowrap text-[10px] font-semibold text-[#77718B] sm:text-xs">
-          <strong
-            className="text-sm font-black sm:text-base"
-            style={{ color: C.gold }}
-          >
-            {price}
-          </strong>{" "}
-          {unit}
-        </p>
+      {/* السعر + الزرار */}
+      <div className="mt-auto flex flex-col gap-3 pt-1">
+        <div className="flex items-center justify-between rounded-xl bg-[#F5F1FB] px-4 py-3">
+          <span className="text-[11px] font-extrabold text-[#5E5876]">السعر</span>
+          <PriceLine price={price} unit={unit} />
+        </div>
 
         <button
           type="button"
           onClick={() => onOpen(course)}
-          className="flex h-8 shrink-0 items-center justify-center rounded-full px-4 text-[10px] font-bold text-white transition duration-300 hover:bg-[#4B2D8F] sm:h-9 sm:px-5 sm:text-xs"
-          style={{ backgroundColor: C.purple }}
+          className="group flex h-11 w-full items-center justify-center gap-2 rounded-full text-[13px] font-extrabold text-white shadow-[0_10px_22px_-12px_rgba(45,20,105,0.7)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
+          style={{ background: "linear-gradient(135deg, #2D1469 0%, #4B2D8F 100%)" }}
         >
           اعرف المزيد
+          <ChevronLeft
+            size={16}
+            className="transition-transform duration-300 group-hover:-translate-x-1"
+          />
         </button>
       </div>
     </motion.article>
@@ -672,12 +707,12 @@ const CourseModal = ({ course, onClose }) => {
 
           <div
             className="flex items-baseline gap-2 rounded-2xl px-5 py-4"
-            style={{ backgroundColor: "#FFF8E6" }}
+            style={{ backgroundColor: "#F5F1FB" }}
           >
             <strong className="text-2xl font-black" style={{ color: C.gold }}>
               {price}
             </strong>
-            <span className="text-sm font-bold text-[#6B5A2A]">{unit}</span>
+            <span className="text-sm font-bold text-[#6B6880]">{unit}</span>
           </div>
 
           {/* ماذا يتعلّم طفلك */}
@@ -844,85 +879,116 @@ const CourseModal = ({ course, onClose }) => {
 const Tracks = () => {
   const [selected, setSelected] = useState(null);
   const closeModal = React.useCallback(() => setSelected(null), []);
+  const reduceMotion = useReducedMotion();
 
   return (
     <>
-    <section
-      id="courses"
-      dir="rtl"
-      style={{ fontFamily: FONT }}
-      className="w-full scroll-mt-20 overflow-hidden bg-white py-12 sm:py-16 lg:py-20"
-    >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
-      `}</style>
+      <section
+        id="courses"
+        dir="rtl"
+        style={{ fontFamily: FONT }}
+        className="w-full scroll-mt-20 overflow-hidden bg-gradient-to-b from-[#F7F3FE] via-[#F2ECFC] to-[#F7F3FE] py-9 sm:py-16 lg:py-20"
+      >
+        <style>{`
+          @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+        `}</style>
 
-      <div className="mx-auto max-w-[1000px] px-5 sm:px-7">
-        {/* Title */}
-        <div className="mb-10 text-center sm:mb-14">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            style={{ color: C.gold }}
-            className="text-xs font-extrabold sm:text-sm"
-          >
-            الكورسات والمسارات
-          </motion.span>
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-7">
+          {/* Title */}
+          <div className="mb-7 px-2 text-center sm:mb-14 sm:px-0">
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              style={{ color: C.gold }}
+              className="text-xs font-extrabold sm:text-sm"
+            >
+              الكورسات والمسارات
+            </motion.span>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            style={{ color: C.purple }}
-            className="mt-2 text-2xl font-black sm:text-3xl lg:text-4xl"
-          >
-            كورسات ومسارات طفلك
-          </motion.h2>
+            <motion.h2
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              style={{ color: C.purple }}
+              className="mt-2 text-2xl font-black sm:text-3xl lg:text-4xl"
+            >
+              كورسات ومسارات طفلك
+            </motion.h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            style={{ color: C.text }}
-            className="mx-auto mt-3 max-w-xl text-xs font-semibold leading-8 sm:text-sm"
-          >
-            كل كورس بأسلوب عملي وتطبيقي ومشاريع حقيقية — اضغط "اعرف المزيد" لكل
-            التفاصيل والأسعار.
-          </motion.p>
-        </div>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              style={{ color: C.text }}
+              className="mx-auto mt-3 max-w-xl text-xs font-semibold leading-8 sm:text-sm"
+            >
+              رحلة على مرحلتين: نبدأ بالتأسيس، وبعدها يختار طفلك مساره المتخصص — اضغط
+              "اعرف المزيد" لكل التفاصيل والأسعار.
+            </motion.p>
+          </div>
 
-        {/* Foundation */}
-        <div className="mb-8 sm:mb-10">
-          <SectionHeading number="1" title="مرحلة التأسيس" />
+          {/* ========== المرحلة الأولى: التأسيس ========== */}
+          <div className="mx-auto w-fit max-w-full sm:rounded-[26px] sm:border sm:border-[#E6DDF6] sm:bg-white/55 sm:p-6 sm:shadow-[0_18px_40px_-30px_rgba(45,20,105,0.2)]">
+            <StageHeader
+              number="1"
+              label="المرحلة الأولى"
+              title="مرحلة التأسيس"
+              subtitle="نقطة البداية لكل طفل: برمجة وفن رقمي يبنوا الأساس قبل التخصص."
+              badge="ابدأ من هنا"
+              BadgeIcon={Flag}
+            />
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-            {FOUNDATION.map((course, index) => (
-              <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
-            ))}
+            <div className="grid grid-cols-1 justify-center gap-3.5 sm:grid-cols-[minmax(0,300px)] sm:gap-5 lg:grid-cols-[repeat(3,minmax(0,300px))]">
+              {FOUNDATION.map((course, index) => (
+                <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
+              ))}
+            </div>
+          </div>
+
+          {/* ========== رابط بين المرحلتين ========== */}
+          <div className="flex justify-center py-3 sm:py-4" aria-hidden="true">
+            <motion.div
+              animate={
+                reduceMotion
+                  ? undefined
+                  : { y: [0, 7, 0], scale: [1, 1.1, 1], opacity: [0.7, 1, 0.7] }
+              }
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_8px_20px_-10px_rgba(45,20,105,0.4)]"
+              style={{ color: C.purple }}
+            >
+              <ChevronsDown size={22} strokeWidth={2.6} />
+            </motion.div>
+          </div>
+
+          {/* ========== المرحلة الثانية: المسارات المتخصصة ========== */}
+          <div className="mx-auto w-fit max-w-full sm:rounded-[26px] sm:border sm:border-[#E6DDF6] sm:bg-white/55 sm:p-6 sm:shadow-[0_18px_40px_-30px_rgba(45,20,105,0.2)]">
+            <StageHeader
+              number="2"
+              label="المرحلة الثانية"
+              title="مرحلة المسارات المتخصصة"
+              subtitle="4 مجالات لتخصص طفلك في اللي بيحبه."
+              badge="بعد التأسيس"
+              BadgeIcon={Rocket}
+            />
+
+            <div className="grid grid-cols-1 justify-center gap-3.5 sm:gap-4 sm:grid-cols-[repeat(2,minmax(0,310px))] xl:grid-cols-[repeat(4,minmax(0,310px))]">
+              {SPECIALIZED.map((course, index) => (
+                <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Specialized */}
-        <div>
-          <SectionHeading number="2" title="مرحلة المسارات المتخصصة" />
+      <AnimatePresence>
+        {selected && (
+          <CourseModal key={selected.id} course={selected} onClose={closeModal} />
+        )}
+      </AnimatePresence>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {SPECIALIZED.map((course, index) => (
-              <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <AnimatePresence>
-      {selected && (
-        <CourseModal key={selected.id} course={selected} onClose={closeModal} />
-      )}
-    </AnimatePresence>
-
-    <Values />
+      <Values />
     </>
   );
 };

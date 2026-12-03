@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { assets } from "../assets/frontend_assets/assets";
@@ -13,21 +13,35 @@ const WHATSAPP_LINK = "https://wa.me/201121360736";
 const INSTAGRAM_HANDLE = "3hd_academy";
 const INSTAGRAM_LINK = "https://instagram.com/3hd_academy";
 const FACEBOOK_NAME = "عهد أكاديمي";
-const FACEBOOK_LINK = "#"; // ضع رابط صفحة الفيسبوك
+const FACEBOOK_LINK = "https://www.facebook.com/share/1AfSq4jBfw";
 const EMAIL = "info@ahd-academy.com";
 
-/* روابط سريعة: غيّر الـ id لو أسماء الأقسام عندك مختلفة */
+/* ---------- بيانات المطوّر ---------- */
+const DEV_NAME = "Mahmoud_ElSheShtawy";
+const DEV_WHATSAPP_LINK = "https://wa.me/201093482958";
+
+/* روابط سريعة: الـ id لازم يطابق id القسم في الصفحة الرئيسية */
 const quickLinks = [
-  { name: "رحلة التعلم", to: "/#journey" },
-  { name: "الكورسات", to: "/#courses" },
-  { name: "ليه عهد", to: "/#whyUs" },
-  { name: "آراء الأهالي", to: "/#testimonials" },
+  { name: "رحلة التعلم", id: "journey" },
+  { name: "الكورسات", id: "courses" },
+  { name: "ليه عهد", id: "whyUs" },
+  { name: "آراء الأهالي", id: "testimonials" },
 ];
+
+/* ---------- سكرول للقسم ---------- */
+const scrollToId = (id, tries = 20) => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  if (tries > 0) setTimeout(() => scrollToId(id, tries - 1), 80);
+};
 
 /* ---------- أيقونات ---------- */
 const svgProps = {
-  width: 18,
-  height: 18,
+  width: 20,
+  height: 20,
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
@@ -89,19 +103,17 @@ const contacts = [
     value: EMAIL,
     ltr: true,
     href: `mailto:${EMAIL}`,
-    icon: <Mail size={18} strokeWidth={2} />,
+    icon: <Mail size={20} strokeWidth={2} />,
   },
-];
+].filter((c) => c.href);
 
 const socials = [
   { name: "واتساب", href: WHATSAPP_LINK, icon: <WhatsAppIcon /> },
   { name: "انستجرام", href: INSTAGRAM_LINK, icon: <InstagramIcon /> },
   { name: "فيسبوك", href: FACEBOOK_LINK, icon: <FacebookIcon /> },
-];
+].filter((s) => s.href);
 
-/* ---------- اللوجو ----------
-   بيستخدم صورة اللوجو من الـ assets، ولو الصورة مش موجودة أو فشلت
-   في التحميل بيظهر لوجو SVG بديل بنفس الشكل */
+/* ---------- اللوجو ---------- */
 const FallbackLogo = () => (
   <span className="inline-flex items-center gap-2" dir="rtl" aria-label="عهد أكاديمي">
     <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
@@ -135,12 +147,20 @@ const Logo = () => {
 
 /* ---------- عنوان عمود ---------- */
 const ColTitle = ({ children }) => (
-  <h3 className="text-[15px] font-extrabold text-white">{children}</h3>
+  <h3 className="text-[18px] font-black text-white">{children}</h3>
 );
 
 /* ---------- الفوتر ---------- */
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const handleQuickLink = (e, id) => {
+    e.preventDefault();
+    if (pathname !== "/") navigate("/");
+    setTimeout(() => scrollToId(id), pathname === "/" ? 0 : 100);
+  };
 
   return (
     <footer
@@ -171,11 +191,11 @@ const Footer = () => {
               <Logo />
             </Link>
 
-            <p className="mt-5 text-sm font-extrabold text-[#F5B82E]">
+            <p className="mt-5 text-[17px] font-black text-[#F5B82E]">
               وعهدنا أن نبني الجيل القادم
             </p>
 
-            <p className="mt-2 max-w-sm text-[13px] font-medium leading-[2] text-white/75">
+            <p className="mt-2 max-w-sm text-[15px] font-semibold leading-[2] text-white/80">
               في عهد أكاديمي، طفلك مش بس بيتعلّم يكتب كود — بيتعلّم يفكّر،
               يبدع، ويكبر بقيمة.
             </p>
@@ -184,15 +204,16 @@ const Footer = () => {
           {/* العمود الثاني: روابط سريعة */}
           <div>
             <ColTitle>روابط سريعة</ColTitle>
-            <ul className="mt-5 flex flex-col gap-3.5">
+            <ul className="mt-5 flex flex-col gap-4">
               {quickLinks.map((l) => (
-                <li key={l.name}>
-                  <Link
-                    to={l.to}
-                    className="text-[13px] font-medium text-white/75 transition-colors duration-300 hover:text-[#F5B82E]"
+                <li key={l.id}>
+                  <a
+                    href={`/#${l.id}`}
+                    onClick={(e) => handleQuickLink(e, l.id)}
+                    className="text-[15px] font-semibold text-white/80 transition-colors duration-300 hover:text-[#F5B82E]"
                   >
                     {l.name}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -202,14 +223,14 @@ const Footer = () => {
           <div>
             <ColTitle>تواصل معنا</ColTitle>
 
-            <ul className="mt-5 flex flex-col gap-3.5">
+            <ul className="mt-5 flex flex-col gap-4">
               {contacts.map((c) => (
                 <li key={c.key}>
                   <a
                     href={c.href}
                     target={c.href.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-2.5 text-[13px] font-medium text-white/75 transition-colors duration-300 hover:text-white"
+                    className="group flex items-center gap-2.5 text-[15px] font-semibold text-white/80 transition-colors duration-300 hover:text-white"
                   >
                     <span className="shrink-0 text-white/90 transition-colors duration-300 group-hover:text-[#F5B82E]">
                       {c.icon}
@@ -235,7 +256,7 @@ const Footer = () => {
                   aria-label={s.name}
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.2 }}
-                  className="grid h-[42px] w-[42px] place-items-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-[#F5B82E] hover:text-[#2D1469]"
+                  className="grid h-[44px] w-[44px] place-items-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-[#F5B82E] hover:text-[#2D1469]"
                 >
                   {s.icon}
                 </motion.a>
@@ -244,10 +265,22 @@ const Footer = () => {
           </div>
         </motion.div>
 
-        {/* الحقوق */}
-        <div className="mt-10 border-t border-white/10 pt-6 text-center">
-          <p className="text-xs font-medium text-white/55">
+        {/* الحقوق (يمين) + كريتيد باي (شمال) */}
+        <div className="mt-10 flex flex-col items-center gap-3 border-t border-white/10 pt-6 text-center sm:flex-row sm:justify-between sm:text-start">
+          <p className="text-sm font-bold text-white/70">
             © {currentYear} عهد أكاديمي — جميع الحقوق محفوظة
+          </p>
+
+          <p dir="ltr" className="text-sm font-bold text-white/70">
+            Created by{" "}
+            <a
+              href={DEV_WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-black text-[#F5B82E] transition-colors duration-300 hover:text-white"
+            >
+              : {DEV_NAME}
+            </a>
           </p>
         </div>
       </div>
