@@ -1,5 +1,4 @@
-
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   X,
@@ -70,6 +69,15 @@ const RegistrationModal = ({ onClose }) => {
 
   const ages = Array.from({ length: 13 }, (_, index) => index + 5);
 
+  // منع سكرول الصفحة اللي ورا المودال
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
   const clearError = (field) => {
     setErrors((prev) => ({ ...prev, [field]: "" }));
   };
@@ -124,7 +132,7 @@ const RegistrationModal = ({ onClose }) => {
   };
 
   const fieldClass = (field) =>
-    `h-14 w-full rounded-2xl border-2 px-4 text-sm outline-none transition-all duration-300 ${
+    `h-12 w-full rounded-2xl border-2 px-4 text-sm sm:h-14 outline-none transition-all duration-300 ${
       errors[field]
         ? "border-red-500 bg-red-50 text-red-900 placeholder:text-red-300 focus:ring-2 focus:ring-red-300"
         : "border-transparent bg-[#F5F1FB] text-[#2D1469] placeholder:text-[#AAA0BE] focus:border-[#4D2B91] focus:ring-2 focus:ring-[#4D2B91]/20"
@@ -154,9 +162,10 @@ const RegistrationModal = ({ onClose }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#21113f]/50 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[9999] overflow-y-auto overscroll-contain bg-[#21113f]/50 backdrop-blur-md"
       style={{ fontFamily: FONT }}
     >
+      <div className="flex min-h-full items-center justify-center px-3 py-6 sm:p-4">
       <motion.div
         initial={{ opacity: 0, y: 35, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -167,7 +176,7 @@ const RegistrationModal = ({ onClose }) => {
       >
         <div className="h-1.5 bg-[#4D2B91]" />
 
-        <div className="flex items-center justify-between bg-[#F4F0FB] px-5 py-5 sm:px-6">
+        <div className="flex items-center justify-between bg-[#F4F0FB] px-4 py-4 sm:px-6 sm:py-5">
           <div>
             <h2 className="text-lg font-black text-[#2D1469] sm:text-xl">
               احجز حصة تجريبية
@@ -186,7 +195,7 @@ const RegistrationModal = ({ onClose }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-5 p-5 sm:p-6">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 p-4 sm:space-y-5 sm:p-6">
           {/* Parent Name */}
           <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
             <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
@@ -231,7 +240,7 @@ const RegistrationModal = ({ onClose }) => {
               <Phone size={17} /> رقم الواتساب
             </label>
             <div
-              className={`flex h-14 items-center rounded-2xl border-2 px-4 transition-all duration-300 ${
+              className={`flex h-12 items-center rounded-2xl border-2 px-4 sm:h-14 transition-all duration-300 ${
                 errors.phone
                   ? "border-red-500 bg-red-50 focus-within:ring-2 focus-within:ring-red-300"
                   : "border-transparent bg-[#F5F1FB] focus-within:border-[#4D2B91] focus-within:ring-2 focus-within:ring-[#4D2B91]/20"
@@ -332,7 +341,7 @@ const RegistrationModal = ({ onClose }) => {
             whileTap={{ scale: 0.98 }}
             animate={shakeFields ? { x: [0, -6, 6, -5, 5, 0] } : { x: 0 }}
             transition={{ duration: 0.4 }}
-            className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#4D2B91] text-base font-black text-white shadow-lg shadow-[#4D2B91]/20 transition hover:bg-[#3D2079]"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#4D2B91] sm:h-14 text-base font-black text-white shadow-lg shadow-[#4D2B91]/20 transition hover:bg-[#3D2079]"
           >
             احجز الحصة التجريبية
             <span className="text-lg">←</span>
@@ -343,6 +352,7 @@ const RegistrationModal = ({ onClose }) => {
           </p>
         </form>
       </motion.div>
+      </div>
     </motion.div>
   );
 };
@@ -431,9 +441,9 @@ const HeroSection = ({ onRegister }) => {
             <span aria-hidden>🚀</span>
 
             <span>
-              بالبرمجة نبني،{" "}
+              أونلاين من{" "}
               <span style={{ color: C.gold }}>
-                وبالقيم نلهم
+                5 إلى 17 سنة
               </span>
             </span>
           </motion.span>
@@ -447,10 +457,7 @@ const HeroSection = ({ onRegister }) => {
             }}
             className="text-[1.8rem] font-black leading-[1.4] sm:text-4xl sm:leading-[1.35] lg:text-[2.9rem] xl:text-[3.2rem]"
           >
-            أول أكاديمية
-            <br />
-
-            لتعليم الأطفال
+            أول أكاديمية بتعلّم
 
             <span
               className="block"
@@ -458,7 +465,7 @@ const HeroSection = ({ onRegister }) => {
                 color: C.gold,
               }}
             >
-              البرمجة والقيم
+              البرمجة بالقيم التربوية
             </span>
           </motion.h1>
 
@@ -471,9 +478,8 @@ const HeroSection = ({ onRegister }) => {
             }}
             className="max-w-lg text-[15px] font-bold leading-[1.9] sm:text-base lg:text-lg"
           >
-            متابعة فردية أونلاين من 5 لـ 17 سنة — طفلك يتعلّم
-            البرمجة الحقيقية، ويكتسب القيم التربوية من خلال
-            قصص الأنبياء والصحابة.
+            طفلك يتعلّم البرمجة من التأسيس للاحتراف، ويكتسب
+            القيم التربوية من خلال قصص الأنبياء والصحابة.
           </motion.p>
 
           {/* Buttons */}
@@ -552,148 +558,49 @@ const HeroSection = ({ onRegister }) => {
    FEATURES ICONS
 ================================ */
 
+const iconCls = "h-8 w-8 sm:h-9 sm:w-9";
+
+/* حصص فردية: لابتوب + مدرّس/طالب + نقطة بث مباشر */
 const IconLaptop = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="h-7 w-7 sm:h-8 sm:w-8"
-    aria-hidden
-  >
-    <rect
-      x="2.5"
-      y="4"
-      width="19"
-      height="13"
-      rx="2"
-      fill={C.gold}
-    />
-
-    <rect
-      x="4.5"
-      y="6"
-      width="15"
-      height="9"
-      rx="1"
-      fill="#2D1469"
-    />
-
-    <path
-      d="M8 9.2l-1.8 1.5L8 12.2M16 9.2l1.8 1.5-1.8 1.8M13 8.6l-2 5"
-      stroke="#fff"
-      strokeWidth="1.3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      fill="none"
-    />
-
-    <path
-      d="M1.5 20h21a1 1 0 0 1-1 1h-19a1 1 0 0 1-1-1z"
-      fill={C.gold}
-      opacity="0.75"
-    />
+  <svg viewBox="0 0 24 24" className={iconCls} aria-hidden>
+    <rect x="2.5" y="4" width="19" height="13" rx="2" fill={C.gold} />
+    <rect x="4.5" y="6" width="15" height="9" rx="1" fill="#2D1469" />
+    <circle cx="12" cy="9.3" r="1.9" fill="#fff" />
+    <path d="M8.6 14.2c.4-2 1.8-3 3.4-3s3 1 3.4 3z" fill="#fff" />
+    <circle cx="17.6" cy="7.7" r="0.9" fill="#4ADE80" />
+    <path d="M1.5 20h21a1 1 0 0 1-1 1h-19a1 1 0 0 1-1-1z" fill={C.gold} opacity="0.75" />
   </svg>
 );
 
+/* تقرير شهري: ورقة + رسم بياني + علامة صح */
 const IconReport = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="h-7 w-7 sm:h-8 sm:w-8"
-    aria-hidden
-  >
-    <rect
-      x="4"
-      y="3"
-      width="16"
-      height="19"
-      rx="2.5"
-      fill={C.gold}
-    />
-
-    <rect
-      x="6.5"
-      y="6"
-      width="11"
-      height="13"
-      rx="1.5"
-      fill="#2D1469"
-    />
-
-    <path
-      d="M9 15.5v-3M12 15.5V9.5M15 15.5v-4.5"
-      stroke="#fff"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-    />
-
-    <rect
-      x="9"
-      y="1.8"
-      width="6"
-      height="3"
-      rx="1.2"
-      fill="#fff"
-    />
+  <svg viewBox="0 0 24 24" className={iconCls} aria-hidden>
+    <rect x="3.5" y="2.5" width="15" height="19" rx="2.5" fill={C.gold} />
+    <rect x="6" y="5.5" width="10" height="13" rx="1.5" fill="#2D1469" />
+    <path d="M8.2 15.5v-2.5M11 15.5v-5M13.8 15.5v-3.5" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    <rect x="8" y="1.3" width="6" height="3" rx="1.2" fill="#fff" />
+    <circle cx="18.2" cy="18.2" r="4.2" fill="#fff" />
+    <path d="M16.2 18.3l1.5 1.5 2.6-3" stroke="#2D1469" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
   </svg>
 );
 
+/* مهارات التفكير: لمبة فكرة */
 const IconBrain = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="h-7 w-7 sm:h-8 sm:w-8"
-    aria-hidden
-  >
-    <path
-      d="M9.5 2.5A2.75 2.75 0 0 0 6.8 5.2c-1.9.4-2.9 2.4-2 4a3.2 3.2 0 0 0-1 4.9 3.2 3.2 0 0 0 2.4 5.3c.7 1.3 2.4 1.9 3.8 1.2V4.2c0-.9.4-1.5-.5-1.7z"
-      fill={C.gold}
-    />
-
-    <path
-      d="M14.5 2.5a2.75 2.75 0 0 1 2.7 2.7c1.9.4 2.9 2.4 2 4a3.2 3.2 0 0 1 1 4.9 3.2 3.2 0 0 1-2.4 5.3c-.7 1.3-2.4 1.9-3.8 1.2V4.2c0-.9-.4-1.5.5-1.7z"
-      fill="#fff"
-      opacity="0.92"
-    />
-
-    <circle
-      cx="10"
-      cy="9"
-      r="1.1"
-      fill="#2D1469"
-    />
-
-    <circle
-      cx="14"
-      cy="9"
-      r="1.1"
-      fill={C.gold}
-    />
-
-    <path
-      d="M11 12.5h2M11 15h2"
-      stroke="#2D1469"
-      strokeWidth="1.2"
-      strokeLinecap="round"
-    />
+  <svg viewBox="0 0 24 24" className={iconCls} aria-hidden>
+    <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill={C.gold} />
+    <rect x="9.5" y="18" width="5" height="1.6" rx="0.8" fill="#fff" />
+    <rect x="10.5" y="20.2" width="3" height="1.4" rx="0.7" fill="#fff" />
+    <path d="M10.3 9.3l1.7 2.2 1.7-2.2" stroke="#2D1469" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <path d="M12 .6v1.2M4 3.6l.9.9M20 3.6l-.9.9M1.6 9.5h1.3M21.1 9.5h1.3" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" />
   </svg>
 );
 
+/* القيم التربوية: كتاب (قصص) + قلب */
 const IconHeart = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="h-7 w-7 sm:h-8 sm:w-8"
-    aria-hidden
-  >
-    <path
-      d="M12 21.5S3.5 16 2 10.8C.9 7 3.2 3.6 6.7 3.6c2.1 0 3.6 1.1 4.3 2.5h2c.7-1.4 2.2-2.5 4.3-2.5 3.5 0 5.8 3.4 4.7 7.2-1.5 5.2-10 10.7-10 10.7z"
-      fill={C.gold}
-    />
-
-    <path
-      d="M6 12h3l1.5-3 2.5 5L14.5 12H18"
-      stroke="#2D1469"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      fill="none"
-    />
+  <svg viewBox="0 0 24 24" className={iconCls} aria-hidden>
+    <path d="M2.5 10c3-1 6-.8 9.5 1.2v10c-3.5-2-6.5-2.2-9.5-1.2z" fill={C.gold} />
+    <path d="M21.5 10c-3-1-6-.8-9.5 1.2v10c3.5-2 6.5-2.2 9.5-1.2z" fill={C.gold} opacity="0.8" />
+    <path d="M12 9.2S7.4 6.3 7.4 3.9A2.3 2.3 0 0 1 12 3.3a2.3 2.3 0 0 1 4.6.6C16.6 6.3 12 9.2 12 9.2z" fill="#fff" />
   </svg>
 );
 
@@ -704,8 +611,8 @@ const IconHeart = () => (
 const FEATURES = [
   {
     icon: <IconLaptop />,
-    title: "حصص أونلاين فردية",
-    desc: "طفل واحد مع الانستراكتور، تركيز كامل.",
+    title: "حصص فردية (Private)",
+    desc: "أونلاين من سن 5 إلى 17 سنة، طفل واحد مع الانستراكتور وتركيز كامل.",
   },
   {
     icon: <IconReport />,
@@ -719,8 +626,8 @@ const FEATURES = [
   },
   {
     icon: <IconHeart />,
-    title: "غرس قيم تربوية",
-    desc: "القيم مع المهارة في كل رحلة تعلّم.",
+    title: "غرس القيم التربوية",
+    desc: "من خلال قصص الأنبياء والصحابة.",
   },
 ];
 
@@ -736,34 +643,21 @@ const Features = () => {
         backgroundColor: C.band,
         fontFamily: FONT,
       }}
-      className="w-full"
+      className="relative z-10 w-full shadow-[0_-16px_32px_-16px_rgba(45,20,105,0.5)]"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-8 px-5 py-9 sm:px-8 sm:py-12 lg:grid-cols-4 lg:gap-x-10 lg:px-12 lg:py-14">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-1 py-9 sm:gap-7 sm:px-[18px] sm:py-12 lg:grid-cols-4 lg:gap-8 lg:px-4 lg:py-14">
         {FEATURES.map((feature, index) => (
           <motion.div
             key={feature.title}
-            initial={{
-              opacity: 0,
-              y: 14,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              margin: "-40px",
-            }}
-            transition={{
-              duration: 0.5,
-              delay: index * 0.08,
-              ease: EASE,
-            }}
-            className="flex flex-col items-start gap-3"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5, delay: index * 0.08, ease: EASE }}
+            className="flex flex-col items-center gap-3 rounded-3xl bg-[#3A1D80] px-3 py-6 text-center ring-1 ring-white/10 shadow-[0_16px_30px_-12px_rgba(12,4,40,0.75)] sm:px-5 sm:py-8"
           >
             <span
               aria-hidden
-              className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15 sm:h-14 sm:w-14"
+              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 shadow-[0_8px_20px_-6px_rgba(227,160,8,0.45)] sm:h-16 sm:w-16"
             >
               {feature.icon}
             </span>
@@ -773,10 +667,8 @@ const Features = () => {
             </h3>
 
             <p
-              style={{
-                color: C.textOnDark,
-              }}
-              className="text-[13px] font-medium leading-[1.8] sm:text-sm lg:text-[15px]"
+              style={{ color: "#E3DEF3" }}
+              className="text-[13px] font-bold leading-[1.8] sm:text-sm lg:text-[15px]"
             >
               {feature.desc}
             </p>
