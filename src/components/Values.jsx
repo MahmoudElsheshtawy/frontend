@@ -1,149 +1,253 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Sprout, Target, Heart, Sparkles, Lightbulb } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Sprout, Target, Heart, Brain, Sparkles, Play } from "lucide-react";
+import { assets } from "../assets/frontend_assets/assets";
 
 const EASE = [0.25, 0.1, 0.25, 1];
 const FONT = "'Cairo', sans-serif";
 
-const ITEMS = [
+/* ====== غيّر الفيديو من هنا ====== */
+const VIDEO_SRC = assets.myvTrim; // الفيديو من ملف assets (زي كمبوننت About)
+const VIDEO_POSTER = ""; // صورة الغلاف (اختياري)
+
+const POINTS = [
   {
     icon: Sprout,
     title: "قيم تربوية",
-    text: "نغرس في كل تجربة تعليمية قيمة جميلة تساعد طفلك على النمو والتطور.",
+    text: "نغرس في كل تجربة تعليمية قيمة تساعد طفلك على النمو.",
   },
   {
     icon: Target,
     title: "تعلّم له معنى",
-    text: "نربط المعرفة بالتجارب والمواقف العملية ليصبح التعلم أكثر تأثيرًا.",
+    text: "نربط المعرفة بالتجارب العملية فيكون التعلم أكثر تأثيرًا.",
   },
   {
     icon: Heart,
     title: "هوية وقيم",
-    text: "محتوى تعليمي يحترم قيم الأسرة العربية ويساهم في بناء شخصية متوازنة.",
+    text: "محتوى يحترم قيم الأسرة العربية ويبني شخصية متوازنة.",
+  },
+  {
+    icon: Brain,
+    title: "تفكير وثقة",
+    text: "نهتم بكيفية تفكير الطفل وتعامله مع الآخرين وثقته بنفسه.",
   },
 ];
 
+/* حركات الدخول */
+const listVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, x: 28 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.55, ease: EASE } },
+};
+
+const riseVariants = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
+/* ==============================
+   VIDEO CARD
+================================ */
+
+const VideoCard = () => {
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  const start = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.play();
+    setPlaying(true);
+  };
+
+  return (
+    <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px]">
+      {/* زخرفة خلف الفيديو */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -bottom-3 -left-3 h-full w-full rounded-[28px] border-2 border-[#F5B82E]/60 sm:-bottom-4 sm:-left-4 sm:rounded-[34px]"
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#F5B82E]/20 blur-2xl"
+      />
+
+      {/* حاوية الفيديو: من غير خلفية، وأدوات التحكم تظهر عند الـ hover */}
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onTouchStart={() => setHovered(true)}
+        className="relative overflow-hidden rounded-[28px] shadow-[0_28px_60px_-28px_rgba(45,20,105,0.7)] sm:rounded-[34px]"
+      >
+        <video
+          ref={videoRef}
+          src={VIDEO_SRC}
+          poster={VIDEO_POSTER || undefined}
+          preload="metadata"
+          playsInline
+          controls={playing && hovered}
+          onEnded={() => {
+            setPlaying(false);
+            setHovered(false);
+          }}
+          onPause={(e) => {
+            if (e.currentTarget.ended) setPlaying(false);
+          }}
+          className="block aspect-[9/16] h-auto w-full object-contain"
+        />
+
+        {/* زر التشغيل */}
+        {!playing && (
+          <button
+            type="button"
+            onClick={start}
+            aria-label="تشغيل الفيديو"
+            className="group absolute inset-0 grid place-items-center bg-gradient-to-t from-[#231054]/40 via-transparent to-transparent"
+          >
+            <span className="relative grid h-[72px] w-[72px] place-items-center sm:h-20 sm:w-20">
+              <span className="absolute inset-0 animate-ping rounded-full bg-[#F5B82E]/40 [animation-duration:2.2s]" />
+              <span className="relative grid h-full w-full place-items-center rounded-full bg-[#F5B82E] text-[#231054] shadow-[0_12px_30px_-8px_rgba(245,184,46,0.8)] transition-transform duration-300 group-hover:scale-110">
+                <Play size={28} fill="currentColor" className="mr-[-3px] rotate-180" />
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+
+      {/* شارة عائمة */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.5, ease: EASE }}
+        className="absolute -bottom-5 right-4 flex items-center gap-2.5 rounded-2xl bg-white px-4 py-2.5 shadow-[0_14px_30px_-14px_rgba(45,20,105,0.45)] sm:right-6"
+      >
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#F5B82E]/20 text-[#D99A08]">
+          <Sparkles size={18} />
+        </span>
+        <div>
+          <p className="text-[13px] font-black leading-tight text-[#231054]">
+            العلم أساس
+          </p>
+          <p className="text-[11px] font-bold leading-tight text-[#6B6880]">
+            والقيم تصنع الفرق
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+
+/* ==============================
+   MAIN
+================================ */
+
 const Values = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       dir="rtl"
       style={{ fontFamily: FONT }}
-      className="relative w-full overflow-hidden bg-[#F7F3FE] px-3 py-12 sm:px-8 sm:py-16 lg:py-20"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#F7F3FE] to-[#EFE8FB] px-4 py-14 sm:px-8 sm:py-20 lg:py-24"
     >
-      <div className="relative mx-auto max-w-[1000px]">
-        {/* عنوان القسم */}
+      {/* خلفية ناعمة */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#E4DDF6] opacity-70 blur-3xl"
+      />
+
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 lg:grid-cols-2 lg:gap-16">
+        {/* ====== اليمين: النقاط ====== */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="mx-auto mb-8 max-w-2xl px-2 text-center sm:mb-12"
+          variants={reduceMotion ? undefined : listVariants}
+          initial={reduceMotion ? false : "hidden"}
+          whileInView="show"
+          viewport={{ once: true, margin: "-60px" }}
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F5B82E]/40 bg-[#F5B82E]/10 px-5 py-2 text-xs font-extrabold text-[#2D1469] sm:text-sm">
+          <motion.div
+            variants={riseVariants}
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F5B82E]/40 bg-[#F5B82E]/10 px-5 py-2 text-xs font-extrabold text-[#2D1469] sm:text-sm"
+          >
             <Sparkles size={16} className="text-[#D99A08]" />
             فلسفتنا في التعليم
-          </div>
+          </motion.div>
 
-          <h2 className="text-[28px] font-black leading-[2] text-[#231054] sm:text-4xl sm:leading-[1.9] lg:text-5xl lg:leading-[1.8]">
+          <motion.h2
+            variants={riseVariants}
+            className="text-[28px] font-black leading-[1.7] text-[#231054] sm:text-4xl lg:text-[42px]"
+          >
             نبني العقل
             <span className="mx-2 text-[#D99A08]">ونغرس القيم</span>
-          </h2>
+          </motion.h2>
 
-          <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-[2.1] text-[#6B6880] sm:text-base">
-            نؤمن أن التعليم الحقيقي لا يقتصر على اكتساب المعرفة، بل يمتد لبناء
-            شخصية واعية ومبدعة تحمل العلم والأخلاق معًا.
-          </p>
-        </motion.div>
+          <motion.p
+            variants={riseVariants}
+            className="mt-3 max-w-lg text-sm font-medium leading-[2.1] text-[#6B6880] sm:text-base"
+          >
+            في عهد أكاديمي لا نركز فقط على ما يتعلمه الطفل، بل على شخصيته
+            وطريقة تفكيره أيضًا.
+          </motion.p>
 
-        {/* الصندوق الرئيسي */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="relative overflow-hidden rounded-[26px] bg-[#231054] px-5 py-9 shadow-[0_24px_60px_-30px_rgba(45,20,105,0.55)] sm:rounded-[34px] sm:px-10 sm:py-12 lg:px-14 lg:py-14"
-        >
-          {/* زخرفة ثابتة هادية */}
-          <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full border border-white/[0.07]" />
-          <div className="pointer-events-none absolute -left-10 -top-10 h-44 w-44 rounded-full border border-white/[0.07]" />
-          <div className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-[#F5B82E]/10 blur-[90px]" />
-
-          {/* الرسالة (في النص) */}
-          <div className="relative mx-auto max-w-2xl text-center">
-            <div className="mb-5 flex items-center justify-center gap-3">
-              <span className="h-[2px] w-8 bg-[#F5B82E]/70" />
-              <span className="text-sm font-extrabold text-[#F5B82E]">
-                أكثر من مجرد تعليم
-              </span>
-              <span className="h-[2px] w-8 bg-[#F5B82E]/70" />
-            </div>
-
-            <h3 className="text-[22px] font-black leading-[2.1] text-white sm:text-3xl sm:leading-[2] lg:text-[36px] lg:leading-[1.95]">
-              نصنع تجربة تعليمية
-              <br />
-              <span className="text-[#F5B82E]">تصنع فرقًا في المستقبل</span>
-            </h3>
-
-            <div className="mx-auto mt-6 max-w-xl space-y-3 text-sm font-medium leading-[2.1] text-white/75 sm:text-base">
-              <p className="font-extrabold text-white">
-                في عهد أكاديمي، نهتم بالتفاصيل التي تصنع الفارق.
-              </p>
-              <p>
-                لا نركز فقط على ما يتعلمه الطفل، بل نهتم أيضًا بكيفية تفكيره،
-                وتعامله مع الآخرين، وثقته بنفسه.
-              </p>
-              <p>هدفنا أن تكون كل تجربة تعليمية خطوة حقيقية نحو مستقبل أفضل.</p>
-            </div>
-
-            <div className="mt-7 inline-flex items-center gap-3 rounded-2xl bg-white/[0.07] px-5 py-3 text-right">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#F5B82E]/15 text-[#F5B82E]">
-                <Lightbulb size={21} />
-              </span>
-              <div>
-                <p className="text-sm font-black text-white">
-                  العلم أساس، والقيم تصنع الفرق
-                </p>
-                <p className="mt-0.5 text-xs font-semibold text-white/55">
-                  رؤيتنا في بناء جيل المستقبل
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* الكروت */}
-          <div className="relative mt-9 grid gap-4 border-t border-white/10 pt-8 sm:mt-11 sm:grid-cols-3 sm:gap-5 sm:pt-10">
-            {ITEMS.map((item, i) => {
-              const Icon = item.icon;
+          <ol className="mt-7 space-y-3.5">
+            {POINTS.map((point, i) => {
+              const Icon = point.icon;
 
               return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: i * 0.1, ease: EASE }}
-                  className="group flex flex-col items-center rounded-[22px] border border-white/10 bg-white/[0.055] px-5 py-6 text-center transition-colors duration-300 hover:border-[#F5B82E]/40 hover:bg-white/10"
+                <motion.li
+                  key={point.title}
+                  variants={itemVariants}
+                  whileHover={reduceMotion ? undefined : { x: -6 }}
+                  className="group flex items-start gap-4 rounded-2xl border border-[#E6DDF6] bg-white/80 p-4 shadow-[0_10px_26px_-20px_rgba(45,20,105,0.35)] backdrop-blur-sm transition-colors duration-300 hover:border-[#F5B82E]/60 hover:bg-white"
                 >
-                  <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-[#F5B82E]/15 text-[#F5B82E] transition-colors duration-300 group-hover:bg-[#F5B82E] group-hover:text-[#231054]">
-                    <Icon size={24} />
+                  <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#231054] text-[#F5B82E] transition-colors duration-300 group-hover:bg-[#F5B82E] group-hover:text-[#231054]">
+                    <Icon size={22} />
+                    <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#F5B82E] text-[10px] font-black text-[#231054] ring-2 ring-white">
+                      {i + 1}
+                    </span>
                   </span>
 
-                  <h4 className="mb-2 text-base font-black leading-[1.9] text-white">{item.title}</h4>
-
-                  <p className="text-[13px] font-medium leading-[2.05] text-white/65">
-                    {item.text}
-                  </p>
-                </motion.div>
+                  <div className="min-w-0">
+                    <h3 className="text-base font-black leading-[1.7] text-[#231054]">
+                      {point.title}
+                    </h3>
+                    <p className="text-[13px] font-semibold leading-[1.95] text-[#6B6880] sm:text-sm">
+                      {point.text}
+                    </p>
+                  </div>
+                </motion.li>
               );
             })}
-          </div>
+          </ol>
         </motion.div>
 
-        {/* الختام */}
-        <p className="mt-7 text-center text-sm font-extrabold text-[#2D1469]/70 sm:mt-9 sm:text-base">
-          لأن مستقبل أبنائنا يستحق أن نبذل له الأفضل 💛
-        </p>
+        {/* ====== الشمال: الفيديو ====== */}
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, x: -40, scale: 0.97 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="order-first pb-5 lg:order-none lg:pb-0"
+        >
+          <VideoCard />
+        </motion.div>
       </div>
+
+      {/* الختام */}
+      <motion.p
+        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: EASE }}
+        className="relative mt-12 text-center text-sm font-extrabold text-[#2D1469]/70 sm:mt-16 sm:text-base"
+      >
+        لأن مستقبل أبنائنا يستحق أن نبذل له الأفضل 💛
+      </motion.p>
     </section>
   );
 };

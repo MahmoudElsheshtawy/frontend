@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronsLeft, ChevronRight, Star, Palette, BarChart3, Gamepad2 } from "lucide-react";
+import { ChevronsLeft, Sparkles, Palette, BarChart3, Gamepad2 } from "lucide-react";
 import { assets } from "../assets/frontend_assets/assets";
 
 const EASE = [0.25, 0.1, 0.25, 1];
@@ -87,30 +87,64 @@ const TRACKS = [
 const NumberDot = ({ n, className = "" }) => (
   <span
     style={{ backgroundColor: C.goldBright, color: C.purple }}
-    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black xl:h-8 xl:w-8 xl:text-base ${className}`}
+    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black shadow-sm xl:h-8 xl:w-8 xl:text-base ${className}`}
   >
     {n}
   </span>
 );
 
-const Tile = ({ name, label, children }) => (
-  <div className="flex flex-col items-center gap-2 xl:gap-3">
+/* featured: الكارت بيطفو طفو خفيف ومتأخر بحسب floatDelay */
+const Tile = ({ name, label, featured = false, floatDelay = 0, children }) => (
+  <motion.div
+    animate={featured ? { y: [0, -5, 0] } : undefined}
+    transition={featured ? { duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: floatDelay } : undefined}
+    className="flex flex-col items-center gap-2 xl:gap-2.5"
+  >
     <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.25 }}
-      className="relative flex h-[104px] w-[104px] items-center justify-center rounded-[22px] bg-gradient-to-b from-[#EFE9FD] to-[#E0D6F7] shadow-[0_10px_24px_-10px_rgba(75,45,143,0.45)] sm:h-[120px] sm:w-[120px] xl:h-[138px] xl:w-[138px] xl:rounded-[28px]"
+      whileHover={{ y: -5, scale: 1.02 }}
+      transition={{ duration: 0.25, ease: EASE }}
+      style={
+        featured
+          ? { boxShadow: "0 16px 30px -10px rgba(227,160,8,0.5), 0 10px 22px -12px rgba(45,20,105,0.45)" }
+          : undefined
+      }
+      className="relative flex h-[104px] w-[104px] items-center justify-center rounded-[22px] border border-white/80 bg-gradient-to-b from-[#F5F0FF] to-[#E2D8FA] shadow-[0_10px_24px_-10px_rgba(75,45,143,0.45)] sm:h-[118px] sm:w-[118px] xl:h-[132px] xl:w-[132px] xl:rounded-[28px]"
     >
-      <div className="flex h-[84px] w-[84px] flex-col items-center justify-center gap-0.5 rounded-[18px] bg-gradient-to-b from-[#4A2A9C] to-[#25105F] shadow-[inset_0_-6px_14px_rgba(0,0,0,0.25)] sm:h-[96px] sm:w-[96px] xl:h-[116px] xl:w-[116px] xl:gap-1 xl:rounded-[22px]">
+      <div className="flex h-[84px] w-[84px] flex-col items-center justify-center gap-0.5 rounded-[18px] border border-white/15 bg-gradient-to-b from-[#4E2CA3] to-[#230E59] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-6px_14px_rgba(0,0,0,0.28)] sm:h-[96px] sm:w-[96px] xl:h-[112px] xl:w-[112px] xl:gap-1 xl:rounded-[22px]">
         {children}
-        <span dir="ltr" className="text-[11px] font-extrabold text-white sm:text-xs xl:text-[18px]">
-          {name}
-        </span>
+        {name && (
+          <span
+            dir="ltr"
+            style={{ color: "#C4C1D0" }}
+            className="text-[11px] font-extrabold tracking-wide sm:text-xs xl:text-[17px]"
+          >
+            {name}
+          </span>
+        )}
       </div>
     </motion.div>
-    <span style={{ color: C.purple }} className="text-base font-extrabold xl:text-xl">
-      {label}
-    </span>
-  </div>
+    {label && (
+      <span
+        dir="ltr"
+        style={{ color: C.purple, backgroundColor: "rgba(246,188,59,0.22)" }}
+        className="rounded-full px-3 py-0.5 text-[11px] font-extrabold tracking-wide xl:text-[13px]"
+      >
+        {label}
+      </span>
+    )}
+  </motion.div>
+);
+
+/* نجمة صغيرة بتلمع (لمسة زخرفية) */
+const Twinkle = ({ className = "", delay = 0 }) => (
+  <motion.span
+    aria-hidden
+    animate={{ opacity: [0.25, 1, 0.25], scale: [0.8, 1.15, 0.8], rotate: [0, 12, 0] }}
+    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay }}
+    className={`pointer-events-none absolute text-[#E3A008] ${className}`}
+  >
+    <Sparkles className="h-full w-full" strokeWidth={2.2} />
+  </motion.span>
 );
 
 const StageOne = ({ className = "" }) => (
@@ -119,59 +153,96 @@ const StageOne = ({ className = "" }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-40px" }}
     transition={{ duration: 0.6, ease: EASE }}
-    className={`relative flex flex-col items-center rounded-3xl bg-white px-4 pb-5 pt-5 shadow-[0_14px_34px_-18px_rgba(75,45,143,0.35)] xl:rounded-[28px] xl:px-0 xl:pt-[22px] ${className}`}
+    className={`relative xl:rounded-[34px] ${className}`}
   >
-    {/* علامة النجمة: الشكل بس هو اللي بيتدوّر، والنجمة متثبتة في نص الحاوية */}
+    {/* هالة ذهبية ناعمة ورا الكارت */}
     <span
       aria-hidden
-      className="absolute -right-3 top-3 h-11 w-11 xl:-right-[22px] xl:top-[10px] xl:h-[62px] xl:w-[62px]"
+      className="pointer-events-none absolute -inset-3 -z-10 rounded-[40px] bg-[radial-gradient(circle_at_50%_40%,rgba(246,188,59,0.42),transparent_68%)] blur-xl"
+    />
+
+    {/* الإطار: تدرّج ذهبي/بنفسجي بيتحرك ببطء */}
+    <motion.div
+      animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+      transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
+      style={{
+        backgroundImage: `linear-gradient(120deg, ${C.goldBright}, ${C.purpleLight}, ${C.gold}, ${C.purpleLight}, ${C.goldBright})`,
+        backgroundSize: "300% 300%",
+      }}
+      className="relative rounded-3xl p-[2.5px] shadow-[0_28px_56px_-20px_rgba(227,160,8,0.68),0_18px_38px_-16px_rgba(45,20,105,0.55)] xl:rounded-[32px]"
     >
+      {/* شارة المرحلة */}
       <span
-        style={{ backgroundColor: C.goldBright, transform: "rotate(45deg)" }}
-        className="absolute inset-0 rounded-[14px] xl:rounded-[18px]"
-      />
-      <Star
-        className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 xl:h-5 xl:w-5"
-        fill="currentColor"
-        style={{ color: C.purple }}
-        strokeWidth={0}
-      />
-    </span>
+        style={{ backgroundColor: C.purple, borderColor: "rgba(246, 188, 59, 0.6)" }}
+        className="absolute left-1/2 top-0 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border px-4 py-2 text-base font-extrabold text-white shadow-[0_12px_24px_-8px_rgba(45,20,105,0.75)] ring-4 ring-white xl:px-5 xl:py-[11px] xl:text-lg"
+      >
+        <NumberDot n="1" />
+        <span>مرحلة التأسيس</span>
+        <Sparkles aria-hidden className="h-4 w-4 text-[#F6BC3B]" />
+      </span>
 
-    {/* شارة المرحلة */}
-    <span
-      style={{ backgroundColor: C.purple }}
-      className="inline-flex items-center gap-3 rounded-full px-4 py-2 text-base font-extrabold text-white xl:px-5 xl:py-[14px] xl:text-lg"
-    >
-      <NumberDot n="1" />
-      مرحلة التأسيس
-    </span>
-
-    {/* سكراتش ← بايثون */}
-    <div className="mt-4 flex items-start gap-3 xl:mt-[18px] xl:gap-[30px]">
-      <div className="relative">
-        <ChevronRight
+      <div
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 50% 0%, #FFF4D4 0%, #FFFDF7 48%, #F8F4FF 100%)",
+        }}
+        className="relative flex flex-col items-center overflow-hidden rounded-[21.5px] px-4 pb-5 pt-9 xl:rounded-[29.5px] xl:px-4 xl:pb-6 xl:pt-[48px]"
+      >
+        {/* نسيج نقط خفيف */}
+        <span
           aria-hidden
-          className="absolute -right-3 top-[44px] z-10 h-5 w-5 xl:-right-4 xl:top-[54px] xl:h-6 xl:w-6"
-          style={{ color: C.goldBright }}
-          strokeWidth={3.2}
+          className="pointer-events-none absolute inset-0 opacity-[0.35]"
+          style={{
+            backgroundImage: "radial-gradient(rgba(113,85,182,0.22) 1px, transparent 1.2px)",
+            backgroundSize: "16px 16px",
+            maskImage: "linear-gradient(180deg, transparent 0%, #000 55%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 55%, transparent 100%)",
+          }}
         />
-        <Tile label="سكراتش">
-          <ScratchCat className="h-10 w-10 sm:h-11 sm:w-11 xl:h-[70px] xl:w-[70px]" />
-        </Tile>
+
+        {/* دوائر زخرفية */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-[#E4DDF6]/75"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#F6BC3B]/30 blur-[1px]"
+        />
+
+        {/* نجوم صغيرة بتلمع */}
+        <Twinkle className="right-4 top-14 h-4 w-4 xl:right-6 xl:top-[70px] xl:h-5 xl:w-5" delay={0} />
+        <Twinkle className="bottom-8 left-5 h-3.5 w-3.5 xl:bottom-10 xl:left-7 xl:h-4 xl:w-4" delay={0.9} />
+        <Twinkle className="left-6 top-12 h-3 w-3 xl:left-9 xl:top-[64px] xl:h-3.5 xl:w-3.5" delay={1.6} />
+
+        {/* سكراتش ← بايثون */}
+        <div className="relative flex items-start gap-2.5 xl:gap-[26px]">
+          <div className="relative">
+            <Tile  featured>
+              <ScratchCat className="h-10 w-10 sm:h-11 sm:w-11 xl:h-[68px] xl:w-[68px]" />
+            </Tile>
+          </div>
+
+          <div className="flex flex-col items-center pt-[36px] sm:pt-[44px] xl:pt-[52px]">
+            <motion.div
+              animate={{ x: [-2, 2, -2] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ChevronsLeft
+                aria-hidden
+                className="h-5 w-5 shrink-0 xl:h-6 xl:w-6"
+                style={{ color: C.gold }}
+                strokeWidth={3.2}
+              />
+            </motion.div>
+          </div>
+
+          <Tile name="python" featured floatDelay={0.6}>
+            <PythonLogo className="h-9 w-9 sm:h-10 sm:w-10 xl:h-[60px] xl:w-[60px]" />
+          </Tile>
+        </div>
       </div>
-
-      <ChevronsLeft
-        aria-hidden
-        className="mt-[40px] h-5 w-5 shrink-0 sm:mt-[48px] xl:mt-[58px] xl:h-6 xl:w-6"
-        style={{ color: C.goldBright }}
-        strokeWidth={3}
-      />
-
-      <Tile name="Python" label="بايثون">
-        <PythonLogo className="h-8 w-8 sm:h-9 sm:w-9 xl:h-[56px] xl:w-[56px]" />
-      </Tile>
-    </div>
+    </motion.div>
   </motion.div>
 );
 
@@ -226,17 +297,37 @@ const TrackCard = ({ title, sub, bg, icon, index, className = "" }) => (
 
 /* =====================================================
    نسخة الشاشات الكبيرة: لوحة 1440×555 بتتصغّر تلقائياً
+   مرحلة التأسيس يمين (أعلى)، مرحلة التخصص شمال (أنزل بوضوح)
    ===================================================== */
 const W = 1440;
 const H = 555;
 
-const LINES = [
-  "M744,236 C900,262 1150,300 1244,376", // الفن الرقمي
-  "M729,238 C800,292 930,320 967,376", // تحليل البيانات
-  "M719,238 C732,300 706,342 691,376", // تطوير الألعاب
-  "M712,238 C620,272 470,312 416,376", // تطوير التطبيقات
-  "M697,236 C450,262 250,305 143,376", // تطوير الويب
+/* مراكز كروت المسارات (من اليمين لليسار) */
+const TRACK_XS = [1253, 976, 699, 421, 144];
+const LINE_START = { x: 699, y: 275 }; /* تحت مرحلة التخصص (الكارت بيغطي أول الخط) */
+const LINE_END_Y = 408; /* قريب من أعلى الكروت (416) */
+
+/* نفس شكل المروحة في التابلت: نزول مستقيم، تعرّج ناعم، وصول رأسي */
+const LINES = TRACK_XS.map((x) => {
+  const { x: sx, y: sy } = LINE_START;
+  const drop = LINE_END_Y - sy;
+  const c1 = sy + drop * 0.55;
+  const c2 = sy + drop * 0.4;
+  return `M${sx},${sy} C${sx},${c1} ${x},${c2} ${x},${LINE_END_Y}`;
+});
+
+/* النقط الذهبية بين المرحلتين (من اليمين لليسار) */
+const CONNECTOR_DOTS = [
+  { cx: 972, cy: 182, r: 6 },
+  { cx: 951, cy: 192, r: 5.5 },
+  { cx: 930, cy: 202, r: 5 },
 ];
+
+/* انيميشن تتابع للنقط: كل نقطة تنبض بعد اللي قبلها */
+const dotPulse = (i) => ({
+  animate: { opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] },
+  transition: { duration: 1.2, repeat: Infinity, ease: "easeInOut", delay: i * 0.25 },
+});
 
 const DesktopCanvas = () => {
   const ref = useRef(null);
@@ -286,29 +377,47 @@ const DesktopCanvas = () => {
               transition={{ duration: 1.1, delay: 0.35 + i * 0.08, ease: EASE }}
             />
           ))}
+
+          {/* نقطة صغيرة في نهاية كل خط */}
+          {TRACK_XS.map((x, i) => (
+            <motion.circle
+              key={x}
+              cx={x}
+              cy={LINE_END_Y}
+              r="5"
+              fill={C.dots}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: 1.2 + i * 0.08 }}
+            />
+          ))}
         </svg>
 
         {/* نقط الوصل الذهبية */}
-        {[
-          { l: 930, t: 143, r: 5 },
-          { l: 951, t: 137, r: 5.5 },
-          { l: 972, t: 131, r: 6 },
-        ].map((d, i) => (
+        {CONNECTOR_DOTS.map((d, i) => (
           <motion.span
             key={i}
             aria-hidden
-            initial={{ opacity: 0, scale: 0 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: 0.5 + i * 0.12 }}
+            {...dotPulse(i)}
             className="absolute rounded-full"
-            style={{ left: d.l, top: d.t, width: d.r * 2, height: d.r * 2, backgroundColor: C.dots }}
+            style={{
+              left: d.cx - d.r,
+              top: d.cy - d.r,
+              width: d.r * 2,
+              height: d.r * 2,
+              backgroundColor: C.dots,
+            }}
           />
         ))}
 
-        <StageTwo className="xl:absolute xl:left-[501px] xl:top-[44px] xl:h-[165px] xl:w-[400px]" />
-        <StageOne className="xl:absolute xl:right-[26px] xl:top-[29px] xl:h-[304px] xl:w-[428px]" />
+        {/* مرحلة التأسيس (يمين، أعلى بكتير) */}
+        <StageOne className="xl:absolute xl:right-[26px] xl:top-[30px] xl:w-[428px]" />
 
+        {/* مرحلة التخصص (شمال، أنزل بوضوح) */}
+        <StageTwo className="xl:absolute xl:left-[501px] xl:top-[120px] xl:h-[165px] xl:w-[400px]" />
+
+        {/* المسارات */}
         <div className="absolute left-[11px] right-[54px] top-[416px] grid grid-cols-5 gap-3">
           {TRACKS.map((t, i) => (
             <TrackCard key={t.key} {...t} index={i} />
@@ -324,8 +433,13 @@ const DesktopCanvas = () => {
    ===================================================== */
 const Dots = () => (
   <div aria-hidden className="mx-auto flex flex-col items-center gap-1.5 py-3">
-    {[4, 5, 6].map((r) => (
-      <span key={r} className="rounded-full" style={{ width: r * 2, height: r * 2, backgroundColor: C.dots }} />
+    {[4, 5, 6].map((r, i) => (
+      <motion.span
+        key={r}
+        {...dotPulse(i)}
+        className="rounded-full"
+        style={{ width: r * 2, height: r * 2, backgroundColor: C.dots }}
+      />
     ))}
   </div>
 );
@@ -354,7 +468,7 @@ const Fan = () => (
 
 const CompactLayout = () => (
   <div className="rounded-[28px] border border-[#E8E1F8] bg-gradient-to-b from-[#F3EFFC] to-[#EBE4F9] p-4 sm:p-6 xl:hidden overflow-hidden">
-    <StageOne className="mx-auto w-full max-w-md" />
+    <StageOne className="mx-auto mt-5 w-full max-w-md" />
     <Dots />
     <StageTwo className="mx-auto w-full max-w-md" />
     <Fan />
@@ -376,7 +490,7 @@ const CompactLayout = () => (
    ===================================================== */
 const Journey = () => {
   return (
-    <section dir="rtl" style={{ fontFamily: FONT }} className="w-full bg-white">
+    <section id="journey" dir="rtl" style={{ fontFamily: FONT }} className="w-full bg-white">
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');`}</style>
 
       <div className="mx-auto w-full max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
@@ -400,8 +514,8 @@ const Journey = () => {
             transition={{ duration: 0.5, delay: 0.05, ease: EASE }}
             className="text-3xl font-black leading-[1.6] sm:text-4xl lg:text-5xl"
           >
-            <span style={{ color: C.purple }}>رحلة</span>{" "}
-            <span style={{ color: C.gold }}>المبرمج الصغير</span>
+            <span style={{ color: C.purple }}>مسار</span>{" "}
+            <span style={{ color: C.gold }}>متكامل</span>
           </motion.h2>
 
           <motion.p
@@ -412,9 +526,21 @@ const Journey = () => {
             style={{ color: C.text }}
             className="text-[15px] font-semibold leading-[1.9] sm:text-base lg:text-lg"
           >
-            مسار متكامل ينمّي مهارات طفلك خطوة بخطوة — من التأسيس، للتخصص، لحد
-            التخرّج بمحفظة مشاريع حقيقية.
+            مش بس كورس، هو مسار متكامل بينمي مهارات طفلك خطوة بخطوة من التأسيس
+            للاحتراف.
           </motion.p>
+
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15, ease: EASE }}
+            style={{ backgroundColor: "rgba(227,160,8,0.14)", color: C.purple }}
+            className="mt-1 inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-extrabold sm:text-base"
+          >
+            <span aria-hidden>🎮</span>
+            الطالب بيبرمج أكثر من 24 مشروعًا ولعبة خاصة به
+          </motion.span>
         </div>
 
         <DesktopCanvas />

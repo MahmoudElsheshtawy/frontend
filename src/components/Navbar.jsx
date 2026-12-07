@@ -107,10 +107,28 @@ const COUNTRIES = [
   { iso: "QA", group: "الخليج العربي", name: "قطر", dial: "974", min: 8, max: 8, ph: "33123456" },
   { iso: "BH", group: "الخليج العربي", name: "البحرين", dial: "973", min: 8, max: 8, ph: "36001234" },
   { iso: "OM", group: "الخليج العربي", name: "عُمان", dial: "968", min: 8, max: 8, ph: "92123456" },
-
+  { iso: "JO", group: "الخليج العربي", name: "الأردن", dial: "962", min: 9, max: 9, ph: "790000000" },
+  { iso: "LB", group: "الخليج العربي", name: "لبنان", dial: "961", min: 7, max: 8, ph: "12345678" },
+  { iso: "SY", group: "الخليج العربي", name: "سوريا", dial: "963", min: 9, max: 9, ph: "944444444" },
+  { iso: "IQ", group: "الخليج العربي", name: "العراق", dial: "964", min: 10, max: 10, ph: "7701234567" },
+  { iso: "PS", group: "الخليج العربي", name: "فلسطين", dial: "970", min: 9, max: 9, ph: "597123456" },
+  { iso: "YE", group: "الخليج العربي", name: "اليمن", dial: "967", min: 9, max: 9, ph: "712345678" },
+  { iso: "LY", group: "افريقا", name: "ليبيا", dial: "218", min: 9, max: 10, ph: "912345678" },
+  { iso: "SD", group: "افريقا", name: "السودان", dial: "249", min: 9, max: 9, ph: "912345678" },
+  { iso: "SS", group: "افريقا", name: "جنوب السودان", dial: "211", min: 9, max: 9, ph: "912345678" },
+  { iso: "TN", group: "افريقا", name: "تونس", dial: "216", min: 8, max: 8, ph: "21234567" },
+  { iso: "DZ", group: "افريقا", name: "الجزائر", dial: "213", min: 9, max: 9, ph: "123456789" },
+  { iso: "MA", group: "افريقا", name: "المغرب", dial: "212", min: 9, max: 9, ph: "123456789" },
+  { iso: "MR", group: "افريقا", name: "موريتانيا", dial: "222", min: 8, max: 8, ph: "22345678" },
+  { iso: "SO", group: "افريقا", name: "الصومال", dial: "252", min: 7, max: 9, ph: "612345678" },
+  { iso: "DJ", group: "افريقا", name: "جيبوتي", dial: "253", min: 8, max: 8, ph: "77123456" },
+  { iso: "KM", group: "افريقا", name: "جزر القمر", dial: "269", min: 7, max: 7, ph: "3212345" },
+  
+  
 ];
 
-const GROUPS = ["مصر", "الخليج العربي", ];
+const GROUPS = ["مصر", "الخليج العربي", "افريقا"];
+    
 
 // يرجّع الرقم من غير كود الدولة ومن غير الصفر الأول
 const cleanPhone = (v, c) => {
@@ -945,6 +963,18 @@ const RegistrationModal = ({ onClose }) => {
 /* =====================================================
    روابط النافبار
 ===================================================== */
+// import React, { useEffect, useState } from "react";
+// import { Link, useLocation, useNavigate } from "react-router-dom";
+// import { AnimatePresence } from "framer-motion";
+// import { Menu, X } from "lucide-react";
+
+// import { assets } from "../assets/frontend_assets/assets";
+// // عدّل المسار لو ملف الهيرو في مكان تاني
+// import { RegistrationModal } from "./Hero";
+
+// const FONT = "'Cairo', sans-serif";
+// const NAV_HEIGHT = 72;
+
 const links = [
   { name: "رحلة التعلم", ids: ["journey"], match: "رحلة المبرمج الصغير" },
   { name: "الكورسات", ids: ["courses"], match: "كورسات ومسارات طفلك" },
@@ -960,9 +990,7 @@ const pageLinks = [{ name: "للآباء", to: "/parents" }];
 const Navbar = () => {
   const [showSidebar, setShowSidebar] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const lastY = useRef(0);
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -970,13 +998,7 @@ const Navbar = () => {
     let ticking = false;
 
     const update = () => {
-      const y = window.scrollY;
-      if (Math.abs(y - lastY.current) > 8) {
-        setHidden(y > lastY.current && y > 80);
-        lastY.current = y;
-      }
-      if (y <= 10) setHidden(false);
-      setScrolled(y > 10);
+      setScrolled(window.scrollY > 10);
       ticking = false;
     };
 
@@ -987,6 +1009,7 @@ const Navbar = () => {
       }
     };
 
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -1006,10 +1029,10 @@ const Navbar = () => {
     );
   };
 
+  // الـ Navbar ثابت ظاهر دايمًا، فنخصم ارتفاعه عشان القسم ما يتغطّاش
   const targetTop = (el) => {
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const goingDown = top > window.scrollY;
-    return Math.max(top - (goingDown ? 16 : NAV_HEIGHT), 0);
+    return Math.max(top - NAV_HEIGHT - 8, 0);
   };
 
   const goToSection = (item) => {
@@ -1050,9 +1073,9 @@ const Navbar = () => {
 
       {/* Navbar */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 bg-white transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow duration-300 ${
           scrolled ? "shadow-[0_8px_24px_-18px_rgba(45,20,105,0.35)]" : ""
-        } ${hidden && !showSidebar ? "-translate-y-full" : "translate-y-0"}`}
+        }`}
       >
         <nav
           aria-label="التنقل الرئيسي"
@@ -1066,10 +1089,6 @@ const Navbar = () => {
                 className="h-auto w-[7rem] object-contain md:w-[8rem]"
               />
             </Link>
-
-            <p className="hidden w-[110px] border-s border-[#E5E0F0] ps-3 text-[11px] font-medium leading-[1.7] text-[#77718B] xl:block">
-              وعهدنا أن نبني الجيل القادم
-            </p>
           </div>
 
           <ul className="hidden items-center gap-7 lg:flex">

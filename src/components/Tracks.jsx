@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Values from "./Values";
 import {
@@ -35,6 +34,35 @@ const C = {
 const FONT = "'Cairo', sans-serif";
 const WHATSAPP = "https://wa.me/201121360736"; // واتساب الأكاديمية
 const COURSE_LABELS = ["الكورس الأول", "الكورس الثاني", "الكورس الثالث"];
+
+/* رابط واتساب برسالة جاهزة فيها بيانات الكورس المضغوط عليه */
+const buildWhatsAppLink = (course) => {
+  const { title, english, age, duration, sessions, price, unit } = course;
+
+  const message = `السلام عليكم 👋
+أنا مهتم بالاستفسار عن:
+
+📚 الكورس: ${title} (${english})
+👦 السن: ${age}
+📅 المدة: ${duration}
+⏱️ عدد الحصص: ${sessions}
+💰 السعر: ${price} ${unit}
+
+ممكن تفاصيل أكتر عن الكورس وطريقة الحجز والمواعيد المتاحة؟`;
+
+  return `${WHATSAPP}?text=${encodeURIComponent(message)}`;
+};
+
+/* هوية لونية خفيفة لكل مجال */
+const THEMES = {
+  1: { accent: "#F2A900", soft: "#FFF9E8", border: "#F7E3A6", chip: "#FDF0C4" }, // Scratch
+  2: { accent: "#3C8DD9", soft: "#F1F7FE", border: "#D3E6F8", chip: "#E0EEFB" }, // Python
+  7: { accent: "#E64B9A", soft: "#FFF2F8", border: "#F9D3E5", chip: "#FCE0EE" }, // Digital Art
+  3: { accent: "#F16529", soft: "#FFF5EF", border: "#FAD9C7", chip: "#FDE6D9" }, // Web
+  4: { accent: "#7545D5", soft: "#F6F1FE", border: "#E0D3F8", chip: "#EBE0FC" }, // Game
+  5: { accent: "#0891B2", soft: "#EDFAFD", border: "#C4E9F2", chip: "#D9F2F8" }, // Mobile
+  6: { accent: "#25A765", soft: "#F0FAF5", border: "#CBEBDA", chip: "#DDF3E7" }, // Data
+};
 
 /* ==============================
    COURSE LOGOS
@@ -472,8 +500,11 @@ const StageHeader = ({ number, label, title, subtitle, badge, BadgeIcon }) => (
 const CHIP_ICON_COLORS = (Icon) =>
   Icon === Users ? "#3C8DD9" : Icon === CalendarDays ? "#E64B9A" : "#25A765";
 
-const Chip = ({ icon: Icon, children }) => (
-  <span className="flex items-center gap-1.5 rounded-full bg-[#F5F1FB] px-2.5 py-1.5 text-[10.5px] font-extrabold text-[#3B3552]">
+const Chip = ({ icon: Icon, bg, children }) => (
+  <span
+    className="flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-extrabold text-[#3B3552] sm:px-2.5 sm:py-1.5 sm:text-[10.5px]"
+    style={{ backgroundColor: bg }}
+  >
     <Icon size={13} strokeWidth={2.4} style={{ color: CHIP_ICON_COLORS(Icon) }} />
     {children}
   </span>
@@ -492,12 +523,13 @@ const PriceLine = ({ price, unit, size = "lg" }) => (
 );
 
 /* ==============================
-   COURSE CARD (موحّد: التأسيس 300px · المتخصصة 320px)
+   COURSE CARD (لكل مجال هوية لونية خفيفة)
 ================================ */
 
 const CourseCard = ({ course, index, onOpen }) => {
   const { title, english, description, age, duration, sessions, price, unit, icon, fullTile } =
     course;
+  const t = THEMES[course.id];
 
   return (
     <motion.article
@@ -505,17 +537,22 @@ const CourseCard = ({ course, index, onOpen }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.5, delay: index * 0.07, ease: EASE }}
-      whileHover={{
-        y: -4,
-        boxShadow: "0 14px 30px -18px rgba(45,20,105,0.3)",
-      }}
-      className={`flex h-full w-full flex-col gap-3.5 rounded-2xl bg-white px-4 py-[17px] sm:gap-4 sm:px-5 shadow-[0_10px_28px_-18px_rgba(45,20,105,0.28)] transition-shadow`}
+      whileHover={{ y: -4, boxShadow: "0 14px 30px -18px rgba(45,20,105,0.3)" }}
+      style={{ backgroundColor: t.soft, borderColor: t.border }}
+      className="relative flex h-full w-full flex-col gap-[18px] overflow-hidden rounded-2xl border px-5 pb-6 pt-8 sm:gap-4 sm:pb-[17px] sm:pt-[22px] shadow-[0_10px_28px_-18px_rgba(45,20,105,0.28)] transition-shadow"
     >
+      {/* شريط اللون العلوي */}
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-1.5"
+        style={{ backgroundColor: t.accent }}
+      />
+
       {/* الأيقونة + الاسم */}
       <div className="flex items-center gap-3.5">
         <div
-          className={`grid h-[60px] w-[60px] shrink-0 place-items-center overflow-hidden rounded-2xl shadow-[0_4px_12px_-4px_rgba(45,20,105,0.25)] ${
-            fullTile ? "" : "bg-[#F5F1FB]"
+          className={`grid h-[68px] w-[68px] shrink-0 place-items-center overflow-hidden rounded-2xl shadow-[0_4px_12px_-4px_rgba(45,20,105,0.25)] sm:h-[60px] sm:w-[60px] ${
+            fullTile ? "" : "bg-white"
           }`}
         >
           {icon}
@@ -524,12 +561,13 @@ const CourseCard = ({ course, index, onOpen }) => {
         <div className="min-w-0 flex-1">
           <span
             dir="ltr"
-            className="block text-start text-[11px] font-bold leading-none text-[#5E5876]"
+            className="block text-start text-xs font-extrabold leading-none sm:text-[11px]"
+            style={{ color: t.accent }}
           >
             {english}
           </span>
           <h4
-            className="mt-1.5 text-[17px] font-black leading-[1.45]"
+            className="mt-1.5 text-[19px] font-black leading-[1.45] sm:text-[17px]"
             style={{ color: C.purple }}
           >
             {title}
@@ -538,20 +576,23 @@ const CourseCard = ({ course, index, onOpen }) => {
       </div>
 
       {/* الوصف */}
-      <p className="text-[12.5px] sm:min-h-[74px] font-bold leading-[1.95] text-[#5E5876]">
+      <p className="text-[14px] font-bold leading-[2] text-[#5E5876] sm:min-h-[74px] sm:text-[12.5px] sm:leading-[1.95]">
         {description}
       </p>
 
       {/* المعلومات */}
       <div className="flex flex-wrap items-center gap-2">
-        <Chip icon={Users}>{age}</Chip>
-        <Chip icon={CalendarDays}>{duration}</Chip>
-        <Chip icon={Clock3}>{sessions}</Chip>
+        <Chip icon={Users} bg={t.chip}>{age}</Chip>
+        <Chip icon={CalendarDays} bg={t.chip}>{duration}</Chip>
+        <Chip icon={Clock3} bg={t.chip}>{sessions}</Chip>
       </div>
 
       {/* السعر + الزرار */}
       <div className="mt-auto flex flex-col gap-3 pt-1">
-        <div className="flex items-center justify-between rounded-xl bg-[#F5F1FB] px-4 py-3">
+        <div
+          className="flex items-center justify-between rounded-xl px-4 py-4 sm:py-3"
+          style={{ backgroundColor: t.chip }}
+        >
           <span className="text-[11px] font-extrabold text-[#5E5876]">السعر</span>
           <PriceLine price={price} unit={unit} />
         </div>
@@ -559,7 +600,7 @@ const CourseCard = ({ course, index, onOpen }) => {
         <button
           type="button"
           onClick={() => onOpen(course)}
-          className="group flex h-11 w-full items-center justify-center gap-2 rounded-full text-[13px] font-extrabold text-white shadow-[0_10px_22px_-12px_rgba(45,20,105,0.7)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
+          className="group flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-extrabold text-white shadow-[0_10px_22px_-12px_rgba(45,20,105,0.7)] sm:h-11 sm:text-[13px] transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
           style={{ background: "linear-gradient(135deg, #2D1469 0%, #4B2D8F 100%)" }}
         >
           اعرف المزيد
@@ -603,8 +644,11 @@ const Rich = ({ text }) =>
     )
   );
 
-const MetaChip = ({ icon: Icon, children }) => (
-  <span className="flex items-center gap-1.5 rounded-full bg-[#F5F1FB] px-3.5 py-2 text-[13px] font-bold text-[#3B3552]">
+const MetaChip = ({ icon: Icon, bg = "#F5F1FB", children }) => (
+  <span
+    className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-bold text-[#3B3552]"
+    style={{ backgroundColor: bg }}
+  >
     <Icon size={14} />
     {children}
   </span>
@@ -614,6 +658,7 @@ const CourseModal = ({ course, onClose }) => {
   const closeRef = useRef(null);
   const { title, english, description, age, duration, sessions, price, unit, icon, fullTile, details } =
     course;
+  const t = THEMES[course.id];
 
   // قفل سكرول الصفحة + إغلاق بزر Esc
   useEffect(() => {
@@ -692,6 +737,9 @@ const CourseModal = ({ course, onClose }) => {
           </button>
         </div>
 
+        {/* شريط لون المجال */}
+        <div className="h-1.5 shrink-0" style={{ backgroundColor: t.accent }} />
+
         {/* المحتوى */}
         <div className="flex-1 space-y-7 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6">
           <p className="text-sm font-medium leading-[2.15] text-[#3B3552] sm:text-[15px]">
@@ -700,14 +748,14 @@ const CourseModal = ({ course, onClose }) => {
 
           {/* معلومات سريعة */}
           <div className="flex flex-wrap items-center gap-2">
-            <MetaChip icon={Users}>{age}</MetaChip>
-            <MetaChip icon={CalendarDays}>{duration}</MetaChip>
-            <MetaChip icon={Clock3}>{sessions}</MetaChip>
+            <MetaChip icon={Users} bg={t.chip}>{age}</MetaChip>
+            <MetaChip icon={CalendarDays} bg={t.chip}>{duration}</MetaChip>
+            <MetaChip icon={Clock3} bg={t.chip}>{sessions}</MetaChip>
           </div>
 
           <div
             className="flex items-baseline gap-2 rounded-2xl px-5 py-4"
-            style={{ backgroundColor: "#F5F1FB" }}
+            style={{ backgroundColor: t.soft, border: `1px solid ${t.border}` }}
           >
             <strong className="text-2xl font-black" style={{ color: C.gold }}>
               {price}
@@ -838,25 +886,16 @@ const CourseModal = ({ course, onClose }) => {
 
         {/* الأزرار (ثابتة تحت) */}
         <div className="border-t border-[#EDE6F8] bg-white px-5 py-4 sm:px-7">
-          <div className="flex flex-col gap-2.5 sm:flex-row">
-            <Link
-              to="/register"
-              onClick={onClose}
-              className="inline-flex h-12 flex-1 items-center justify-center rounded-full text-sm font-black transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
-              style={{ backgroundColor: "#F5B82E", color: C.purple }}
-            >
-              احجز حصة تجريبية
-            </Link>
-
+          <div className="flex">
             <a
-              href={WHATSAPP}
+              href={buildWhatsAppLink(course)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 text-sm font-black transition duration-300 hover:-translate-y-0.5 hover:bg-[#F5F1FB]"
-              style={{ borderColor: C.purple, color: C.purple }}
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-sm font-black text-white transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
+              style={{ backgroundColor: "#25D366" }}
             >
               <MessageCircle size={18} strokeWidth={2.2} />
-              استفسر على الواتساب
+              استفسر واحجز على الواتساب
             </a>
           </div>
 
@@ -939,7 +978,7 @@ const Tracks = () => {
               BadgeIcon={Flag}
             />
 
-            <div className="grid grid-cols-1 justify-center gap-3.5 sm:grid-cols-[minmax(0,300px)] sm:gap-5 lg:grid-cols-[repeat(3,minmax(0,300px))]">
+            <div className="grid grid-cols-1 justify-center gap-3.5 sm:grid-cols-[minmax(0,340px)] sm:gap-5 lg:grid-cols-[repeat(3,minmax(0,340px))]">
               {FOUNDATION.map((course, index) => (
                 <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
               ))}
@@ -973,7 +1012,7 @@ const Tracks = () => {
               BadgeIcon={Rocket}
             />
 
-            <div className="grid grid-cols-1 justify-center gap-3.5 sm:gap-4 sm:grid-cols-[repeat(2,minmax(0,310px))] xl:grid-cols-[repeat(4,minmax(0,310px))]">
+            <div className="grid grid-cols-1 justify-center gap-3.5 sm:gap-4 sm:grid-cols-[repeat(2,minmax(0,290px))] xl:grid-cols-[repeat(4,minmax(0,290px))]">
               {SPECIALIZED.map((course, index) => (
                 <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
               ))}

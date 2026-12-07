@@ -668,7 +668,7 @@ const Features = () => {
 
             <p
               style={{ color: "#E3DEF3" }}
-              className="text-[13px] font-bold leading-[1.8] sm:text-sm lg:text-[15px]"
+              className="text-[13px] font-medium leading-[1.8] sm:text-sm lg:text-[15px]"
             >
               {feature.desc}
             </p>
