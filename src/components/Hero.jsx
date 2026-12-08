@@ -360,7 +360,6 @@ const RegistrationModal = ({ onClose }) => {
 /* ================================
    HERO IMAGE
 ================================ */
-
 const HeroImage = () => {
   return (
     <motion.div
@@ -377,10 +376,10 @@ const HeroImage = () => {
         delay: 0.15,
         ease: EASE,
       }}
-      className="mx-auto w-full max-w-md sm:max-w-lg lg:max-w-xl"
+      className="w-[calc(100%+20px)] max-w-[468px] justify-self-center sm:max-w-[532px] lg:max-w-[596px]"
     >
       <img
-        src={assets.herooooo}
+        src={assets.mainnnnn}
         alt="طفل يتعلم البرمجة على اللابتوب"
         draggable={false}
         className="aspect-[4/3] w-full select-none rounded-3xl object-cover shadow-[0_18px_40px_-18px_rgba(45,20,105,0.35)] sm:aspect-[16/11]"
