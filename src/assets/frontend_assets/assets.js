@@ -37,7 +37,7 @@ import herooooo from './herooooo.jpg'
 import logowhite from './logowhite.png'
 import scratchtt from './scratchtt.png'
 import myvTrim from './myvTrim.mp4'
-import mainnnnn from './mainnnnn.png'
+import mainnnnnnu from './mainnnnnnu.png'
 
 
 
@@ -47,7 +47,7 @@ export const assets = {
     heeeroo,
     hero_img,
     cart_icon,
-    mainnnnn,
+    mainnnnnnu,
     myvTrim,
     herooooo,
     ggggg,

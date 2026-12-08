@@ -360,44 +360,30 @@ const RegistrationModal = ({ onClose }) => {
 /* ================================
    HERO IMAGE
 ================================ */
-const HeroImage = () => {
-  return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        scale: 0.97,
-      }}
-      animate={{
-        opacity: 1,
-        scale: 1,
-      }}
-      transition={{
-        duration: 0.7,
-        delay: 0.15,
-        ease: EASE,
-      }}
-      className="w-[calc(100%+20px)] max-w-[468px] justify-self-center sm:max-w-[532px] lg:max-w-[596px]"
-    >
-      <img
-        src={assets.mainnnnn}
-        alt="طفل يتعلم البرمجة على اللابتوب"
-        draggable={false}
-        className="aspect-[4/3] w-full select-none rounded-3xl object-cover shadow-[0_18px_40px_-18px_rgba(45,20,105,0.35)] sm:aspect-[16/11]"
-      />
-    </motion.div>
-  );
-};
+const HeroImage = () => (
+  <motion.div
+    initial={{ opacity: 0, scale: 0.97 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
+    className="mx-auto w-full max-w-[420px]  sm:max-w-[520px] sm:px-0 lg:max-w-[600px] xl:max-w-[680px]"
+  >
+    <img
+      src={assets.mainnnnnnu}
+      alt="طفل يتعلم البرمجة على اللابتوب"
+      draggable={false}
+      className="block h-auto w-full select-none rounded-2xl shadow-[0_8px_24px_-16px_rgba(45,20,105,0.18)] sm:rounded-3xl"
+    />
+  </motion.div>
+);
 
 /* ================================
    HERO SECTION
 ================================ */
-
 const HeroSection = ({ onRegister }) => {
   const goToCourses = () => {
-    document.getElementById("courses")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    document
+      .getElementById("courses")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -409,143 +395,91 @@ const HeroSection = ({ onRegister }) => {
       }}
       className="relative isolate w-full overflow-hidden lg:flex lg:min-h-[70vh] lg:items-center"
     >
-      {/* Background Circle */}
-
       <span
         aria-hidden
-        style={{
-          backgroundColor: C.tint,
-        }}
+        style={{ backgroundColor: C.tint }}
         className="pointer-events-none absolute -left-20 -top-24 -z-10 h-[200px] w-[200px] rounded-full sm:-left-24 sm:-top-32 sm:h-[320px] sm:w-[320px]"
       />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-5 pb-10 pt-8 sm:gap-10 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-14 lg:px-12 lg:py-14">
-        {/* Text Content */}
-
+      <div className="mx-auto grid w-full max-w-[1400px] items-center gap-5 px-4 pb-6 pt-5 sm:gap-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-6 lg:px-6 lg:py-6">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
           className="flex flex-col items-start gap-4 text-start sm:gap-5"
         >
-          {/* Badge */}
-
-        
-
-          {/* Heading */}
-
           <motion.h1
             variants={fade}
-            style={{
-              color: C.darkPurple,
-            }}
-            className="text-[1.8rem] font-black leading-[1.4] sm:text-4xl sm:leading-[1.35] lg:text-[2.9rem] xl:text-[3.2rem]"
+            style={{ color: C.darkPurple }}
+            className="text-[1.8rem] font-black leading-[1.4] sm:text-4xl sm:leading-[1.35] lg:text-[2.5rem] xl:text-[3.2rem]"
           >
             أول أكاديمية بتعلّم
-
-            <span
-              className="block"
-              style={{
-                color: C.gold,
-              }}
-            >
+            <span className="block" style={{ color: C.gold }}>
               البرمجة والقيم التربوية
             </span>
           </motion.h1>
 
-          {/* Description */}
-
           <motion.p
             variants={fade}
-            style={{
-              color: C.text,
-            }}
+            style={{ color: C.text }}
             className="max-w-lg text-[15px] font-bold leading-[1.9] sm:text-base lg:text-lg"
           >
-            طفلك يتعلّم البرمجة من التأسيس للاحتراف، ويكتسب
-            القيم التربوية من خلال قصص الأنبياء والصحابة.
+            طفلك يتعلّم البرمجة من التأسيس للاحتراف، ويكتسب القيم التربوية من
+            خلال قصص الأنبياء والصحابة.
           </motion.p>
-  <motion.span
+
+          <motion.span
             variants={fade}
-            style={{
-              backgroundColor: C.purple,
-            }}
+            style={{ backgroundColor: C.purple }}
             className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white sm:text-sm lg:text-[15px]"
           >
             <span aria-hidden>🚀</span>
-
             <span>
-              أونلاين من{" "}
-              <span style={{ color: C.gold }}>
-                5 إلى 17 سنة
-              </span>
+              أونلاين من <span style={{ color: C.gold }}>5 إلى 17 سنة</span>
             </span>
           </motion.span>
-          {/* Buttons */}
 
           <motion.div
             variants={fade}
-            className="mt-1 grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto"
+            className="mt-1 grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap"
           >
-            {/* Register Button */}
-
             <motion.button
               type="button"
               onClick={onRegister}
               whileTap={{ scale: 0.96 }}
               whileHover={{ y: -3 }}
-              style={{
-                backgroundColor: C.purple,
-                borderColor: C.purple,
-              }}
-              className="flex h-12 items-center justify-center whitespace-nowrap rounded-xl border-2 px-3 text-sm font-bold text-white shadow-md shadow-[#2D1469]/20 transition-colors duration-300 hover:!bg-[#44208F] sm:px-8 sm:text-base lg:h-14 lg:text-[17px]"
+              style={{ backgroundColor: C.purple, borderColor: C.purple }}
+              className="flex h-12 items-center justify-center whitespace-nowrap rounded-xl border-2 px-3 text-sm font-bold text-white shadow-md shadow-[#2D1469]/20 transition-colors duration-300 hover:!bg-[#44208F] sm:px-6 sm:text-base lg:h-14 lg:text-[17px]"
             >
               احجز حصة تجريبية
             </motion.button>
-
-            {/* Courses Button */}
 
             <motion.button
               type="button"
               onClick={goToCourses}
               whileTap={{ scale: 0.96 }}
               whileHover={{ y: -3 }}
-              style={{
-                borderColor: C.purple,
-                color: C.purple,
-              }}
-              className="flex h-12 items-center justify-center whitespace-nowrap rounded-xl border-2 bg-white px-3 text-sm font-bold transition-colors duration-300 hover:!bg-[#2D1469] hover:!text-white sm:px-8 sm:text-base lg:h-14 lg:text-[17px]"
+              style={{ borderColor: C.purple, color: C.purple }}
+              className="flex h-12 items-center justify-center whitespace-nowrap rounded-xl border-2 bg-white px-3 text-sm font-bold transition-colors duration-300 hover:!bg-[#2D1469] hover:!text-white sm:px-6 sm:text-base lg:h-14 lg:text-[17px]"
             >
               اعرف الكورسات
             </motion.button>
           </motion.div>
 
-          {/* Note */}
-
           <motion.p
             variants={fade}
-            style={{
-              color: C.text,
-            }}
+            style={{ color: C.text }}
             className="flex items-center gap-2 text-[13px] font-medium sm:text-sm lg:text-[15px]"
           >
             <span aria-hidden>🎟️</span>
-
             <span>
               الحصة التجريبية{" "}
-              <strong
-                className="font-extrabold"
-                style={{
-                  color: C.darkPurple,
-                }}
-              >
+              <strong className="font-extrabold" style={{ color: C.darkPurple }}>
                 بمبلغ رمزي
               </strong>
             </span>
           </motion.p>
         </motion.div>
-
-        {/* Hero Image */}
 
         <HeroImage />
       </div>
