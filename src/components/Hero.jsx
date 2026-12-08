@@ -431,22 +431,7 @@ const HeroSection = ({ onRegister }) => {
         >
           {/* Badge */}
 
-          <motion.span
-            variants={fade}
-            style={{
-              backgroundColor: C.purple,
-            }}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white sm:text-sm lg:text-[15px]"
-          >
-            <span aria-hidden>🚀</span>
-
-            <span>
-              أونلاين من{" "}
-              <span style={{ color: C.gold }}>
-                5 إلى 17 سنة
-              </span>
-            </span>
-          </motion.span>
+        
 
           {/* Heading */}
 
@@ -465,7 +450,7 @@ const HeroSection = ({ onRegister }) => {
                 color: C.gold,
               }}
             >
-              البرمجة بالقيم التربوية
+              البرمجة والقيم التربوية
             </span>
           </motion.h1>
 
@@ -481,7 +466,22 @@ const HeroSection = ({ onRegister }) => {
             طفلك يتعلّم البرمجة من التأسيس للاحتراف، ويكتسب
             القيم التربوية من خلال قصص الأنبياء والصحابة.
           </motion.p>
+  <motion.span
+            variants={fade}
+            style={{
+              backgroundColor: C.purple,
+            }}
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white sm:text-sm lg:text-[15px]"
+          >
+            <span aria-hidden>🚀</span>
 
+            <span>
+              أونلاين من{" "}
+              <span style={{ color: C.gold }}>
+                5 إلى 17 سنة
+              </span>
+            </span>
+          </motion.span>
           {/* Buttons */}
 
           <motion.div
