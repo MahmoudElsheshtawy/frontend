@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronsLeft, Sparkles, Palette, BarChart3, Gamepad2 } from "lucide-react";
+import { ChevronsLeft, Sparkles, Palette, BarChart3, Gamepad2, Rocket } from "lucide-react";
 import { assets } from "../assets/frontend_assets/assets";
 
 const EASE = [0.25, 0.1, 0.25, 1];
@@ -218,7 +218,7 @@ const StageOne = ({ className = "" }) => (
         {/* سكراتش ← بايثون */}
         <div className="relative flex items-start gap-2.5 xl:gap-[26px]">
           <div className="relative">
-            <Tile  featured>
+            <Tile featured>
               <ScratchCat className="h-10 w-10 sm:h-11 sm:w-11 xl:h-[68px] xl:w-[68px]" />
             </Tile>
           </div>
@@ -538,8 +538,8 @@ const Journey = () => {
             style={{ backgroundColor: "rgba(227,160,8,0.14)", color: C.purple }}
             className="mt-1 inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-extrabold sm:text-base"
           >
-            <span aria-hidden>🎮</span>
-            الطالب بيبرمج أكثر من 24 مشروعًا ولعبة خاصة به
+            <Rocket aria-hidden className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.4} />
+            الطالب بيبرمج مشاريع عملية بنفسه
           </motion.span>
         </div>
 
