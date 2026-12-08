@@ -23,8 +23,8 @@ import {
 
 const EASE = [0.25, 0.1, 0.25, 1];
 const FONT = "'Cairo', sans-serif";
-const AUTO_DELAY = 3000; // سكرول تلقائي كل 3 ثواني
-const GAP = 20; // المسافة بين الكروت (px) — لازم تساوي --gap في الـ CSS تحت
+const AUTO_DELAY = 2000; // سكرول تلقائي كل ثانيتين
+const GAP = 16; // المسافة بين الكروت (px) — لازم تساوي --gap في الـ CSS تحت
 
 const C = {
   purple: "#2D1469",
@@ -45,6 +45,54 @@ const COLORS = {
 };
 
 const REVIEWS = [
+  {
+    name: "أ/ والدة يوسف",
+    role: "ولي أمر طالب",
+    letter: "ي",
+    accent: COLORS.violet,
+    avatar: ["#7545D5", "#4B2D8F"],
+    text: "على فكرة يوسف ماشاء الله كتير بقى بيقولي في فكرة بروجيكت هقوم أحاول أنفذها حقيقي، تسلموا.. كل اللي في الأكاديمي ربنا يكرمكم. وكمان كنت بحكي موقف من كام يوم من سورة القصص لزوجي، وفجأة يوسف جه وقالي: دا سيدنا موسى، وكمل القصة 😍 وقتها دعيتلكوا والله، ربنا يكرمكم ❤️",
+    tags: [
+      { icon: Heart, label: "قصص الأنبياء", color: COLORS.pink },
+      { icon: Rocket, label: "أفكار مشاريع", color: COLORS.violet },
+    ],
+  },
+  {
+    name: "أ/ ولي أمر عمر",
+    role: "ولي أمر طالب",
+    letter: "ع",
+    accent: COLORS.orange,
+    avatar: ["#F5B82E", "#E0900A"],
+    text: "هنقنع عمر إزاي إنه هيعدي الخميس من غير برمجة؟ 😃 شهادة حق، الولاد بينتظروا الحصة من الأسبوع للأسبوع. هم درسوا برمجة قبل كده قبلكم، لكن دي أول مرة أشوف تعلق بالموضوع بالشكل ده. جزاكم الله خيرًا.",
+    tags: [
+      { icon: CalendarCheck, label: "ينتظر الحصة", color: COLORS.blue },
+      { icon: Heart, label: "تعلّق بالبرمجة", color: COLORS.pink },
+    ],
+  },
+  {
+    name: "أ/ والدة مروان",
+    role: "ولي أمر طالب",
+    letter: "م",
+    accent: COLORS.pink,
+    avatar: ["#E64B9A", "#B3306F"],
+    text: "المعلمة جميلة جدًا وممتازة وأسلوبها جميل، تبارك الله. وقت حصة البرمجة أكتر وقت مروان بيكون مستمتع وهادي فيه. بيستنى الحصة من الوقت للتاني، حتى لما فاتته المرة اللي فاتت لظروف عندنا، هو اللي دخل وبعت نعوض، مش عايز يستنى للأحد القادم.",
+    tags: [
+      { icon: Award, label: "معلمة مميزة", color: COLORS.orange },
+      { icon: Smile, label: "استمتاع وهدوء", color: COLORS.green },
+    ],
+  },
+  {
+    name: "أ/ والدة عبيدة",
+    role: "ولي أمر طالب",
+    letter: "ع",
+    accent: COLORS.green,
+    avatar: ["#25A765", "#157A48"],
+    text: "أنا مكنتش مقيمة جمب عبيدة طول الوقت، كنت بروح وبرجع عليه، لكن ماشاء الله السيشن كان جميل جدًا وثري فيه معلومات حلوة 😍 لدرجة إني فكرت أتعلم برمجة 🤭",
+    tags: [
+      { icon: Sparkles, label: "معلومات ثرية", color: COLORS.orange },
+      { icon: Smile, label: "سيشن ممتع", color: COLORS.green },
+    ],
+  },
   {
     name: "أ/ سارة",
     role: "والدة طالب (10 سنوات)",
@@ -157,7 +205,7 @@ const ReviewCard = ({ review }) => (
       boxShadow: "0 18px 38px -20px rgba(45,20,105,0.3)",
     }}
     transition={{ duration: 0.25, ease: EASE }}
-    className="relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border bg-white px-6 pb-6 pt-7 shadow-[0_10px_30px_-22px_rgba(45,20,105,0.3)]"
+    className="relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border bg-white px-5 pb-5 pt-6 shadow-[0_10px_30px_-22px_rgba(45,20,105,0.3)]"
     style={{ borderColor: C.border }}
   >
     {/* شريط لون أعلى الكارت */}
@@ -171,20 +219,20 @@ const ReviewCard = ({ review }) => (
     <div className="flex items-center justify-between gap-3">
       <Stars />
       <span
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
         style={{ backgroundColor: `${review.accent}1A`, color: review.accent }}
       >
-        <Quote size={20} fill="currentColor" strokeWidth={0} />
+        <Quote size={18} fill="currentColor" strokeWidth={0} />
       </span>
     </div>
 
     {/* النص */}
-    <p className="mt-4 flex-1 text-[14px] font-semibold leading-[2.05]" style={{ color: C.text }}>
+    <p className="mt-3 flex-1 text-[14px] font-semibold leading-[1.9]" style={{ color: C.text }}>
       {review.text}
     </p>
 
     {/* وسوم النتيجة */}
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mt-3 flex flex-wrap gap-2">
       {review.tags.map((t) => (
         <Tag key={t.label} {...t} />
       ))}
@@ -192,11 +240,11 @@ const ReviewCard = ({ review }) => (
 
     {/* ولي الأمر */}
     <div
-      className="mt-5 flex items-center gap-3 border-t border-dashed pt-5"
+      className="mt-4 flex items-center gap-3 border-t border-dashed pt-4"
       style={{ borderColor: "#DCD0F2" }}
     >
       <span
-        className="grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full text-xl font-black text-white shadow-[0_8px_16px_-8px_rgba(45,20,105,0.55)] ring-4 ring-white"
+        className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full text-lg font-black text-white shadow-[0_8px_16px_-8px_rgba(45,20,105,0.55)] ring-4 ring-white"
         style={{
           background: `linear-gradient(135deg, ${review.avatar[0]}, ${review.avatar[1]})`,
         }}
@@ -237,7 +285,7 @@ const CtaCard = ({ duplicate, onRegister }) => (
       boxShadow: "0 20px 40px -20px rgba(45,20,105,0.55)",
     }}
     transition={{ duration: 0.25, ease: EASE }}
-    className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[22px] px-6 py-8 text-center"
+    className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[22px] px-5 py-7 text-center"
     style={{ background: "linear-gradient(150deg, #3A1D86 0%, #2D1469 55%, #231054 100%)" }}
   >
     {/* زخرفة ثابتة */}
@@ -254,7 +302,7 @@ const CtaCard = ({ duplicate, onRegister }) => (
       <Star size={28} fill="currentColor" strokeWidth={0} />
     </span>
 
-    <p className="relative mt-5 text-[15px] font-extrabold leading-[2] text-white">
+    <p className="relative mt-4 text-[15px] font-extrabold leading-[1.9] text-white">
       انضم لعائلة عهد أكاديمي وخلّي تجربة طفلك هي الجاية.
     </p>
 
@@ -279,7 +327,7 @@ const CtaCard = ({ duplicate, onRegister }) => (
       type="button"
       onClick={onRegister}
       tabIndex={duplicate ? -1 : undefined}
-      className="relative mt-6 inline-flex h-12 items-center justify-center rounded-full px-8 text-base font-black shadow-[0_12px_24px_-12px_rgba(245,184,46,0.9)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+      className="relative mt-5 inline-flex h-12 items-center justify-center rounded-full px-8 text-base font-black shadow-[0_12px_24px_-12px_rgba(245,184,46,0.9)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
       style={{ backgroundColor: C.gold, color: C.purple }}
     >
       احجز دلوقتي
@@ -444,7 +492,7 @@ const Testimonials = () => {
     return () => io.disconnect();
   }, []);
 
-  /* سكرول تلقائي كل 3 ثواني */
+  /* سكرول تلقائي كل ثانيتين */
   useEffect(() => {
     const reduce =
       typeof window !== "undefined" &&
@@ -473,21 +521,27 @@ const Testimonials = () => {
       ref={sectionRef}
       dir="rtl"
       style={{ fontFamily: FONT }}
-      className="w-full scroll-mt-20 overflow-hidden bg-[#F7F3FE] px-3 py-12 sm:px-7 sm:py-16 lg:py-20"
+      className="w-full scroll-mt-20 overflow-hidden bg-[#F7F3FE] px-3 py-10 sm:px-6 sm:py-14 lg:py-16"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
-        /* الموبايل والتابلت: كارت واحد — الديسكتوب (1100px+): 3 كروت بالظبط */
+        /* موبايل: كارت واحد بعرض الشاشة — تابلت: كارتين — ديسكتوب (1100px+): 3 كروت */
         .tm-wrap {
           --gap: ${GAP}px;
           --n: 1;
-          --view: min(calc(100vw - 24px), 440px);
+          --view: min(calc(100vw - 24px), 480px);
+        }
+        @media (min-width: 700px) {
+          .tm-wrap {
+            --n: 2;
+            --view: min(calc(100vw - 80px), 860px);
+          }
         }
         @media (min-width: 1100px) {
           .tm-wrap {
             --n: 3;
-            --view: min(calc(100vw - 190px), 1120px);
+            --view: min(calc(100vw - 180px), 1260px);
           }
         }
         .tm-track {
@@ -501,7 +555,7 @@ const Testimonials = () => {
 
       <div className="mx-auto max-w-[1100px]">
         {/* العنوان */}
-        <div className="mb-6 text-center sm:mb-9">
+        <div className="mb-3 text-center sm:mb-5">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -528,7 +582,7 @@ const Testimonials = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: EASE }}
             style={{ color: C.purple }}
-            className="mt-2 text-[26px] font-black leading-[1.8] sm:text-3xl lg:text-4xl"
+            className="mt-2 text-[26px] font-black leading-[1.7] sm:text-3xl lg:text-4xl"
           >
             أولياء الأمور يقولون عنا
           </motion.h2>
@@ -559,7 +613,7 @@ const Testimonials = () => {
           onPointerDown={markInteract}
           tabIndex={0}
           aria-label="آراء أولياء الأمور"
-          className="tm-track relative flex snap-x snap-mandatory overflow-x-auto py-8 outline-none"
+          className="tm-track relative flex snap-x snap-mandatory overflow-x-auto py-5 outline-none"
           style={{
             gap: GAP,
             paddingInline: "calc(50% - var(--card) / 2)",

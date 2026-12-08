@@ -123,12 +123,9 @@ const COUNTRIES = [
   { iso: "SO", group: "افريقا", name: "الصومال", dial: "252", min: 7, max: 9, ph: "612345678" },
   { iso: "DJ", group: "افريقا", name: "جيبوتي", dial: "253", min: 8, max: 8, ph: "77123456" },
   { iso: "KM", group: "افريقا", name: "جزر القمر", dial: "269", min: 7, max: 7, ph: "3212345" },
-  
-  
 ];
 
 const GROUPS = ["مصر", "الخليج العربي", "افريقا"];
-    
 
 // يرجّع الرقم من غير كود الدولة ومن غير الصفر الأول
 const cleanPhone = (v, c) => {
@@ -963,18 +960,6 @@ const RegistrationModal = ({ onClose }) => {
 /* =====================================================
    روابط النافبار
 ===================================================== */
-// import React, { useEffect, useState } from "react";
-// import { Link, useLocation, useNavigate } from "react-router-dom";
-// import { AnimatePresence } from "framer-motion";
-// import { Menu, X } from "lucide-react";
-
-// import { assets } from "../assets/frontend_assets/assets";
-// // عدّل المسار لو ملف الهيرو في مكان تاني
-// import { RegistrationModal } from "./Hero";
-
-// const FONT = "'Cairo', sans-serif";
-// const NAV_HEIGHT = 72;
-
 const links = [
   { name: "رحلة التعلم", ids: ["journey"], match: "رحلة المبرمج الصغير" },
   { name: "الكورسات", ids: ["courses"], match: "كورسات ومسارات طفلك" },
@@ -1072,22 +1057,24 @@ const Navbar = () => {
       `}</style>
 
       {/* Navbar */}
-      <header
-        className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow duration-300 ${
-          scrolled ? "shadow-[0_8px_24px_-18px_rgba(45,20,105,0.35)]" : ""
-        }`}
-      >
+    <header
+  className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+    scrolled
+      ? "bg-white shadow-[0_8px_24px_-18px_rgba(45,20,105,0.35)]"
+      : "bg-transparent"
+  }`}
+>
         <nav
           aria-label="التنقل الرئيسي"
-          className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between gap-4 px-5 sm:px-7"
+          className="mx-auto flex h-[72px] max-w-[1390px] items-center justify-between gap-4 px-5 sm:px-7"
         >
           <div className="flex shrink-0 items-center gap-3">
-            <Link to="/" onClick={scrollToTop} className="flex items-center">
+            <Link to="/" onClick={scrollToTop} className="-mr-2 flex items-center">
               <img
-                src={assets.logoooooooooo}
-                alt="عهد أكاديمي"
-                className="h-auto w-[7rem] object-contain md:w-[8rem]"
-              />
+  src={assets.logoooooooooo}
+  alt="عهد أكاديمي"
+  className="h-auto w-[160px] object-contain"
+/>
             </Link>
           </div>
 

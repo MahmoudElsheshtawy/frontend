@@ -25,9 +25,9 @@ const FONT = "'Cairo', system-ui, sans-serif";
 /* ---------- المميزات الأربعة ---------- */
 const POINTS = [
   { Icon: Target, title: "تركيز كامل", desc: "كل الانتباه لطفلك وحده طول الحصة." },
-  { Icon: CalendarDays, title: "مواعيد", desc: "حضرتك كولي أمر اللي بتختار الموعد المناسب للكورس أو للحصة." },
+  { Icon: CalendarDays, title: "مواعيد", desc: "حضرتك كولي أمر اللي بتختار الموعد المناسب للكورس  ." },
   { Icon: Zap, title: "سرعة مخصّصة", desc: "خطط تعليمية فردية حسب مستواه ومهاراته وميولة" },
-  { Icon: Clapperboard, title: "يحضر مرتين", desc: "حصة لايف + نسخة مسجّلة يراجع بيها." },
+  { Icon: Clapperboard, title: "بيحضر مرتين", desc: "حصة لايف + نسخة مسجّلة يراجع بيها." },
 ];
 
 /* ---------- كارت صغير ---------- */
@@ -94,8 +94,7 @@ const OneToOneCard = ({ onRegister }) => (
       style={{ color: C.textOnDark }}
       className="mt-3 max-w-sm text-[13px] font-bold leading-[1.9] sm:text-sm"
     >
-      منهج متكامل متدرّج — مش مجرد كورسات منفصلة — يخلّص طفلك المستوى وياخد
-      شهادة إتمام وينتقل للي بعده.
+    مسار متكامل متدرّج — مش مجرد كورسات منفصلة — 
     </p>
 
     <button
@@ -154,7 +153,7 @@ const TeachingSystem = () => {
             style={{ color: C.text }}
             className="max-w-2xl text-[15px] font-bold leading-[1.9] sm:text-base lg:text-lg"
           >
-            مش دروس في مجموعة — كل طفل بياخد حصته الخاصة (لايف) مع انستراكتور
+            مش مجموعة — كل طفل بياخد حصته الخاصة (لايف) مع انستراكتور
             متخصص، وبتوصله نسخة مسجّلة من الشرح بعد كل حصة.
           </motion.p>
 

@@ -174,7 +174,7 @@ const ArtIcon = () => (
    COURSE DATA
 ================================ */
 
-/* المرحلة الأولى: التأسيس (سكراتش · بايثون · فن رقمي) */
+/* المرحلة الأولى: التأسيس (سكراتش · بايثون) */
 const FOUNDATION = [
   {
     id: 1,
@@ -268,6 +268,10 @@ const FOUNDATION = [
     icon: <PythonIcon />,
     fullTile: true,
   },
+];
+
+/* المرحلة الثانية: المسارات المتخصصة (5 مجالات: 3 في صف و2 تحتهم) */
+const SPECIALIZED = [
   {
     id: 7,
     title: "كورس الفن الرقمي",
@@ -298,10 +302,6 @@ const FOUNDATION = [
     },
     icon: <ArtIcon />,
   },
-];
-
-/* المرحلة الثانية: المسارات المتخصصة (4 مجالات في صف واحد) */
-const SPECIALIZED = [
   {
     id: 3,
     title: "مسار تطوير الويب",
@@ -968,25 +968,27 @@ const Tracks = () => {
           </div>
 
           {/* ========== المرحلة الأولى: التأسيس ========== */}
-          <div className="mx-auto w-fit max-w-full sm:rounded-[26px] sm:border sm:border-[#E6DDF6] sm:bg-white/55 sm:p-6 sm:shadow-[0_18px_40px_-30px_rgba(45,20,105,0.2)]">
+          <div className="mx-auto max-w-[860px] sm:rounded-[28px] sm:border sm:border-[#E6DDF6] sm:bg-white/60 sm:p-8 sm:shadow-[0_22px_48px_-32px_rgba(45,20,105,0.28)]">
             <StageHeader
               number="1"
               label="المرحلة الأولى"
               title="مرحلة التأسيس"
-              subtitle="نقطة البداية لكل طفل: برمجة وفن رقمي يبنوا الأساس قبل التخصص."
+              subtitle="نقطة البداية لكل طفل: برمجة تبني الأساس قبل التخصص."
               badge="ابدأ من هنا"
               BadgeIcon={Flag}
             />
 
-            <div className="grid grid-cols-1 justify-center gap-3.5 sm:grid-cols-[minmax(0,340px)] sm:gap-5 lg:grid-cols-[repeat(3,minmax(0,340px))]">
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
               {FOUNDATION.map((course, index) => (
-                <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
+                <div key={course.id} className="flex w-full sm:w-[340px]">
+                  <CourseCard course={course} index={index} onOpen={setSelected} />
+                </div>
               ))}
             </div>
           </div>
 
           {/* ========== رابط بين المرحلتين ========== */}
-          <div className="flex justify-center py-3 sm:py-4" aria-hidden="true">
+          <div className="flex justify-center py-4 sm:py-6" aria-hidden="true">
             <motion.div
               animate={
                 reduceMotion
@@ -994,30 +996,36 @@ const Tracks = () => {
                   : { y: [0, 7, 0], scale: [1, 1.1, 1], opacity: [0.7, 1, 0.7] }
               }
               transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-              className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_8px_20px_-10px_rgba(45,20,105,0.4)]"
+              className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_8px_20px_-10px_rgba(45,20,105,0.4)] ring-4 ring-[#F2ECFC]"
               style={{ color: C.purple }}
             >
               <ChevronsDown size={22} strokeWidth={2.6} />
             </motion.div>
           </div>
 
-          {/* ========== المرحلة الثانية: المسارات المتخصصة ========== */}
-          <div className="mx-auto w-fit max-w-full sm:rounded-[26px] sm:border sm:border-[#E6DDF6] sm:bg-white/55 sm:p-6 sm:shadow-[0_18px_40px_-30px_rgba(45,20,105,0.2)]">
-            <StageHeader
-              number="2"
-              label="المرحلة الثانية"
-              title="مرحلة المسارات المتخصصة"
-              subtitle="4 مجالات لتخصص طفلك في اللي بيحبه."
-              badge="بعد التأسيس"
-              BadgeIcon={Rocket}
-            />
+          {/* ========== المرحلة الثانية: المسارات المتخصصة (3 ثم 2) ========== */}
+      {/* ========== المرحلة الثانية: المسارات المتخصصة (3 ثم 2) ========== */}
+<div className="mx-auto w-full lg:w-[90%] max-w-[1500px] sm:rounded-[28px] sm:border sm:border-[#E6DDF6] sm:bg-white/60 sm:p-8 lg:p-10 sm:shadow-[0_22px_48px_-32px_rgba(45,20,105,0.28)]">
+  <StageHeader
+    number="2"
+    label="المرحلة الثانية"
+    title="مرحلة المسارات المتخصصة"
+    subtitle="5 مجالات لتخصص طفلك في اللي بيحبه."
+    badge="بعد التأسيس"
+    BadgeIcon={Rocket}
+  />
 
-            <div className="grid grid-cols-1 justify-center gap-3.5 sm:gap-4 sm:grid-cols-[repeat(2,minmax(0,290px))] xl:grid-cols-[repeat(4,minmax(0,290px))]">
-              {SPECIALIZED.map((course, index) => (
-                <CourseCard key={course.id} course={course} index={index} onOpen={setSelected} />
-              ))}
-            </div>
-          </div>
+  <div className="flex flex-wrap justify-center gap-4 sm:gap-5 lg:gap-6">
+    {SPECIALIZED.map((course, index) => (
+      <div
+        key={course.id}
+        className="flex w-full sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_3rem)/3)]"
+      >
+        <CourseCard course={course} index={index % 3} onOpen={setSelected} />
+      </div>
+    ))}
+  </div>
+</div>
         </div>
       </section>
 

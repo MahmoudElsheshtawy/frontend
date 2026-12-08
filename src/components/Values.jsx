@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  Code2,
-  BookOpen,
+  Sprout,
+  Heart,
   Lightbulb,
-  Clock,
+  Rocket,
+  Layers,
+  Sparkles,
   Play,
   Pause,
   Volume2,
@@ -21,43 +23,31 @@ const FONT = "'Cairo', sans-serif";
 const VIDEO_SRC = assets.myvTrim; // الفيديو من ملف assets (زي كمبوننت About)
 const VIDEO_POSTER = ""; // صورة الغلاف (اختياري)
 
-/* ====== مراحل الربط بين البرمجة والقصص ====== */
-const STEPS = [
+const POINTS = [
   {
-    icon: Code2,
-    title: "الجزء البرمجي",
-    badge: "أول 45 دقيقة",
-    points: [
-      "الطالب بيتعلم أساسيات البرمجة وبيتأسس برمجيًا بشكل قوي جدًا.",
-      "بيتعرض لكل المفاهيم البرمجية من خلال أنشطة ومشاريع عملية.",
-    ],
+    icon: Sprout,
+    title: "يتعلم من قيم الأنبياء",
+    text: "يتعرف على قيم الأنبياء ويتعلم منها بطريقة تناسب عقله وواقعه.",
   },
   {
-    icon: BookOpen,
-    title: "الجزء التربوي",
-    badge: "آخر 15 دقيقة",
-    points: ["في آخر الحصة بنحكي قصة من قصص الأنبياء أو الصحابة."],
+    icon: Heart,
+    title: "ألفة ومحبة للأنبياء",
+    text: "لا يكتفي بسماع القصة، بل يعيش أحداثها ويتفاعل معها ويشارك في إبداعها.",
   },
   {
     icon: Lightbulb,
-    title: "تحويل القصة إلى مشروع إبداعي",
-    badge: "الحصة اللي بعدها",
-    points: [
-      "بنبدأ نعمل مشروع مستوحى من القصة.",
-      "الطفل بيتخيل مشهد أو مشاهد من القصة بدون تمثيل للأنبياء.",
-      "بيستلهم المشهد ويحوّله لمشروع برمجي إبداعي.",
-    ],
-  },
-];
-
-const EXAMPLES = [
-  {
-    title: "قصة سيدنا أيوب عليه السلام",
-    text: "نتعلم قيمة الصبر من خلال القصة، ثم نستوحي منها مشروعًا برمجيًا.",
+    title: "خيال وإبداع",
+    text: "يحوّل أحداث القصة إلى مشروع برمجي مبتكر من خياله.",
   },
   {
-    title: "قصة الصحابي أبو هريرة رضي الله عنه",
-    text: "بنعيش مع القصة، وفي الحصة اللي بعدها بنرسم هرة أو قطة، ومن خلالها بنتعلم الرسم الرقمي ونربطه بالقصة.",
+    icon: Rocket,
+    title: "شغف بالتعلم",
+    text: "ينتظر القصة في نهاية كل سيشن بحماس، مما يعزز ارتباطه بالرحلة التعليمية.",
+  },
+  {
+    icon: Layers,
+    title: "تجربة تعلّم متكاملة",
+    text: "تجمع بين المعرفة والمهارات البرمجية والقيم التربوية والتفاعل الإبداعي.",
   },
 ];
 
@@ -215,7 +205,7 @@ const VideoCard = () => {
           }
         />
 
-        {/* زر التشغيل الكبير */}
+        {/* زر التشغيل الكبير: دائرة زجاجية بدون أي طبقة على الفيديو */}
         <AnimatePresence>
           {!playing && (
             <motion.button
@@ -356,98 +346,66 @@ const Values = () => {
         className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#E4DDF6] opacity-70 blur-3xl"
       />
 
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-        {/* ====== اليمين: الشرح ====== */}
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 lg:grid-cols-2 lg:gap-16">
+        {/* ====== اليمين: النقاط ====== */}
         <motion.div
           variants={reduceMotion ? undefined : listVariants}
           initial={reduceMotion ? false : "hidden"}
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
         >
+          <motion.div
+  variants={riseVariants}
+  className="mb-5 inline-flex items-center gap-2.5 rounded-full border-2 border-[#F5B82E] bg-[#231054] px-6 py-2.5 text-sm font-black text-[#F5B82E] shadow-[0_12px_28px_-10px_rgba(35,16,84,0.75)] sm:text-base"
+>
+  <Sparkles size={18} className="text-[#F5B82E]" />
+  فلسفتنا في التعليم
+</motion.div>
+
           <motion.h2
             variants={riseVariants}
-            className="text-[26px] font-black leading-[1.75] text-[#231054] sm:text-3xl lg:text-[34px]"
+            className="text-[26px] font-black leading-[1.7] text-[#231054] sm:text-4xl lg:text-[38px]"
           >
-            إزاي بنربط بين البرمجة{" "}
-            <span className="text-[#D99A08]">وقصص الأنبياء والصحابة؟</span>
+            ماذا يستفيد طفلك من الربط بين البرمجة وقصص الأنبياء؟
           </motion.h2>
 
-          {/* المراحل */}
-          <ol className="mt-6 space-y-3.5">
-            {STEPS.map((step, i) => {
-              const Icon = step.icon;
+          <motion.p
+            variants={riseVariants}
+            className="mt-3 max-w-lg text-sm font-medium leading-[2.1] text-[#6B6880] sm:text-base"
+          >
+            في عهد أكاديمي الطفل من 5 الي 10 سنوات؛ بنهتم بشخصية الطفل
+            وطريقة تفكيره وثقته بنفسه، جنب المهارات اللي بيتعلمها.
+          </motion.p>
+
+          <ol className="mt-7 space-y-3.5">
+            {POINTS.map((point, i) => {
+              const Icon = point.icon;
 
               return (
                 <motion.li
-                  key={step.title}
+                  key={point.title}
                   variants={itemVariants}
-                  className="group rounded-2xl border border-[#E6DDF6] bg-white/85 p-4 shadow-[0_10px_26px_-20px_rgba(45,20,105,0.35)] transition-colors duration-300 hover:border-[#F5B82E]/60 hover:bg-white sm:p-5"
+                  className="group flex items-start gap-4 rounded-2xl border border-[#E6DDF6] bg-white/80 p-4 shadow-[0_10px_26px_-20px_rgba(45,20,105,0.35)] backdrop-blur-sm transition-colors duration-300 hover:border-[#F5B82E]/60 hover:bg-white"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#231054] text-[#F5B82E] transition-colors duration-300 group-hover:bg-[#F5B82E] group-hover:text-[#231054]">
-                      <Icon size={22} />
-                      <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#F5B82E] text-[10px] font-black text-[#231054] ring-2 ring-white">
-                        {i + 1}
-                      </span>
+                  <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#231054] text-[#F5B82E] transition-colors duration-300 group-hover:bg-[#F5B82E] group-hover:text-[#231054]">
+                    <Icon size={22} />
+                    <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-[#F5B82E] text-[10px] font-black text-[#231054] ring-2 ring-white">
+                      {i + 1}
                     </span>
+                  </span>
 
-                    <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                      <h3 className="text-base font-black leading-[1.7] text-[#231054] sm:text-[17px]">
-                        {step.title}
-                      </h3>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B82E]/15 px-3 py-1 text-[11px] font-extrabold text-[#8A5F00] sm:text-xs">
-                        <Clock size={13} />
-                        {step.badge}
-                      </span>
-                    </div>
+                  <div className="min-w-0">
+                    <h3 className="text-base font-black leading-[1.7] text-[#231054]">
+                      {point.title}
+                    </h3>
+                    <p className="text-[13px] font-semibold leading-[1.95] text-[#6B6880] sm:text-sm">
+                      {point.text}
+                    </p>
                   </div>
-
-                  <ul className="mt-3 space-y-1.5 pr-1">
-                    {step.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2.5 text-[13px] font-semibold leading-[1.95] text-[#6B6880] sm:text-sm"
-                      >
-                        <span
-                          aria-hidden
-                          className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#F5B82E]"
-                        />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
                 </motion.li>
               );
             })}
           </ol>
-
-          {/* أمثلة توضيحية */}
-          <motion.div variants={riseVariants} className="mt-6">
-            <p className="mb-3 text-sm font-black text-[#231054] sm:text-base">
-              أمثلة توضيحية
-            </p>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {EXAMPLES.map((ex) => (
-                <div
-                  key={ex.title}
-                  className="rounded-2xl border border-[#F5B82E]/40 bg-[#F5B82E]/10 p-4"
-                >
-                  <h4 className="text-[14px] font-black leading-[1.7] text-[#231054] sm:text-[15px]">
-                    {ex.title}
-                  </h4>
-                  <p className="mt-1 text-[13px] font-semibold leading-[1.9] text-[#6B6880] sm:text-sm">
-                    {ex.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-3 text-[13px] font-semibold leading-[1.9] text-[#6B6880] sm:text-sm">
-              في نهاية كورس الرسم الرقمي، الطالب بيقدر يرسم لوحة كاملة فيها
-              أشخاص وخلفيات وتفاصيل مختلفة.
-            </p>
-          </motion.div>
         </motion.div>
 
         {/* ====== الشمال: الفيديو ====== */}
