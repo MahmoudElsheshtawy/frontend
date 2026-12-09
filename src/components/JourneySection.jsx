@@ -42,6 +42,7 @@ const ScratchCat = ({ className = "" }) => (
     src={assets.scratchtt}
     alt="Scratch"
     draggable={false}
+   
     className={`object-contain ${className}`}
   />
 );
