@@ -72,13 +72,15 @@ const FlutterLogo = ({ className }) => (
 
 /* =====================================================
    بيانات المسارات (من اليمين لليسار)
+   الـ id بيتفصل عن باقي الخصائص وقت العرض عشان الـ key
+   ميتبعتش جوه الـ spread
    ===================================================== */
 const TRACKS = [
-  { key: "art", title: "الفن الرقمي", sub: "Digital Art", bg: "#FCE9EF", icon: <Palette className="h-6 w-6 xl:h-8 xl:w-8" style={{ color: "#E0558A" }} strokeWidth={2} /> },
-  { key: "data", title: "تحليل البيانات", sub: "Data Analysis", bg: "#E4F6EA", icon: <BarChart3 className="h-6 w-6 xl:h-8 xl:w-8" style={{ color: "#2FA866" }} strokeWidth={2} /> },
-  { key: "games", title: "تطوير الألعاب", sub: "Game Development", bg: "#EAE3FB", icon: <Gamepad2 className="h-6 w-6 xl:h-8 xl:w-8" style={{ color: "#6A4BC4" }} strokeWidth={2} /> },
-  { key: "mobile", title: "تطوير التطبيقات", sub: "Mobile Development", bg: "#E3F4F3", icon: <FlutterLogo className="h-6 w-6 xl:h-8 xl:w-8" /> },
-  { key: "web", title: "تطوير الويب", sub: "Web Development", bg: "#E6EEFC", icon: <Html5Logo className="h-6 w-6 xl:h-8 xl:w-8" /> },
+  { id: "art", title: "الفن الرقمي", sub: "Digital Art", bg: "#FCE9EF", icon: <Palette className="h-6 w-6 xl:h-8 xl:w-8" style={{ color: "#E0558A" }} strokeWidth={2} /> },
+  { id: "data", title: "تحليل البيانات", sub: "Data Analysis", bg: "#E4F6EA", icon: <BarChart3 className="h-6 w-6 xl:h-8 xl:w-8" style={{ color: "#2FA866" }} strokeWidth={2} /> },
+  { id: "games", title: "تطوير الألعاب", sub: "Game Development", bg: "#EAE3FB", icon: <Gamepad2 className="h-6 w-6 xl:h-8 xl:w-8" style={{ color: "#6A4BC4" }} strokeWidth={2} /> },
+  { id: "mobile", title: "تطوير التطبيقات", sub: "Mobile Development", bg: "#E3F4F3", icon: <FlutterLogo className="h-6 w-6 xl:h-8 xl:w-8" /> },
+  { id: "web", title: "تطوير الويب", sub: "Web Development", bg: "#E6EEFC", icon: <Html5Logo className="h-6 w-6 xl:h-8 xl:w-8" /> },
 ];
 
 /* =====================================================
@@ -419,8 +421,8 @@ const DesktopCanvas = () => {
 
         {/* المسارات */}
         <div className="absolute left-[11px] right-[54px] top-[416px] grid grid-cols-5 gap-3">
-          {TRACKS.map((t, i) => (
-            <TrackCard key={t.key} {...t} index={i} />
+          {TRACKS.map(({ id, ...track }, i) => (
+            <TrackCard key={id} {...track} index={i} />
           ))}
         </div>
       </div>
@@ -473,10 +475,10 @@ const CompactLayout = () => (
     <StageTwo className="mx-auto w-full max-w-md" />
     <Fan />
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-      {TRACKS.map((t, i) => (
+      {TRACKS.map(({ id, ...track }, i) => (
         <TrackCard
-          key={t.key}
-          {...t}
+          key={id}
+          {...track}
           index={i}
           className={i === TRACKS.length - 1 ? "col-span-2 sm:col-span-1" : ""}
         />

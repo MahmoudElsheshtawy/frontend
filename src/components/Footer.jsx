@@ -145,9 +145,15 @@ const Logo = () => {
   );
 };
 
-/* ---------- عنوان عمود ---------- */
+/* ---------- عنوان عمود (مع خط ذهبي صغير تحته) ---------- */
 const ColTitle = ({ children }) => (
-  <h3 className="text-[18px] font-black text-white">{children}</h3>
+  <div>
+    <h3 className="text-[18px] font-black text-white">{children}</h3>
+    <span
+      aria-hidden="true"
+      className="mt-2 block h-[3px] w-8 rounded-full bg-[#F5B82E]"
+    />
+  </div>
 );
 
 /* ---------- الفوتر ---------- */
@@ -172,7 +178,7 @@ const Footer = () => {
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
       `}</style>
 
-      <div className="mx-auto max-w-[1080px] px-5 pb-8 pt-12 sm:px-7">
+      <div className="mx-auto max-w-[1080px] px-5 pb-6 pt-12 sm:px-7">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -180,8 +186,8 @@ const Footer = () => {
           transition={{ duration: 0.5, ease: EASE }}
           className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.1fr] lg:gap-14"
         >
-          {/* العمود الأول: اللوجو + الشعار + نبذة */}
-          <div>
+          {/* العمود الأول: اللوجو + الشعار + نبذة (بياخد الصف كله على التابلت) */}
+          <div className="sm:col-span-2 lg:col-span-1">
             <Link
               to="/"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -235,9 +241,12 @@ const Footer = () => {
                     <span className="shrink-0 text-white/90 transition-colors duration-300 group-hover:text-[#F5B82E]">
                       {c.icon}
                     </span>
-                    <span>
+                    <span className="min-w-0">
                       {c.label}{" "}
-                      <span dir={c.ltr ? "ltr" : undefined} className="inline-block">
+                      <span
+                        dir={c.ltr ? "ltr" : undefined}
+                        className="inline-block break-all align-bottom"
+                      >
                         {c.value}
                       </span>
                     </span>
@@ -265,24 +274,7 @@ const Footer = () => {
           </div>
         </motion.div>
 
-        {/* الحقوق (يمين) + كريتيد باي (شمال) */}
-        <div className="mt-10 flex flex-col items-center gap-3 border-t border-white/10 pt-6 text-center sm:flex-row sm:justify-between sm:text-start">
-          <p className="text-sm font-bold text-white/70">
-            © {currentYear} عهد أكاديمي — جميع الحقوق محفوظة
-          </p>
-
-          <p dir="ltr" className="text-sm font-bold text-white/70">
-            Created by{" "}
-            <a
-              href={DEV_WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-black text-[#F5B82E] transition-colors duration-300 hover:text-white"
-            >
-              : {DEV_NAME}
-            </a>
-          </p>
-        </div>
+    
       </div>
     </footer>
   );

@@ -93,66 +93,10 @@ const REVIEWS = [
       { icon: Smile, label: "سيشن ممتع", color: COLORS.green },
     ],
   },
-  {
-    name: "أ/ سارة",
-    role: "والدة طالب (10 سنوات)",
-    letter: "س",
-    accent: COLORS.violet,
-    avatar: ["#7545D5", "#4B2D8F"],
-    text: "أكثر حاجة أعجبتني الربط بين البرمجة وقصص الأنبياء، ابني بقى متحمس للبرمجة وفي نفس الوقت بيتعلّم قيم عظيمة.",
-    tags: [
-      { icon: Heart, label: "قيم وقصص الأنبياء", color: COLORS.pink },
-      { icon: Rocket, label: "حماس للبرمجة", color: COLORS.violet },
-    ],
-  },
-  {
-    name: "أ/ أحمد",
-    role: "والد طالب (12 سنة)",
-    letter: "أ",
-    accent: COLORS.orange,
-    avatar: ["#F5B82E", "#E0900A"],
-    text: "ابني تطور جدًا في التركيز والتفكير المنطقي، وبقى عنده ثقة أكبر في نفسه وبيحب يعرض مشاريعه.",
-    tags: [
-      { icon: Brain, label: "تفكير منطقي", color: COLORS.violet },
-      { icon: Award, label: "ثقة بالنفس", color: COLORS.orange },
-    ],
-  },
-  {
-    name: "أ/ مريم",
-    role: "والدة طالب (9 سنوات)",
-    letter: "م",
-    accent: COLORS.pink,
-    avatar: ["#E64B9A", "#B3306F"],
-    text: "التقارير الشهرية بتفيدني جدًا، بتوضّح نقاط قوة ابني والتحديات اللي محتاج نشتغل عليها وخطة الشهر الجاي.",
-    tags: [
-      { icon: ClipboardCheck, label: "تقارير شهرية", color: COLORS.green },
-      { icon: TrendingUp, label: "خطة واضحة", color: COLORS.blue },
-    ],
-  },
-  {
-    name: "أ/ خالد",
-    role: "والد طالب (11 سنة)",
-    letter: "خ",
-    accent: COLORS.green,
-    avatar: ["#25A765", "#157A48"],
-    text: "المدربون محترفين جدًا، وبيعرفوا يتعاملوا مع شخصية كل طفل بطريقة تربوية مميزة ومناسبة لعمره.",
-    tags: [
-      { icon: Award, label: "مدربون محترفون", color: COLORS.orange },
-      { icon: Heart, label: "تعامل تربوي", color: COLORS.pink },
-    ],
-  },
-  {
-    name: "أ/ هبة",
-    role: "والدة طالبة (11 سنة)",
-    letter: "ه",
-    accent: COLORS.blue,
-    avatar: ["#3C8DD9", "#235FA3"],
-    text: "ابنتي اتعلمت البرمجة وبنت مشاريع مبدعة، وكمان بقت أكثر صبرًا ومسؤولية بعد الأنشطة المرتبطة بالقصص.",
-    tags: [
-      { icon: Sparkles, label: "مشاريع مبدعة", color: COLORS.orange },
-      { icon: Smile, label: "صبر ومسؤولية", color: COLORS.green },
-    ],
-  },
+
+ 
+
+
 ];
 
 // آخر عنصر في الشريط = كارت الدعوة

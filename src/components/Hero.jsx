@@ -6,6 +6,7 @@ import {
   Users,
   Phone,
   CalendarDays,
+  GraduationCap,
 } from "lucide-react";
 
 import { assets } from "../assets/frontend_assets/assets";
@@ -382,19 +383,25 @@ const HeroImage = () => (
 const BrandBadge = () => (
   <motion.div
     variants={fade}
-    className="inline-flex items-center gap-2.5 rounded-full border-2 bg-white py-1.5 pe-5 ps-1.5 shadow-[0_8px_20px_-10px_rgba(45,20,105,0.45)]"
-    style={{ borderColor: C.gold }}
+    className="relative inline-flex items-center gap-3 overflow-hidden rounded-full py-1.5 pe-6 ps-1.5 ring-2 ring-[#E3A008] shadow-[0_12px_26px_-10px_rgba(45,20,105,0.7)]"
+    style={{ background: `linear-gradient(135deg, ${C.darkPurple} 0%, ${C.purple} 100%)` }}
   >
+    {/* لمعة خفيفة */}
     <span
       aria-hidden
-      className="grid h-9 w-9 place-items-center rounded-full text-base sm:h-10 sm:w-10 sm:text-lg"
-      style={{ backgroundColor: C.darkPurple }}
+      className="pointer-events-none absolute -top-6 end-3 h-12 w-12 rounded-full bg-white/10 blur-md"
+    />
+
+    {/* الطاقية بيضا جوه دايرة */}
+    <span
+      aria-hidden
+      className="relative grid h-9 w-9 place-items-center rounded-full bg-white/15 ring-1 ring-white/30 sm:h-10 sm:w-10"
     >
-      🎓
+      <GraduationCap className="h-5 w-5 text-white sm:h-[22px] sm:w-[22px]" strokeWidth={2.2} />
     </span>
-    <span className="text-lg font-black leading-none sm:text-xl lg:text-2xl">
-      <span style={{ color: C.darkPurple }}>عهد</span>{" "}
-      <span style={{ color: C.gold }}>أكاديمي</span>
+
+    <span className="relative text-lg font-black leading-none text-white sm:text-xl lg:text-2xl">
+      عهد <span style={{ color: C.gold }}>أكاديمي</span>
     </span>
   </motion.div>
 );

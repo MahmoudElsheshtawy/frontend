@@ -1048,7 +1048,7 @@ const Navbar = () => {
   };
 
   const linkClass =
-    "text-[15px] font-bold text-[#1F1637] transition-colors duration-300 hover:text-[#E3A008]";
+    "text-[17px] font-extrabold text-[#1F1637] transition-colors duration-300 hover:text-[#E3A008] xl:text-[18px]";
 
   return (
     <div dir="rtl" style={{ fontFamily: FONT }} className="h-[72px]">
@@ -1057,13 +1057,13 @@ const Navbar = () => {
       `}</style>
 
       {/* Navbar */}
-    <header
-  className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-    scrolled
-      ? "bg-white shadow-[0_8px_24px_-18px_rgba(45,20,105,0.35)]"
-      : "bg-transparent"
-  }`}
->
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-white shadow-[0_8px_24px_-18px_rgba(45,20,105,0.35)]"
+            : "bg-transparent"
+        }`}
+      >
         <nav
           aria-label="التنقل الرئيسي"
           className="mx-auto flex h-[72px] max-w-[1390px] items-center justify-between gap-4 px-5 sm:px-7"
@@ -1071,14 +1071,14 @@ const Navbar = () => {
           <div className="flex shrink-0 items-center gap-3">
             <Link to="/" onClick={scrollToTop} className="-mr-2 flex items-center">
               <img
-  src={assets.logoooooooooo}
-  alt="عهد أكاديمي"
-  className="h-auto w-[160px] object-contain"
-/>
+                src={assets.logoooooooooo}
+                alt="عهد أكاديمي"
+                className="h-auto w-[160px] object-contain"
+              />
             </Link>
           </div>
 
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-8 lg:flex">
             {links.map((item) => (
               <li key={item.name}>
                 <button type="button" onClick={() => goToSection(item)} className={linkClass}>
@@ -1154,7 +1154,7 @@ const Navbar = () => {
                 key={item.name}
                 type="button"
                 onClick={() => goToSection(item)}
-                className="rounded-2xl px-4 py-3 text-start font-bold text-[#1F1637] transition-colors duration-200 hover:bg-[#F5F1FB] hover:text-[#2D1469]"
+                className="rounded-2xl px-4 py-3 text-start text-[17px] font-extrabold text-[#1F1637] transition-colors duration-200 hover:bg-[#F5F1FB] hover:text-[#2D1469]"
               >
                 {item.name}
               </button>
@@ -1168,7 +1168,7 @@ const Navbar = () => {
                   setShowSidebar(false);
                   scrollToTop();
                 }}
-                className={`rounded-2xl px-4 py-3 text-start font-bold transition-colors duration-200 hover:bg-[#F5F1FB] hover:text-[#2D1469] ${
+                className={`rounded-2xl px-4 py-3 text-start text-[17px] font-extrabold transition-colors duration-200 hover:bg-[#F5F1FB] hover:text-[#2D1469] ${
                   pathname === item.to ? "bg-[#F5F1FB] text-[#2D1469]" : "text-[#1F1637]"
                 }`}
               >

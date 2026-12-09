@@ -94,7 +94,7 @@ const OneToOneCard = ({ onRegister }) => (
       style={{ color: C.textOnDark }}
       className="mt-3 max-w-sm text-[13px] font-bold leading-[1.9] sm:text-sm"
     >
-    مسار متكامل متدرّج — مش مجرد كورسات منفصلة — 
+    مسار متكامل متدرّج — مش مجرد كورسات منفصلة  
     </p>
 
     <button
