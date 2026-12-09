@@ -1304,7 +1304,7 @@ const Navbar = () => {
           {/* شمال: الروابط + زرار التسجيل + المنيو (موبايل)
               الترتيب في RTL: أول عنصر = أيمن. فالزرار الأخير هو أقصى الشمال.
               ديسكتوب: المجموعة كلها تتحرك 60px شمال (قلّل الرقم لو عايزها يمين أكتر) */}
-<div className=" flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:translate-x-16 lg:gap-6 xl:gap-8">            {/* روابط الديسكتوب */}
+         <div className=" flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:translate-x-16 lg:gap-6 xl:gap-">            {/* روابط الديسكتوب */}
             <ul className=" hidden min-w-0 items-center gap-4 lg:flex xl:gap-8">
               {links.map((item) => (
                 <li key={item.name}>
@@ -1331,7 +1331,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => setShowRegister(true)}
-              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full bg-[#F5B82E] px-4 text-[13px] font-black text-[#2D1469] transition duration-300 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_22px_-12px_rgba(245,184,46,0.9)] min-[400px]:px-5 sm:h-11 sm:px-6 sm:text-sm"
+              className="  inline-flex h-10 sm:w-36 items-center justify-center whitespace-nowrap rounded-full bg-[#F5B82E] px-4 text-[13px] font-black text-[#2D1469] transition duration-300 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_22px_-12px_rgba(245,184,46,0.9)] min-[400px]:px-5 sm:h-11 sm:px-6 sm:text-sm"
             >
               سجّل طفلك
             </button>
