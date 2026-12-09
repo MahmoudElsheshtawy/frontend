@@ -6,7 +6,6 @@ import {
   Users,
   Phone,
   CalendarDays,
-  GraduationCap,
 } from "lucide-react";
 
 import { assets } from "../assets/frontend_assets/assets";
@@ -167,192 +166,192 @@ const RegistrationModal = ({ onClose }) => {
       style={{ fontFamily: FONT }}
     >
       <div className="flex min-h-full items-center justify-center px-3 py-6 sm:p-4">
-        <motion.div
-          initial={{ opacity: 0, y: 35, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 25, scale: 0.95 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-[520px] overflow-hidden rounded-[26px] bg-white shadow-2xl"
-        >
-          <div className="h-1.5 bg-[#4D2B91]" />
+      <motion.div
+        initial={{ opacity: 0, y: 35, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 25, scale: 0.95 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-[520px] overflow-hidden rounded-[26px] bg-white shadow-2xl"
+      >
+        <div className="h-1.5 bg-[#4D2B91]" />
 
-          <div className="flex items-center justify-between bg-[#F4F0FB] px-4 py-4 sm:px-6 sm:py-5">
-            <div>
-              <h2 className="text-lg font-black text-[#2D1469] sm:text-xl">
-                احجز حصة تجريبية
-              </h2>
-              <p className="mt-1 text-xs text-[#89809E]">
-                سجّل بيانات طفلك وسنتواصل معك قريبًا
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="إغلاق"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#777] transition hover:bg-red-50 hover:text-red-500"
-            >
-              <X size={19} />
-            </button>
+        <div className="flex items-center justify-between bg-[#F4F0FB] px-4 py-4 sm:px-6 sm:py-5">
+          <div>
+            <h2 className="text-lg font-black text-[#2D1469] sm:text-xl">
+              احجز حصة تجريبية
+            </h2>
+            <p className="mt-1 text-xs text-[#89809E]">
+              سجّل بيانات طفلك وسنتواصل معك قريبًا
+            </p>
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="إغلاق"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#777] transition hover:bg-red-50 hover:text-red-500"
+          >
+            <X size={19} />
+          </button>
+        </div>
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-4 p-4 sm:space-y-5 sm:p-6">
-            {/* Parent Name */}
-            <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
-              <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
-                <Users size={17} /> اسم ولي الأمر
-              </label>
-              <input
-                type="text"
-                value={parentName}
-                onChange={(e) => {
-                  setParentName(e.target.value);
-                  if (e.target.value.trim()) clearError("parentName");
-                }}
-                placeholder="اسم الأب أو الأم"
-                aria-invalid={Boolean(errors.parentName)}
-                className={fieldClass("parentName")}
-              />
-              <AnimatePresence><ErrorMessage field="parentName" /></AnimatePresence>
-            </motion.div>
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 p-4 sm:space-y-5 sm:p-6">
+          {/* Parent Name */}
+          <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
+            <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
+              <Users size={17} /> اسم ولي الأمر
+            </label>
+            <input
+              type="text"
+              value={parentName}
+              onChange={(e) => {
+                setParentName(e.target.value);
+                if (e.target.value.trim()) clearError("parentName");
+              }}
+              placeholder="اسم الأب أو الأم"
+              aria-invalid={Boolean(errors.parentName)}
+              className={fieldClass("parentName")}
+            />
+            <AnimatePresence><ErrorMessage field="parentName" /></AnimatePresence>
+          </motion.div>
 
-            {/* Student Name */}
-            <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
-              <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
-                <User size={17} /> اسم الطالب
-              </label>
-              <input
-                type="text"
-                value={studentName}
-                onChange={(e) => {
-                  setStudentName(e.target.value);
-                  if (e.target.value.trim()) clearError("studentName");
-                }}
-                placeholder="اسم الطالب بالكامل"
-                aria-invalid={Boolean(errors.studentName)}
-                className={fieldClass("studentName")}
-              />
-              <AnimatePresence><ErrorMessage field="studentName" /></AnimatePresence>
-            </motion.div>
+          {/* Student Name */}
+          <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
+            <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
+              <User size={17} /> اسم الطالب
+            </label>
+            <input
+              type="text"
+              value={studentName}
+              onChange={(e) => {
+                setStudentName(e.target.value);
+                if (e.target.value.trim()) clearError("studentName");
+              }}
+              placeholder="اسم الطالب بالكامل"
+              aria-invalid={Boolean(errors.studentName)}
+              className={fieldClass("studentName")}
+            />
+            <AnimatePresence><ErrorMessage field="studentName" /></AnimatePresence>
+          </motion.div>
 
-            {/* Phone */}
-            <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
-              <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
-                <Phone size={17} /> رقم الواتساب
-              </label>
-              <div
-                className={`flex h-12 items-center rounded-2xl border-2 px-4 sm:h-14 transition-all duration-300 ${
-                  errors.phone
-                    ? "border-red-500 bg-red-50 focus-within:ring-2 focus-within:ring-red-300"
-                    : "border-transparent bg-[#F5F1FB] focus-within:border-[#4D2B91] focus-within:ring-2 focus-within:ring-[#4D2B91]/20"
+          {/* Phone */}
+          <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
+            <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
+              <Phone size={17} /> رقم الواتساب
+            </label>
+            <div
+              className={`flex h-12 items-center rounded-2xl border-2 px-4 sm:h-14 transition-all duration-300 ${
+                errors.phone
+                  ? "border-red-500 bg-red-50 focus-within:ring-2 focus-within:ring-red-300"
+                  : "border-transparent bg-[#F5F1FB] focus-within:border-[#4D2B91] focus-within:ring-2 focus-within:ring-[#4D2B91]/20"
+              }`}
+            >
+              <span
+                dir="ltr"
+                className={`shrink-0 border-l pl-3 text-sm font-black ${
+                  errors.phone ? "border-red-200 text-red-500" : "border-[#DDD4EB] text-[#2D1469]"
                 }`}
               >
-                <span
-                  dir="ltr"
-                  className={`shrink-0 border-l pl-3 text-sm font-black ${
-                    errors.phone ? "border-red-200 text-red-500" : "border-[#DDD4EB] text-[#2D1469]"
-                  }`}
-                >
-                  +20
-                </span>
-                <input
-                  type="tel"
-                  dir="ltr"
-                  value={phone}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/\D/g, "").slice(0, 11);
-                    setPhone(value);
-                    if (value.length >= 10) clearError("phone");
-                    else if (errors.phone) {
-                      setErrors((prev) => ({
-                        ...prev,
-                        phone: value ? "رقم الواتساب غير مكتمل" : "من فضلك أدخل رقم الواتساب",
-                      }));
-                    }
-                  }}
-                  placeholder="1012345678"
-                  aria-invalid={Boolean(errors.phone)}
-                  className={`min-w-0 flex-1 bg-transparent px-3 text-sm outline-none placeholder:text-[#AAA0BE] ${
-                    errors.phone ? "text-red-900 placeholder:text-red-300" : "text-[#2D1469]"
-                  }`}
-                />
-              </div>
-              <AnimatePresence><ErrorMessage field="phone" /></AnimatePresence>
-            </motion.div>
+                +20
+              </span>
+              <input
+                type="tel"
+                dir="ltr"
+                value={phone}
+                onChange={(e) => {
+                  const value = e.target.value.replace(/\D/g, "").slice(0, 11);
+                  setPhone(value);
+                  if (value.length >= 10) clearError("phone");
+                  else if (errors.phone) {
+                    setErrors((prev) => ({
+                      ...prev,
+                      phone: value ? "رقم الواتساب غير مكتمل" : "من فضلك أدخل رقم الواتساب",
+                    }));
+                  }
+                }}
+                placeholder="1012345678"
+                aria-invalid={Boolean(errors.phone)}
+                className={`min-w-0 flex-1 bg-transparent px-3 text-sm outline-none placeholder:text-[#AAA0BE] ${
+                  errors.phone ? "text-red-900 placeholder:text-red-300" : "text-[#2D1469]"
+                }`}
+              />
+            </div>
+            <AnimatePresence><ErrorMessage field="phone" /></AnimatePresence>
+          </motion.div>
 
-            {/* Age Selection */}
-            <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
-              <label className="mb-3 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
-                <CalendarDays size={17} /> عمر الطالب
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {ages.map((item) => {
-                  const selected = age === String(item);
-                  return (
-                    <motion.button
-                      key={item}
-                      type="button"
-                      whileTap={{ scale: 0.88 }}
-                      onClick={() => {
-                        setAge(String(item));
-                        clearError("age");
-                      }}
-                      aria-pressed={selected}
-                      className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border-2 text-sm font-bold transition-all duration-200 ${
-                        selected
-                          ? "border-[#4D2B91] bg-[#4D2B91] text-white shadow-md shadow-[#4D2B91]/25"
-                          : errors.age
-                          ? "border-red-300 bg-red-50 text-red-500 hover:bg-red-100"
-                          : "border-transparent bg-[#F3EFFB] text-[#4D2B91] hover:bg-[#E8DFF7]"
-                      }`}
-                    >
-                      {selected && (
-                        <motion.span
-                          layoutId="selectedAge"
-                          className="absolute inset-0 rounded-xl bg-[#4D2B91]"
-                          transition={{ type: "spring", stiffness: 450, damping: 30 }}
-                        />
-                      )}
-                      <span className="relative z-10">{item}</span>
-                    </motion.button>
-                  );
-                })}
-              </div>
-              <AnimatePresence mode="wait">
-                {errors.age ? (
-                  <ErrorMessage field="age" />
-                ) : age ? (
-                  <motion.p
-                    key={age}
-                    initial={{ opacity: 0, y: 5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -5 }}
-                    className="mt-3 text-xs font-bold text-[#4D2B91]"
+          {/* Age Selection */}
+          <motion.div animate={shakeAnimation} transition={{ duration: 0.4 }}>
+            <label className="mb-3 flex items-center gap-2 text-sm font-bold text-[#4D2B91]">
+              <CalendarDays size={17} /> عمر الطالب
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {ages.map((item) => {
+                const selected = age === String(item);
+                return (
+                  <motion.button
+                    key={item}
+                    type="button"
+                    whileTap={{ scale: 0.88 }}
+                    onClick={() => {
+                      setAge(String(item));
+                      clearError("age");
+                    }}
+                    aria-pressed={selected}
+                    className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border-2 text-sm font-bold transition-all duration-200 ${
+                      selected
+                        ? "border-[#4D2B91] bg-[#4D2B91] text-white shadow-md shadow-[#4D2B91]/25"
+                        : errors.age
+                        ? "border-red-300 bg-red-50 text-red-500 hover:bg-red-100"
+                        : "border-transparent bg-[#F3EFFB] text-[#4D2B91] hover:bg-[#E8DFF7]"
+                    }`}
                   >
-                    ✓ تم اختيار عمر {age} سنة
-                  </motion.p>
-                ) : null}
-              </AnimatePresence>
-            </motion.div>
+                    {selected && (
+                      <motion.span
+                        layoutId="selectedAge"
+                        className="absolute inset-0 rounded-xl bg-[#4D2B91]"
+                        transition={{ type: "spring", stiffness: 450, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative z-10">{item}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+            <AnimatePresence mode="wait">
+              {errors.age ? (
+                <ErrorMessage field="age" />
+              ) : age ? (
+                <motion.p
+                  key={age}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  className="mt-3 text-xs font-bold text-[#4D2B91]"
+                >
+                  ✓ تم اختيار عمر {age} سنة
+                </motion.p>
+              ) : null}
+            </AnimatePresence>
+          </motion.div>
 
-            {/* Submit Button */}
-            <motion.button
-              type="submit"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              animate={shakeFields ? { x: [0, -6, 6, -5, 5, 0] } : { x: 0 }}
-              transition={{ duration: 0.4 }}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#4D2B91] sm:h-14 text-base font-black text-white shadow-lg shadow-[#4D2B91]/20 transition hover:bg-[#3D2079]"
-            >
-              احجز الحصة التجريبية
-              <span className="text-lg">←</span>
-            </motion.button>
+          {/* Submit Button */}
+          <motion.button
+            type="submit"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
+            animate={shakeFields ? { x: [0, -6, 6, -5, 5, 0] } : { x: 0 }}
+            transition={{ duration: 0.4 }}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#4D2B91] sm:h-14 text-base font-black text-white shadow-lg shadow-[#4D2B91]/20 transition hover:bg-[#3D2079]"
+          >
+            احجز الحصة التجريبية
+            <span className="text-lg">←</span>
+          </motion.button>
 
-            <p className="text-center text-[11px] text-[#9990AA]">
-              بياناتك تستخدم فقط للتواصل معك بخصوص الحجز.
-            </p>
-          </form>
-        </motion.div>
+          <p className="text-center text-[11px] text-[#9990AA]">
+            بياناتك تستخدم فقط للتواصل معك بخصوص الحجز.
+          </p>
+        </form>
+      </motion.div>
       </div>
     </motion.div>
   );
@@ -366,7 +365,7 @@ const HeroImage = () => (
     initial={{ opacity: 0, scale: 0.97 }}
     animate={{ opacity: 1, scale: 1 }}
     transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
-    className="mx-auto w-full max-w-[420px] sm:max-w-[520px] sm:px-0 lg:max-w-[600px] xl:max-w-[680px]"
+    className="mx-auto w-full max-w-[420px]  sm:max-w-[520px] sm:px-0 lg:max-w-[600px] xl:max-w-[680px]"
   >
     <img
       src={assets.mainnnnnnu}
@@ -374,35 +373,6 @@ const HeroImage = () => (
       draggable={false}
       className="block h-auto w-full select-none rounded-2xl shadow-[0_8px_24px_-16px_rgba(45,20,105,0.18)] sm:rounded-3xl"
     />
-  </motion.div>
-);
-
-/* ================================
-   BRAND BADGE (عهد أكاديمي)
-================================ */
-const BrandBadge = () => (
-  <motion.div
-    variants={fade}
-    className="relative inline-flex items-center gap-3 overflow-hidden rounded-full py-1.5 pe-6 ps-1.5 ring-2 ring-[#E3A008] shadow-[0_12px_26px_-10px_rgba(45,20,105,0.7)]"
-    style={{ background: `linear-gradient(135deg, ${C.darkPurple} 0%, ${C.purple} 100%)` }}
-  >
-    {/* لمعة خفيفة */}
-    <span
-      aria-hidden
-      className="pointer-events-none absolute -top-6 end-3 h-12 w-12 rounded-full bg-white/10 blur-md"
-    />
-
-    {/* الطاقية بيضا جوه دايرة */}
-    <span
-      aria-hidden
-      className="relative grid h-9 w-9 place-items-center rounded-full bg-white/15 ring-1 ring-white/30 sm:h-10 sm:w-10"
-    >
-      <GraduationCap className="h-5 w-5 text-white sm:h-[22px] sm:w-[22px]" strokeWidth={2.2} />
-    </span>
-
-    <span className="relative text-lg font-black leading-none text-white sm:text-xl lg:text-2xl">
-      عهد <span style={{ color: C.gold }}>أكاديمي</span>
-    </span>
   </motion.div>
 );
 
@@ -431,16 +401,14 @@ const HeroSection = ({ onRegister }) => {
         className="pointer-events-none absolute -left-20 -top-24 -z-10 h-[200px] w-[200px] rounded-full sm:-left-24 sm:-top-32 sm:h-[320px] sm:w-[320px]"
       />
 
-      <div className="mx-auto grid w-full max-w-[1400px] items-center gap-5 px-4 pb-6 pt-5 sm:gap-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-6 lg:px-6 lg:py-6">
+      <div className=" mx-auto grid w-full max-w-[1400px] items-center gap-5 px-4 pb-6 pt-5 sm:gap-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-6 lg:px-6 lg:py-6">
+        
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
           className="flex flex-col items-start gap-4 text-start sm:gap-5"
         >
-          {/* اسم الأكاديمية */}
-          <BrandBadge />
-
           <motion.h1
             variants={fade}
             style={{ color: C.darkPurple }}
@@ -458,8 +426,19 @@ const HeroSection = ({ onRegister }) => {
             className="max-w-lg text-[15px] font-bold leading-[1.9] sm:text-base lg:text-lg"
           >
             طفلك يتعلّم البرمجة من التأسيس للاحتراف، ويكتسب القيم التربوية من
-            خلال قصص الأنبياء والصحابة.أونلاين من سن 5 إلى 17 سنة
+            خلال قصص الأنبياء والصحابة.
           </motion.p>
+
+          <motion.span
+            variants={fade}
+            style={{ backgroundColor: C.purple }}
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white sm:text-sm lg:text-[15px]"
+          >
+            <span aria-hidden>🚀</span>
+            <span>
+              أونلاين من <span style={{ color: C.gold }}>5 إلى 17 سنة</span>
+            </span>
+          </motion.span>
 
           <motion.div
             variants={fade}
@@ -639,17 +618,22 @@ const Features = () => {
 ================================ */
 
 const Hero = () => {
-  const [isRegistrationOpen, setIsRegistrationOpen] = useState(false);
+  const [isRegistrationOpen, setIsRegistrationOpen] =
+    useState(false);
 
   return (
     <>
-      <HeroSection onRegister={() => setIsRegistrationOpen(true)} />
+      <HeroSection
+        onRegister={() => setIsRegistrationOpen(true)}
+      />
 
       <Features />
 
       <AnimatePresence>
         {isRegistrationOpen && (
-          <RegistrationModal onClose={() => setIsRegistrationOpen(false)} />
+          <RegistrationModal
+            onClose={() => setIsRegistrationOpen(false)}
+          />
         )}
       </AnimatePresence>
     </>

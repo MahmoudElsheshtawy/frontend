@@ -26,10 +26,35 @@ import {
 } from "lucide-react";
 import { assets } from "../assets/frontend_assets/assets";
 
-const FONT = "'Cairo', sans-serif";
+const FONT = "'Cairo', 'Segoe UI', Tahoma, sans-serif";
 const EASE = [0.25, 0.1, 0.25, 1];
 const NAV_HEIGHT = 72; // ارتفاع النافبار الثابت
 const WHATSAPP_NUMBER = "201121360736"; // رقم استقبال الطلبات (صيغة دولية)
+
+/* =====================================================
+   تحميل خط Cairo بدري (قبل أول رندر) عشان ميظهرش رفيع بعد الريفرش
+===================================================== */
+if (typeof document !== "undefined" && !document.getElementById("cairo-font-link")) {
+  const head = document.head;
+
+  const pc1 = document.createElement("link");
+  pc1.rel = "preconnect";
+  pc1.href = "https://fonts.googleapis.com";
+  head.appendChild(pc1);
+
+  const pc2 = document.createElement("link");
+  pc2.rel = "preconnect";
+  pc2.href = "https://fonts.gstatic.com";
+  pc2.crossOrigin = "anonymous";
+  head.appendChild(pc2);
+
+  const css = document.createElement("link");
+  css.id = "cairo-font-link";
+  css.rel = "stylesheet";
+  css.href =
+    "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap";
+  head.appendChild(css);
+}
 
 /* =====================================================
    بيانات الموديل
@@ -107,25 +132,191 @@ const COUNTRIES = [
   { iso: "QA", group: "الخليج العربي", name: "قطر", dial: "974", min: 8, max: 8, ph: "33123456" },
   { iso: "BH", group: "الخليج العربي", name: "البحرين", dial: "973", min: 8, max: 8, ph: "36001234" },
   { iso: "OM", group: "الخليج العربي", name: "عُمان", dial: "968", min: 8, max: 8, ph: "92123456" },
-  { iso: "JO", group: "الخليج العربي", name: "الأردن", dial: "962", min: 9, max: 9, ph: "790000000" },
-  { iso: "LB", group: "الخليج العربي", name: "لبنان", dial: "961", min: 7, max: 8, ph: "12345678" },
-  { iso: "SY", group: "الخليج العربي", name: "سوريا", dial: "963", min: 9, max: 9, ph: "944444444" },
-  { iso: "IQ", group: "الخليج العربي", name: "العراق", dial: "964", min: 10, max: 10, ph: "7701234567" },
-  { iso: "PS", group: "الخليج العربي", name: "فلسطين", dial: "970", min: 9, max: 9, ph: "597123456" },
   { iso: "YE", group: "الخليج العربي", name: "اليمن", dial: "967", min: 9, max: 9, ph: "712345678" },
-  { iso: "LY", group: "افريقا", name: "ليبيا", dial: "218", min: 9, max: 10, ph: "912345678" },
-  { iso: "SD", group: "افريقا", name: "السودان", dial: "249", min: 9, max: 9, ph: "912345678" },
-  { iso: "SS", group: "افريقا", name: "جنوب السودان", dial: "211", min: 9, max: 9, ph: "912345678" },
-  { iso: "TN", group: "افريقا", name: "تونس", dial: "216", min: 8, max: 8, ph: "21234567" },
-  { iso: "DZ", group: "افريقا", name: "الجزائر", dial: "213", min: 9, max: 9, ph: "123456789" },
-  { iso: "MA", group: "افريقا", name: "المغرب", dial: "212", min: 9, max: 9, ph: "123456789" },
-  { iso: "MR", group: "افريقا", name: "موريتانيا", dial: "222", min: 8, max: 8, ph: "22345678" },
-  { iso: "SO", group: "افريقا", name: "الصومال", dial: "252", min: 7, max: 9, ph: "612345678" },
-  { iso: "DJ", group: "افريقا", name: "جيبوتي", dial: "253", min: 8, max: 8, ph: "77123456" },
-  { iso: "KM", group: "افريقا", name: "جزر القمر", dial: "269", min: 7, max: 7, ph: "3212345" },
+
+  { iso: "JO", group: "بلاد الشام والعراق", name: "الأردن", dial: "962", min: 9, max: 9, ph: "790000000" },
+  { iso: "LB", group: "بلاد الشام والعراق", name: "لبنان", dial: "961", min: 7, max: 8, ph: "71123456" },
+  { iso: "SY", group: "بلاد الشام والعراق", name: "سوريا", dial: "963", min: 9, max: 9, ph: "944444444" },
+  { iso: "IQ", group: "بلاد الشام والعراق", name: "العراق", dial: "964", min: 10, max: 10, ph: "7701234567" },
+  { iso: "PS", group: "بلاد الشام والعراق", name: "فلسطين", dial: "970", min: 9, max: 9, ph: "597123456" },
+
+  { iso: "LY", group: "أفريقيا العربية", name: "ليبيا", dial: "218", min: 9, max: 10, ph: "912345678" },
+  { iso: "SD", group: "أفريقيا العربية", name: "السودان", dial: "249", min: 9, max: 9, ph: "912345678" },
+  { iso: "SS", group: "أفريقيا العربية", name: "جنوب السودان", dial: "211", min: 9, max: 9, ph: "912345678" },
+  { iso: "TN", group: "أفريقيا العربية", name: "تونس", dial: "216", min: 8, max: 8, ph: "21234567" },
+  { iso: "DZ", group: "أفريقيا العربية", name: "الجزائر", dial: "213", min: 9, max: 9, ph: "551234567" },
+  { iso: "MA", group: "أفريقيا العربية", name: "المغرب", dial: "212", min: 9, max: 9, ph: "612345678" },
+  { iso: "MR", group: "أفريقيا العربية", name: "موريتانيا", dial: "222", min: 8, max: 8, ph: "22345678" },
+  { iso: "SO", group: "أفريقيا العربية", name: "الصومال", dial: "252", min: 7, max: 9, ph: "612345678" },
+  { iso: "DJ", group: "أفريقيا العربية", name: "جيبوتي", dial: "253", min: 8, max: 8, ph: "77123456" },
+  { iso: "KM", group: "أفريقيا العربية", name: "جزر القمر", dial: "269", min: 7, max: 7, ph: "3212345" },
+
+  { iso: "NG", group: "أفريقيا", name: "نيجيريا", dial: "234", min: 8, max: 10, ph: "8012345678" },
+  { iso: "ET", group: "أفريقيا", name: "إثيوبيا", dial: "251", min: 9, max: 9, ph: "911234567" },
+  { iso: "KE", group: "أفريقيا", name: "كينيا", dial: "254", min: 9, max: 9, ph: "712345678" },
+  { iso: "ZA", group: "أفريقيا", name: "جنوب أفريقيا", dial: "27", min: 9, max: 9, ph: "821234567" },
+  { iso: "GH", group: "أفريقيا", name: "غانا", dial: "233", min: 9, max: 9, ph: "231234567" },
+  { iso: "TZ", group: "أفريقيا", name: "تنزانيا", dial: "255", min: 9, max: 9, ph: "621234567" },
+  { iso: "UG", group: "أفريقيا", name: "أوغندا", dial: "256", min: 9, max: 9, ph: "712345678" },
+  { iso: "SN", group: "أفريقيا", name: "السنغال", dial: "221", min: 9, max: 9, ph: "701234567" },
+  { iso: "CI", group: "أفريقيا", name: "ساحل العاج", dial: "225", min: 10, max: 10, ph: "0123456789" },
+  { iso: "CM", group: "أفريقيا", name: "الكاميرون", dial: "237", min: 9, max: 9, ph: "671234567" },
+  { iso: "ML", group: "أفريقيا", name: "مالي", dial: "223", min: 8, max: 8, ph: "65012345" },
+  { iso: "NE", group: "أفريقيا", name: "النيجر", dial: "227", min: 8, max: 8, ph: "93123456" },
+  { iso: "TD", group: "أفريقيا", name: "تشاد", dial: "235", min: 8, max: 8, ph: "63012345" },
+  { iso: "BF", group: "أفريقيا", name: "بوركينا فاسو", dial: "226", min: 8, max: 8, ph: "70123456" },
+  { iso: "AO", group: "أفريقيا", name: "أنغولا", dial: "244", min: 9, max: 9, ph: "923123456" },
+  { iso: "MZ", group: "أفريقيا", name: "موزمبيق", dial: "258", min: 9, max: 9, ph: "821234567" },
+  { iso: "ZM", group: "أفريقيا", name: "زامبيا", dial: "260", min: 9, max: 9, ph: "955123456" },
+  { iso: "ZW", group: "أفريقيا", name: "زيمبابوي", dial: "263", min: 9, max: 9, ph: "712345678" },
+  { iso: "MW", group: "أفريقيا", name: "مالاوي", dial: "265", min: 7, max: 9, ph: "991234567" },
+  { iso: "MG", group: "أفريقيا", name: "مدغشقر", dial: "261", min: 9, max: 9, ph: "321234567" },
+  { iso: "RW", group: "أفريقيا", name: "رواندا", dial: "250", min: 9, max: 9, ph: "720123456" },
+  { iso: "BI", group: "أفريقيا", name: "بوروندي", dial: "257", min: 8, max: 8, ph: "79561234" },
+  { iso: "BJ", group: "أفريقيا", name: "بنين", dial: "229", min: 8, max: 8, ph: "90011234" },
+  { iso: "TG", group: "أفريقيا", name: "توغو", dial: "228", min: 8, max: 8, ph: "90112345" },
+  { iso: "SL", group: "أفريقيا", name: "سيراليون", dial: "232", min: 8, max: 8, ph: "25123456" },
+  { iso: "LR", group: "أفريقيا", name: "ليبيريا", dial: "231", min: 7, max: 9, ph: "770123456" },
+  { iso: "GN", group: "أفريقيا", name: "غينيا", dial: "224", min: 9, max: 9, ph: "601123456" },
+  { iso: "GM", group: "أفريقيا", name: "غامبيا", dial: "220", min: 7, max: 7, ph: "3012345" },
+  { iso: "GW", group: "أفريقيا", name: "غينيا بيساو", dial: "245", min: 7, max: 9, ph: "955012345" },
+  { iso: "CV", group: "أفريقيا", name: "الرأس الأخضر", dial: "238", min: 7, max: 7, ph: "9911234" },
+  { iso: "ST", group: "أفريقيا", name: "ساو تومي وبرينسيبي", dial: "239", min: 7, max: 7, ph: "9812345" },
+  { iso: "GQ", group: "أفريقيا", name: "غينيا الاستوائية", dial: "240", min: 9, max: 9, ph: "222123456" },
+  { iso: "GA", group: "أفريقيا", name: "الغابون", dial: "241", min: 7, max: 8, ph: "06031234" },
+  { iso: "CG", group: "أفريقيا", name: "الكونغو", dial: "242", min: 9, max: 9, ph: "061234567" },
+  { iso: "CD", group: "أفريقيا", name: "الكونغو الديمقراطية", dial: "243", min: 9, max: 9, ph: "991234567" },
+  { iso: "CF", group: "أفريقيا", name: "أفريقيا الوسطى", dial: "236", min: 8, max: 8, ph: "70012345" },
+  { iso: "ER", group: "أفريقيا", name: "إريتريا", dial: "291", min: 7, max: 7, ph: "7123456" },
+  { iso: "BW", group: "أفريقيا", name: "بوتسوانا", dial: "267", min: 7, max: 8, ph: "71234567" },
+  { iso: "NA", group: "أفريقيا", name: "ناميبيا", dial: "264", min: 8, max: 9, ph: "811234567" },
+  { iso: "SZ", group: "أفريقيا", name: "إسواتيني", dial: "268", min: 8, max: 8, ph: "76123456" },
+  { iso: "LS", group: "أفريقيا", name: "ليسوتو", dial: "266", min: 8, max: 8, ph: "50123456" },
+  { iso: "MU", group: "أفريقيا", name: "موريشيوس", dial: "230", min: 7, max: 8, ph: "52512345" },
+  { iso: "SC", group: "أفريقيا", name: "سيشل", dial: "248", min: 7, max: 7, ph: "2510123" },
+
+  { iso: "GB", group: "أوروبا", name: "المملكة المتحدة", dial: "44", min: 10, max: 10, ph: "7400123456" },
+  { iso: "DE", group: "أوروبا", name: "ألمانيا", dial: "49", min: 10, max: 11, ph: "15123456789" },
+  { iso: "FR", group: "أوروبا", name: "فرنسا", dial: "33", min: 9, max: 9, ph: "612345678" },
+  { iso: "IT", group: "أوروبا", name: "إيطاليا", dial: "39", min: 9, max: 10, ph: "3123456789" },
+  { iso: "ES", group: "أوروبا", name: "إسبانيا", dial: "34", min: 9, max: 9, ph: "612345678" },
+  { iso: "PT", group: "أوروبا", name: "البرتغال", dial: "351", min: 9, max: 9, ph: "912345678" },
+  { iso: "NL", group: "أوروبا", name: "هولندا", dial: "31", min: 9, max: 9, ph: "612345678" },
+  { iso: "BE", group: "أوروبا", name: "بلجيكا", dial: "32", min: 8, max: 9, ph: "470123456" },
+  { iso: "CH", group: "أوروبا", name: "سويسرا", dial: "41", min: 9, max: 9, ph: "781234567" },
+  { iso: "AT", group: "أوروبا", name: "النمسا", dial: "43", min: 10, max: 11, ph: "664123456" },
+  { iso: "SE", group: "أوروبا", name: "السويد", dial: "46", min: 7, max: 10, ph: "701234567" },
+  { iso: "NO", group: "أوروبا", name: "النرويج", dial: "47", min: 8, max: 8, ph: "40612345" },
+  { iso: "DK", group: "أوروبا", name: "الدنمارك", dial: "45", min: 8, max: 8, ph: "20123456" },
+  { iso: "FI", group: "أوروبا", name: "فنلندا", dial: "358", min: 9, max: 10, ph: "412345678" },
+  { iso: "IE", group: "أوروبا", name: "أيرلندا", dial: "353", min: 9, max: 9, ph: "850123456" },
+  { iso: "IS", group: "أوروبا", name: "أيسلندا", dial: "354", min: 7, max: 7, ph: "6111234" },
+  { iso: "PL", group: "أوروبا", name: "بولندا", dial: "48", min: 9, max: 9, ph: "512345678" },
+  { iso: "CZ", group: "أوروبا", name: "التشيك", dial: "420", min: 9, max: 9, ph: "601123456" },
+  { iso: "SK", group: "أوروبا", name: "سلوفاكيا", dial: "421", min: 9, max: 9, ph: "912123456" },
+  { iso: "HU", group: "أوروبا", name: "المجر", dial: "36", min: 9, max: 9, ph: "201234567" },
+  { iso: "RO", group: "أوروبا", name: "رومانيا", dial: "40", min: 9, max: 9, ph: "712034567" },
+  { iso: "BG", group: "أوروبا", name: "بلغاريا", dial: "359", min: 8, max: 9, ph: "48123456" },
+  { iso: "GR", group: "أوروبا", name: "اليونان", dial: "30", min: 10, max: 10, ph: "6912345678" },
+  { iso: "RU", group: "أوروبا", name: "روسيا", dial: "7", min: 10, max: 10, ph: "9123456789" },
+  { iso: "UA", group: "أوروبا", name: "أوكرانيا", dial: "380", min: 9, max: 9, ph: "501234567" },
+  { iso: "BY", group: "أوروبا", name: "بيلاروسيا", dial: "375", min: 9, max: 9, ph: "291234567" },
+  { iso: "MD", group: "أوروبا", name: "مولدوفا", dial: "373", min: 8, max: 8, ph: "62112345" },
+  { iso: "RS", group: "أوروبا", name: "صربيا", dial: "381", min: 8, max: 9, ph: "601234567" },
+  { iso: "HR", group: "أوروبا", name: "كرواتيا", dial: "385", min: 8, max: 9, ph: "912345678" },
+  { iso: "SI", group: "أوروبا", name: "سلوفينيا", dial: "386", min: 8, max: 8, ph: "31234567" },
+  { iso: "BA", group: "أوروبا", name: "البوسنة والهرسك", dial: "387", min: 8, max: 8, ph: "61123456" },
+  { iso: "ME", group: "أوروبا", name: "الجبل الأسود", dial: "382", min: 8, max: 8, ph: "67622901" },
+  { iso: "MK", group: "أوروبا", name: "مقدونيا الشمالية", dial: "389", min: 8, max: 8, ph: "72345678" },
+  { iso: "AL", group: "أوروبا", name: "ألبانيا", dial: "355", min: 9, max: 9, ph: "662123456" },
+  { iso: "XK", group: "أوروبا", name: "كوسوفو", dial: "383", min: 8, max: 8, ph: "43201234" },
+  { iso: "LT", group: "أوروبا", name: "ليتوانيا", dial: "370", min: 8, max: 8, ph: "61234567" },
+  { iso: "LV", group: "أوروبا", name: "لاتفيا", dial: "371", min: 8, max: 8, ph: "21234567" },
+  { iso: "EE", group: "أوروبا", name: "إستونيا", dial: "372", min: 7, max: 8, ph: "51234567" },
+  { iso: "LU", group: "أوروبا", name: "لوكسمبورغ", dial: "352", min: 9, max: 9, ph: "628123456" },
+  { iso: "MT", group: "أوروبا", name: "مالطا", dial: "356", min: 8, max: 8, ph: "96961234" },
+  { iso: "CY", group: "أوروبا", name: "قبرص", dial: "357", min: 8, max: 8, ph: "96123456" },
+  { iso: "AD", group: "أوروبا", name: "أندورا", dial: "376", min: 6, max: 6, ph: "312345" },
+  { iso: "MC", group: "أوروبا", name: "موناكو", dial: "377", min: 8, max: 9, ph: "612345678" },
+  { iso: "LI", group: "أوروبا", name: "ليختنشتاين", dial: "423", min: 7, max: 9, ph: "6601234" },
+  { iso: "SM", group: "أوروبا", name: "سان مارينو", dial: "378", min: 6, max: 10, ph: "66661212" },
+
+  { iso: "TR", group: "آسيا", name: "تركيا", dial: "90", min: 10, max: 10, ph: "5012345678" },
+  { iso: "IR", group: "آسيا", name: "إيران", dial: "98", min: 10, max: 10, ph: "9123456789" },
+  { iso: "AF", group: "آسيا", name: "أفغانستان", dial: "93", min: 9, max: 9, ph: "701234567" },
+  { iso: "PK", group: "آسيا", name: "باكستان", dial: "92", min: 10, max: 10, ph: "3012345678" },
+  { iso: "IN", group: "آسيا", name: "الهند", dial: "91", min: 10, max: 10, ph: "9123456789" },
+  { iso: "BD", group: "آسيا", name: "بنغلاديش", dial: "880", min: 10, max: 10, ph: "1812345678" },
+  { iso: "LK", group: "آسيا", name: "سريلانكا", dial: "94", min: 9, max: 9, ph: "712345678" },
+  { iso: "NP", group: "آسيا", name: "نيبال", dial: "977", min: 10, max: 10, ph: "9812345678" },
+  { iso: "BT", group: "آسيا", name: "بوتان", dial: "975", min: 8, max: 8, ph: "17123456" },
+  { iso: "MV", group: "آسيا", name: "جزر المالديف", dial: "960", min: 7, max: 7, ph: "7712345" },
+  { iso: "CN", group: "آسيا", name: "الصين", dial: "86", min: 11, max: 11, ph: "13123456789" },
+  { iso: "JP", group: "آسيا", name: "اليابان", dial: "81", min: 10, max: 10, ph: "9012345678" },
+  { iso: "KR", group: "آسيا", name: "كوريا الجنوبية", dial: "82", min: 9, max: 10, ph: "1012345678" },
+  { iso: "MN", group: "آسيا", name: "منغوليا", dial: "976", min: 8, max: 8, ph: "88123456" },
+  { iso: "TW", group: "آسيا", name: "تايوان", dial: "886", min: 9, max: 9, ph: "912345678" },
+  { iso: "HK", group: "آسيا", name: "هونغ كونغ", dial: "852", min: 8, max: 8, ph: "51234567" },
+  { iso: "MO", group: "آسيا", name: "ماكاو", dial: "853", min: 8, max: 8, ph: "66123456" },
+  { iso: "TH", group: "آسيا", name: "تايلاند", dial: "66", min: 9, max: 9, ph: "812345678" },
+  { iso: "VN", group: "آسيا", name: "فيتنام", dial: "84", min: 9, max: 10, ph: "912345678" },
+  { iso: "LA", group: "آسيا", name: "لاوس", dial: "856", min: 9, max: 10, ph: "2023123456" },
+  { iso: "KH", group: "آسيا", name: "كمبوديا", dial: "855", min: 8, max: 9, ph: "91234567" },
+  { iso: "MM", group: "آسيا", name: "ميانمار", dial: "95", min: 7, max: 10, ph: "912345678" },
+  { iso: "MY", group: "آسيا", name: "ماليزيا", dial: "60", min: 9, max: 10, ph: "123456789" },
+  { iso: "SG", group: "آسيا", name: "سنغافورة", dial: "65", min: 8, max: 8, ph: "81234567" },
+  { iso: "ID", group: "آسيا", name: "إندونيسيا", dial: "62", min: 9, max: 12, ph: "812345678" },
+  { iso: "PH", group: "آسيا", name: "الفلبين", dial: "63", min: 10, max: 10, ph: "9171234567" },
+  { iso: "BN", group: "آسيا", name: "بروناي", dial: "673", min: 7, max: 7, ph: "7123456" },
+  { iso: "TL", group: "آسيا", name: "تيمور الشرقية", dial: "670", min: 8, max: 8, ph: "77212345" },
+  { iso: "KZ", group: "آسيا", name: "كازاخستان", dial: "7", min: 10, max: 10, ph: "7012345678" },
+  { iso: "UZ", group: "آسيا", name: "أوزبكستان", dial: "998", min: 9, max: 9, ph: "901234567" },
+  { iso: "TM", group: "آسيا", name: "تركمانستان", dial: "993", min: 8, max: 8, ph: "66123456" },
+  { iso: "TJ", group: "آسيا", name: "طاجيكستان", dial: "992", min: 9, max: 9, ph: "917123456" },
+  { iso: "KG", group: "آسيا", name: "قيرغيزستان", dial: "996", min: 9, max: 9, ph: "700123456" },
+  { iso: "GE", group: "آسيا", name: "جورجيا", dial: "995", min: 9, max: 9, ph: "555123456" },
+  { iso: "AM", group: "آسيا", name: "أرمينيا", dial: "374", min: 8, max: 8, ph: "77123456" },
+  { iso: "AZ", group: "آسيا", name: "أذربيجان", dial: "994", min: 9, max: 9, ph: "401234567" },
+
+  { iso: "US", group: "الأمريكتان", name: "الولايات المتحدة", dial: "1", min: 10, max: 10, ph: "2015550123" },
+  { iso: "CA", group: "الأمريكتان", name: "كندا", dial: "1", min: 10, max: 10, ph: "4165551234" },
+  { iso: "MX", group: "الأمريكتان", name: "المكسيك", dial: "52", min: 10, max: 10, ph: "2221234567" },
+  { iso: "GT", group: "الأمريكتان", name: "غواتيمالا", dial: "502", min: 8, max: 8, ph: "51234567" },
+  { iso: "BZ", group: "الأمريكتان", name: "بيليز", dial: "501", min: 7, max: 7, ph: "6221234" },
+  { iso: "SV", group: "الأمريكتان", name: "السلفادور", dial: "503", min: 8, max: 8, ph: "70123456" },
+  { iso: "HN", group: "الأمريكتان", name: "هندوراس", dial: "504", min: 8, max: 8, ph: "91234567" },
+  { iso: "NI", group: "الأمريكتان", name: "نيكاراغوا", dial: "505", min: 8, max: 8, ph: "81234567" },
+  { iso: "CR", group: "الأمريكتان", name: "كوستاريكا", dial: "506", min: 8, max: 8, ph: "83123456" },
+  { iso: "PA", group: "الأمريكتان", name: "بنما", dial: "507", min: 7, max: 8, ph: "61234567" },
+  { iso: "CU", group: "الأمريكتان", name: "كوبا", dial: "53", min: 8, max: 8, ph: "51234567" },
+  { iso: "DO", group: "الأمريكتان", name: "الدومينيكان", dial: "1", min: 10, max: 10, ph: "8092345678" },
+  { iso: "HT", group: "الأمريكتان", name: "هايتي", dial: "509", min: 8, max: 8, ph: "34101234" },
+  { iso: "JM", group: "الأمريكتان", name: "جامايكا", dial: "1", min: 10, max: 10, ph: "8765551234" },
+  { iso: "TT", group: "الأمريكتان", name: "ترينيداد وتوباغو", dial: "1", min: 10, max: 10, ph: "8682345678" },
+  { iso: "CO", group: "الأمريكتان", name: "كولومبيا", dial: "57", min: 10, max: 10, ph: "3012345678" },
+  { iso: "VE", group: "الأمريكتان", name: "فنزويلا", dial: "58", min: 10, max: 10, ph: "4121234567" },
+  { iso: "EC", group: "الأمريكتان", name: "الإكوادور", dial: "593", min: 9, max: 9, ph: "991234567" },
+  { iso: "PE", group: "الأمريكتان", name: "بيرو", dial: "51", min: 9, max: 9, ph: "912345678" },
+  { iso: "BO", group: "الأمريكتان", name: "بوليفيا", dial: "591", min: 8, max: 8, ph: "71234567" },
+  { iso: "BR", group: "الأمريكتان", name: "البرازيل", dial: "55", min: 10, max: 11, ph: "11912345678" },
+  { iso: "CL", group: "الأمريكتان", name: "تشيلي", dial: "56", min: 9, max: 9, ph: "912345678" },
+  { iso: "AR", group: "الأمريكتان", name: "الأرجنتين", dial: "54", min: 10, max: 11, ph: "1123456789" },
+  { iso: "UY", group: "الأمريكتان", name: "أوروغواي", dial: "598", min: 8, max: 9, ph: "94231234" },
+  { iso: "PY", group: "الأمريكتان", name: "باراغواي", dial: "595", min: 9, max: 9, ph: "961456789" },
+  { iso: "GY", group: "الأمريكتان", name: "غيانا", dial: "592", min: 7, max: 7, ph: "6091234" },
+  { iso: "SR", group: "الأمريكتان", name: "سورينام", dial: "597", min: 6, max: 7, ph: "7412345" },
+
+  { iso: "AU", group: "أوقيانوسيا", name: "أستراليا", dial: "61", min: 9, max: 9, ph: "412345678" },
+  { iso: "NZ", group: "أوقيانوسيا", name: "نيوزيلندا", dial: "64", min: 8, max: 10, ph: "211234567" },
+  { iso: "FJ", group: "أوقيانوسيا", name: "فيجي", dial: "679", min: 7, max: 7, ph: "7012345" },
+  { iso: "PG", group: "أوقيانوسيا", name: "بابوا غينيا الجديدة", dial: "675", min: 8, max: 8, ph: "70123456" },
+  { iso: "WS", group: "أوقيانوسيا", name: "ساموا", dial: "685", min: 7, max: 7, ph: "7212345" },
+  { iso: "TO", group: "أوقيانوسيا", name: "تونغا", dial: "676", min: 5, max: 7, ph: "7715123" },
+  { iso: "SB", group: "أوقيانوسيا", name: "جزر سليمان", dial: "677", min: 7, max: 7, ph: "7412345" },
+  { iso: "VU", group: "أوقيانوسيا", name: "فانواتو", dial: "678", min: 7, max: 7, ph: "5912345" },
 ];
 
-const GROUPS = ["مصر", "الخليج العربي", "افريقا"];
+const GROUPS = ["مصر", "الخليج العربي", "بلاد الشام والعراق", "أفريقيا العربية", "أفريقيا", "أوروبا", "آسيا", "الأمريكتان", "أوقيانوسيا"];
 
 // يرجّع الرقم من غير كود الدولة ومن غير الصفر الأول
 const cleanPhone = (v, c) => {
@@ -956,7 +1147,6 @@ const RegistrationModal = ({ onClose }) => {
     document.body
   );
 };
-
 /* =====================================================
    روابط النافبار
 ===================================================== */
@@ -976,8 +1166,42 @@ const Navbar = () => {
   const [showSidebar, setShowSidebar] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [fontReady, setFontReady] = useState(false);
   const navigate = useNavigate();
   const { pathname } = useLocation();
+
+  /* نستنى خط Cairo يتحمّل قبل ما نظهر النافبار (بحد أقصى 1.2 ثانية) */
+  useEffect(() => {
+    let alive = true;
+    const done = () => alive && setFontReady(true);
+
+    const timer = setTimeout(done, 1200);
+
+    if (typeof document !== "undefined" && document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load("500 16px Cairo"),
+        document.fonts.load("800 16px Cairo"),
+        document.fonts.load("900 16px Cairo"),
+      ])
+        .then(() => document.fonts.ready)
+        .then(() => {
+          clearTimeout(timer);
+          done();
+        })
+        .catch(() => {
+          clearTimeout(timer);
+          done();
+        });
+    } else {
+      clearTimeout(timer);
+      done();
+    }
+
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -1048,14 +1272,10 @@ const Navbar = () => {
   };
 
   const linkClass =
-    "text-[17px] font-extrabold text-[#1F1637] transition-colors duration-300 hover:text-[#E3A008] xl:text-[18px]";
+    "whitespace-nowrap text-[15px] font-extrabold text-[#1F1637] transition-colors duration-300 hover:text-[#E3A008] xl:text-[18px]";
 
   return (
     <div dir="rtl" style={{ fontFamily: FONT }} className="h-[72px]">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
-      `}</style>
-
       {/* Navbar */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -1066,56 +1286,64 @@ const Navbar = () => {
       >
         <nav
           aria-label="التنقل الرئيسي"
-          className="mx-auto flex h-[72px] max-w-[1390px] items-center justify-between gap-4 px-5 sm:px-7"
+          className={`mx-auto flex h-[72px] max-w-[1390px] items-center justify-between gap-2 px-3 transition-opacity duration-300 min-[400px]:px-4 sm:gap-4 sm:px-7 ${
+            fontReady ? "opacity-100" : "opacity-0"
+          }`}
         >
-          <div className="flex shrink-0 items-center gap-3">
-            <Link to="/" onClick={scrollToTop} className="-mr-2 flex items-center">
+          {/* اللوجو (يمين) - ديسكتوب: يتحرك 10px يمين */}
+          <div className="flex shrink-0 items-center lg:translate-x-[10px]">
+            <Link to="/" onClick={scrollToTop} className="flex items-center">
               <img
                 src={assets.logoooooooooo}
                 alt="عهد أكاديمي"
-                className="h-auto w-[160px] object-contain"
+                className="h-auto w-[124px] object-contain min-[400px]:w-[120px] sm:w-[140px] lg:w-[150px] xl:w-[160px]"
               />
             </Link>
           </div>
 
-          <ul className="hidden items-center gap-8 lg:flex">
-            {links.map((item) => (
-              <li key={item.name}>
-                <button type="button" onClick={() => goToSection(item)} className={linkClass}>
-                  {item.name}
-                </button>
-              </li>
-            ))}
+          {/* شمال: الروابط + زرار التسجيل + المنيو (موبايل)
+              الترتيب في RTL: أول عنصر = أيمن. فالزرار الأخير هو أقصى الشمال.
+              ديسكتوب: المجموعة كلها تتحرك 60px شمال (قلّل الرقم لو عايزها يمين أكتر) */}
+<div className=" flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:translate-x-16 lg:gap-6 xl:gap-8">            {/* روابط الديسكتوب */}
+            <ul className=" hidden min-w-0 items-center gap-4 lg:flex xl:gap-8">
+              {links.map((item) => (
+                <li key={item.name}>
+                  <button type="button" onClick={() => goToSection(item)} className={linkClass}>
+                    {item.name}
+                  </button>
+                </li>
+              ))}
 
-            {pageLinks.map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  onClick={scrollToTop}
-                  className={`${linkClass} ${pathname === item.to ? "!text-[#E3A008]" : ""}`}
-                >
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+              {pageLinks.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    onClick={scrollToTop}
+                    className={`${linkClass} ${pathname === item.to ? "!text-[#E3A008]" : ""}`}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-          <div className="flex items-center gap-2.5">
+            {/* زرار التسجيل */}
             <button
               type="button"
               onClick={() => setShowRegister(true)}
-              className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full bg-[#F5B82E] px-4 text-[13px] font-black text-[#2D1469] transition duration-300 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_22px_-12px_rgba(245,184,46,0.9)] sm:h-11 sm:px-6 sm:text-sm"
+              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full bg-[#F5B82E] px-4 text-[13px] font-black text-[#2D1469] transition duration-300 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_22px_-12px_rgba(245,184,46,0.9)] min-[400px]:px-5 sm:h-11 sm:px-6 sm:text-sm"
             >
               سجّل طفلك
             </button>
 
+            {/* زرار المنيو (موبايل) - على يسار زرار التسجيل */}
             <button
               type="button"
               aria-label="فتح القائمة"
               onClick={() => setShowSidebar(true)}
-              className="p-1 text-[#1F1637] lg:hidden"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/80 text-[#1F1637] shadow-[0_4px_12px_-6px_rgba(45,20,105,0.35)] transition-colors hover:bg-[#F5F1FB] lg:hidden"
             >
-              <Menu size={24} />
+              <Menu size={22} strokeWidth={2.4} />
             </button>
           </div>
         </nav>
@@ -1136,19 +1364,19 @@ const Navbar = () => {
         }`}
       >
         <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between border-b border-[#EDE6F8] px-5 py-4">
+          <div className="flex items-center justify-between border-b border-[#EDE6F8] px-4 py-4 min-[400px]:px-5">
             <img src={assets.logoooooooooo} alt="عهد أكاديمي" className="h-auto w-[7rem] object-contain" />
             <button
               type="button"
               aria-label="إغلاق القائمة"
               onClick={() => setShowSidebar(false)}
-              className="grid h-9 w-9 place-items-center rounded-full bg-[#F5F1FB] text-[#2D1469] transition-colors hover:bg-[#EDE6F8]"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#F5F1FB] text-[#2D1469] transition-colors hover:bg-[#EDE6F8]"
             >
               <X size={20} />
             </button>
           </div>
 
-          <nav className="flex flex-col gap-1.5 px-5 py-5">
+          <nav className="flex flex-col gap-1.5 px-4 py-5 min-[400px]:px-5">
             {links.map((item) => (
               <button
                 key={item.name}
@@ -1177,7 +1405,7 @@ const Navbar = () => {
             ))}
           </nav>
 
-          <div className="mt-auto px-5 pb-6">
+          <div className="mt-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[400px]:px-5">
             <button
               type="button"
               onClick={() => {
