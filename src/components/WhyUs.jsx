@@ -83,22 +83,19 @@ const FEATURES = [
 
 const SectionTitle = () => (
   <div className="mb-10 text-center sm:mb-14">
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: EASE }}
-      className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E9E1F5] bg-white px-4 py-2 shadow-sm"
-    >
-      <Sparkles size={16} color={C.goldText} />
+ <motion.div
+  initial={{ opacity: 0, y: 12 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.5, ease: EASE }}
+  className="mb-5 inline-flex items-center gap-2.5 rounded-full border-2 border-[#F5B82E] bg-[#231054] px-6 py-2.5 shadow-[0_12px_28px_-10px_rgba(35,16,84,0.75)]"
+>
+  <Sparkles size={18} className="text-[#F5B82E]" />
 
-      <span
-        style={{ color: C.goldText }}
-        className="text-xs font-extrabold sm:text-sm"
-      >
-        ليه عهد أكاديمي؟
-      </span>
-    </motion.div>
+  <span className="text-sm font-black text-[#F5B82E] sm:text-lg">
+    ليه عهد أكاديمي؟
+  </span>
+</motion.div>
 
     <motion.h2
       initial={{ opacity: 0, y: 15 }}

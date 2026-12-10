@@ -927,7 +927,7 @@ const Tracks = () => {
               style={{ color: C.text }}
               className="mx-auto mt-3 max-w-xl text-xs font-semibold leading-8 sm:text-sm"
             >
-              رحلة على مرحلتين: نبدأ بالتأسيس، وبعدها يختار  مساره التخصص — اضغط
+              رحلة على مرحلتين: نبدأ بالتأسيس، وبعدها يختار  مسار التخصص — اضغط
               "اعرف المزيد" لكل التفاصيل والأسعار.
             </motion.p>
           </div>

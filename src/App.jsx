@@ -6,7 +6,7 @@ import Home from "./pages/Home";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import ParentCorner from "./components/Parentcorner";
+// import ParentCorner from "./components/Parentcorner";
 
 const App = () => {
   return (
@@ -15,7 +15,7 @@ const App = () => {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/parents" element={<ParentCorner />} />
+        {/* <Route path="/parents" element={<ParentCorner />} /> */}
       </Routes>
 
       <Footer />

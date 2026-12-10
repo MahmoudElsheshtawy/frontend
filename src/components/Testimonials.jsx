@@ -247,7 +247,7 @@ const CtaCard = ({ duplicate, onRegister }) => (
     </span>
 
     <p className="relative mt-4 text-[15px] font-extrabold leading-[1.9] text-white">
-      انضم لعائلة عهد أكاديمي وخلّي تجربة طفلك هي الجاية.
+      انضم لعائلة عهد أكاديمي واستثمر في مستقبل طفلك .
     </p>
 
     <ul className="relative mt-4 flex flex-col gap-2">

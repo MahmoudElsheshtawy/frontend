@@ -62,10 +62,7 @@ const itemVariants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
 };
 
-const riseVariants = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-};
+const riseVariants = itemVariants;
 
 /* ==============================
    VIDEO CARD
@@ -90,8 +87,19 @@ const CtrlBtn = ({ label, onClick, children }) => (
   </button>
 );
 
+/* وميض بالـ CSS: مش بيتأثر بإعادة رندر الكمبوننت */
+const PULSE_CSS = `
+  @keyframes playPulse {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.9); opacity: 0; }
+  }
+  .play-pulse { animation: playPulse 2.4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .play-pulse { display: none; }
+  }
+`;
+
 const VideoCard = () => {
-  const reduceMotion = useReducedMotion();
   const wrapRef = useRef(null);
   const videoRef = useRef(null);
   const trackRef = useRef(null);
@@ -205,7 +213,9 @@ const VideoCard = () => {
           }
         />
 
-        {/* زر التشغيل الكبير: دائرة زجاجية بدون أي طبقة على الفيديو */}
+        <style>{PULSE_CSS}</style>
+
+        {/* زر التشغيل الكبير مع 3 موجات وميض */}
         <AnimatePresence>
           {!playing && (
             <motion.button
@@ -219,43 +229,27 @@ const VideoCard = () => {
               transition={{ duration: 0.35, ease: EASE }}
               className="group absolute inset-0 grid place-items-center focus:outline-none"
             >
-              <span className="relative grid h-[84px] w-[84px] place-items-center sm:h-[92px] sm:w-[92px]">
-                {/* موجتين ناعمتين بيتمددوا ويخفوا ورا الزر (عند البداية وعند الإيقاف) */}
-                {!reduceMotion &&
-                  [0, 1].map((i) => (
-                    <motion.span
-                      key={i}
-                      aria-hidden
-                      className="absolute inset-0 rounded-full border border-white/60"
-                      initial={{ scale: 1, opacity: 0.55 }}
-                      animate={{ scale: 1.7, opacity: 0 }}
-                      transition={{
-                        duration: 2.4,
-                        ease: "easeOut",
-                        repeat: Infinity,
-                        delay: i * 1.2,
-                      }}
-                    />
-                  ))}
-                {/* حلقة ثابتة أنعم */}
-                <span className="absolute inset-[-7px] rounded-full border border-white/25" />
-                {/* الدائرة: لون صريح بدون بلور */}
-                <motion.span
-                  animate={reduceMotion ? undefined : { scale: [1, 1.05, 1] }}
-                  transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity }}
-                  className="relative grid h-full w-full place-items-center rounded-full bg-white/95 text-[#231054] shadow-[0_10px_30px_-8px_rgba(0,0,0,0.4)] transition-colors duration-300 group-hover:bg-white group-focus-visible:ring-2 group-focus-visible:ring-white"
-                >
-                  {/* مثلث متوسّط بصرياً في الدائرة */}
-                  <svg viewBox="0 0 24 24" className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden>
+              <span className="relative grid h-[80px] w-[80px] place-items-center sm:h-[88px] sm:w-[88px]">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    aria-hidden
+                    className="play-pulse pointer-events-none absolute inset-0 rounded-full border-2 border-[#F5B82E]"
+                    style={{ animationDelay: `${i * -0.8}s` }}
+                  />
+                ))}
+
+                <span className="relative grid h-full w-full place-items-center rounded-full bg-[#F5B82E] text-[#231054] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.5)] transition duration-300 group-hover:scale-110 group-hover:bg-[#FFC84A] group-focus-visible:ring-4 group-focus-visible:ring-white">
+                  <svg viewBox="0 0 24 24" className="h-9 w-9 sm:h-10 sm:w-10" aria-hidden>
                     <polygon
-                      points="16.5,4.5 16.5,19.5 6.5,12"
+                      points="8.5,4.5 8.5,19.5 19,12"
                       fill="currentColor"
                       stroke="currentColor"
                       strokeWidth="2"
                       strokeLinejoin="round"
                     />
                   </svg>
-                </motion.span>
+                </span>
               </span>
             </motion.button>
           )}
@@ -355,23 +349,23 @@ const Values = () => {
           viewport={{ once: true, margin: "-60px" }}
         >
           <motion.div
-  variants={riseVariants}
-  className="mb-5 inline-flex items-center gap-2.5 rounded-full border-2 border-[#F5B82E] bg-[#231054] px-6 py-2.5 text-sm font-black text-[#F5B82E] shadow-[0_12px_28px_-10px_rgba(35,16,84,0.75)] sm:text-base"
->
-  <Sparkles size={18} className="text-[#F5B82E]" />
-  فلسفتنا في التعليم
-</motion.div>
+            variants={riseVariants}
+            className="mb-5 inline-flex items-center gap-2.5 rounded-full border-2 border-[#F5B82E] bg-[#231054] px-6 py-2.5 text-sm font-black text-[#F5B82E] shadow-[0_12px_28px_-10px_rgba(35,16,84,0.75)] sm:text-base"
+          >
+            <Sparkles size={18} className="text-[#F5B82E]" />
+            فلسفتنا في التعليم
+          </motion.div>
 
           <motion.h2
             variants={riseVariants}
-            className="text-[26px] font-black leading-[1.7] text-[#231054] sm:text-4xl lg:text-[38px]"
+            className="text-[26px] font-black leading-[1.55] text-[#231054] sm:text-4xl sm:leading-[1.55] lg:text-[38px] lg:leading-[1.55]"
           >
             ماذا يستفيد طفلك من الربط بين البرمجة وقصص الأنبياء؟
           </motion.h2>
 
           <motion.p
             variants={riseVariants}
-            className="mt-3 max-w-lg text-sm font-medium leading-[2.1] text-[#6B6880] sm:text-base"
+            className="mt-4 max-w-lg text-sm font-medium leading-[2.1] text-[#6B6880] sm:text-base"
           >
             في عهد أكاديمي الطفل من 5 الي 10 سنوات؛ بنهتم بشخصية الطفل
             وطريقة تفكيره وثقته بنفسه، جنب المهارات اللي بيتعلمها.
