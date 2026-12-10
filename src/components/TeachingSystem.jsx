@@ -26,7 +26,7 @@ const FONT = "'Cairo', system-ui, sans-serif";
 const POINTS = [
   { Icon: Target, title: "تركيز كامل", desc: "كل الانتباه لطفلك وحده طول الحصة." },
   { Icon: CalendarDays, title: "مواعيد", desc: "حضرتك كولي أمر اللي بتختار الموعد المناسب للكورس  ." },
-  { Icon: Zap, title: "سرعة مخصّصة", desc: "خطط تعليمية فردية حسب مستواه ومهاراته وميولة" },
+  { Icon: Zap, title: "سرعة مخصّصة", desc: "خطط تعليمية فردية حسب مستواه ومهاراته وميوله" },
   { Icon: Clapperboard, title: "بيحضر مرتين", desc: "حصة لايف + نسخة مسجّلة يراجع بيها." },
 ];
 

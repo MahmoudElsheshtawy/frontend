@@ -18,6 +18,7 @@ import myvTrim from "./myvTrim.mp4";
 import mainnnnnnu from "./mainnnnnnu.png";
 import scratchtt from "./scratchtt.png";
 import master5 from "./master5.jpeg";
+import Untitled from "./Untitled.webp";
 
 export const assets = {
 //   logoo,
@@ -25,6 +26,7 @@ export const assets = {
 //   hero_img,
 //   cart_icon,
   mainnnnnnu,
+  Untitled,
   myvTrim,
   master5,
 //   herooooo,

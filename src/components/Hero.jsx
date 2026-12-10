@@ -367,12 +367,17 @@ const HeroImage = () => (
     transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
     className="mx-auto w-full max-w-[420px]  sm:max-w-[520px] sm:px-0 lg:max-w-[600px] xl:max-w-[680px]"
   >
-    <img
-      src={assets.master5}
-      alt="طفل يتعلم البرمجة على اللابتوب"
-      draggable={false}
-      className="block h-auto w-full select-none rounded-2xl shadow-[0_8px_24px_-16px_rgba(45,20,105,0.18)] sm:rounded-3xl"
-    />
+  <img
+  src={assets.Untitled}
+  alt="طفل يتعلم البرمجة على اللابتوب"
+  draggable={false}
+  loading="eager"
+  fetchPriority="high"
+  decoding="async"
+  width={680}
+  height={680}
+  className="block h-auto w-full select-none rounded-2xl shadow-[0_8px_24px_-16px_rgba(45,20,105,0.18)] sm:rounded-3xl"
+/>
   </motion.div>
 );
 

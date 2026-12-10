@@ -33,11 +33,12 @@ const C = {
 
 const FONT = "'Cairo', sans-serif";
 const WHATSAPP = "https://wa.me/201121360736"; // واتساب الأكاديمية
+const PRICE_UNIT = "جنيه / لكل كورس";
 const COURSE_LABELS = ["الكورس الأول", "الكورس الثاني", "الكورس الثالث"];
 
 /* رابط واتساب برسالة جاهزة فيها بيانات الكورس المضغوط عليه */
 const buildWhatsAppLink = (course) => {
-  const { title, english, age, duration, sessions, price, unit } = course;
+  const { title, english, age, duration, sessions, price } = course;
 
   const message = `السلام عليكم 👋
 أنا مهتم بالاستفسار عن:
@@ -46,7 +47,7 @@ const buildWhatsAppLink = (course) => {
 👦 السن: ${age}
 📅 المدة: ${duration}
 ⏱️ عدد الحصص: ${sessions}
-💰 السعر: ${price} ${unit}
+💰 السعر: ${price} ${PRICE_UNIT}
 
 ممكن تفاصيل أكتر عن الكورس وطريقة الحجز والمواعيد المتاحة؟`;
 
@@ -186,7 +187,7 @@ const FOUNDATION = [
     duration: "3 شهور",
     sessions: "12 حصة",
     price: "4,332",
-    unit: "جنيه / الكورس",
+    unit: PRICE_UNIT,
     details: {
       intro:
         "كورس متكامل يُعرّف طفلك بعالم البرمجة عن طريق Scratch بأسلوب بسيط وتفاعلي يعتمد على التلعيب (Gamification)، فيصنع أكثر من 24 مشروعًا وألعابه الخاصة وينمو بإبداع وثقة.",
@@ -238,7 +239,7 @@ const FOUNDATION = [
     duration: "6 شهور (كورسين)",
     sessions: "24 حصة",
     price: "5,205",
-    unit: "جنيه / المسار",
+    unit: PRICE_UNIT,
     details: {
       intro:
         "رحلة عملية وتفاعلية يبدأ فيها الطالب من أساسيات Python ويتطور خطوة بخطوة حتى المفاهيم المتقدمة، مع تنمية التفكير المنطقي وحل المشكلات والتحليل.",
@@ -250,14 +251,8 @@ const FOUNDATION = [
         "خبرة عملية للمسابقات البرمجية",
       ],
       modules: [
-        {
-          name: "Python Basics",
-          text: "أساسيات Python — 3 شهور.",
-        },
-        {
-          name: "Advanced Python",
-          text: "التطبيقات والمشروعات والمفاهيم المتقدمة — 3 شهور.",
-        },
+        { name: "Python Basics", text: "أساسيات Python — 3 شهور." },
+        { name: "Advanced Python", text: "التطبيقات والمشروعات والمفاهيم المتقدمة — 3 شهور." },
       ],
       extras: [
         "مسابقة خاصة بين طلاب الأكاديمية بجوائز",
@@ -281,7 +276,7 @@ const SPECIALIZED = [
     duration: "3 شهور",
     sessions: "12 حصة",
     price: "5,997",
-    unit: "جنيه / الكورس",
+    unit: PRICE_UNIT,
     details: {
       intro:
         "رحلة إبداعية تجمع بين الفن والقيم، يتعلّم فيها الطالب مهارات الرسم الرقمي الحديثة من خلال قصص ملهمة لصحابة رسول الله ﷺ، ويحوّل دروسهم وقيمهم إلى أعمال فنية إبداعية.",
@@ -311,7 +306,7 @@ const SPECIALIZED = [
     duration: "3 كورسات",
     sessions: "12 حصة/كورس",
     price: "5,997",
-    unit: "جنيه / الكورس",
+    unit: PRICE_UNIT,
     details: {
       intro:
         "مسار تدريبي عملي يعلّم الطالب تطوير مواقع ويب حديثة من الأساسيات حتى بناء مواقع احترافية باستخدام أحدث التقنيات (Frameworks) — ومن أول يوم بيبني مواقع بإيده.",
@@ -322,18 +317,9 @@ const SPECIALIZED = [
         "تنمية التفكير المنطقي وحل المشكلات",
       ],
       modules: [
-        {
-          name: "HTML & CSS",
-          text: "بناء مواقع وتعلم أساسيات تصميم وتنسيق صفحات الويب.",
-        },
-        {
-          name: "HTML, CSS & JavaScript",
-          text: "إضافة التفاعل والحركة وبناء مشاريع ديناميكية.",
-        },
-        {
-          name: "Frameworks",
-          text: "تطوير مواقع متقدمة بأطر حديثة مثل React.",
-        },
+        { name: "HTML & CSS", text: "بناء مواقع وتعلم أساسيات تصميم وتنسيق صفحات الويب." },
+        { name: "HTML, CSS & JavaScript", text: "إضافة التفاعل والحركة وبناء مشاريع ديناميكية." },
+        { name: "Frameworks", text: "تطوير مواقع متقدمة بأطر حديثة مثل React." },
       ],
       footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
     },
@@ -348,7 +334,7 @@ const SPECIALIZED = [
     duration: "6 شهور (كورسين)",
     sessions: "12 حصة/كورس",
     price: "5,997",
-    unit: "جنيه / كل 3 شهور",
+    unit: PRICE_UNIT,
     details: {
       intro:
         "مسار عملي يتدرّج بالطالب من بناء أولى ألعابه باستخدام Python و Godot، ثم تطوير ألعاب أكثر احترافية باستخدام Unity، مع التركيز على بناء مشاريع حقيقية.",
@@ -359,14 +345,8 @@ const SPECIALIZED = [
         "بناء ألعاب حقيقية من أول يوم",
       ],
       modules: [
-        {
-          name: "Python + Godot",
-          text: "بناء ألعاب 2D و 3D بسيطة وتصميم الشخصيات والمراحل.",
-        },
-        {
-          name: "Unity",
-          text: "تطوير ألعاب احترافية وإنتاج لعبة متكاملة قابلة للنشر.",
-        },
+        { name: "Python + Godot", text: "بناء ألعاب 2D و 3D بسيطة وتصميم الشخصيات والمراحل." },
+        { name: "Unity", text: "تطوير ألعاب احترافية وإنتاج لعبة متكاملة قابلة للنشر." },
       ],
       extras: [
         "Portfolio يضم ألعاب الطالب ومشاريعه",
@@ -385,7 +365,7 @@ const SPECIALIZED = [
     duration: "6 شهور (كورسين)",
     sessions: "12 حصة/كورس",
     price: "5,997",
-    unit: "جنيه / كل 3 شهور",
+    unit: PRICE_UNIT,
     details: {
       intro:
         "مسار متكامل لتعلم تطوير تطبيقات الموبايل، يبدأ ببناء تطبيقات حقيقية بسهولة وسرعة باستخدام FlutterFlow، ثم التعمق في تطبيقات احترافية باستخدام Dart و Flutter.",
@@ -396,19 +376,10 @@ const SPECIALIZED = [
         "مخرجات حقيقية (تطبيقات جاهزة) للـ Portfolio",
       ],
       modules: [
-        {
-          name: "FlutterFlow",
-          text: "تصميم وتطوير تطبيقات احترافية بدون كود.",
-        },
-        {
-          name: "Flutter & Dart",
-          text: "تطوير تطبيقات احترافية باستخدام الكود.",
-        },
+        { name: "FlutterFlow", text: "تصميم وتطوير تطبيقات احترافية بدون كود." },
+        { name: "Flutter & Dart", text: "تطوير تطبيقات احترافية باستخدام الكود." },
       ],
-      extras: [
-        "بناء تطبيقين متكاملين",
-        "Portfolio قوي يعرض مشاريع الطالب",
-      ],
+      extras: ["بناء تطبيقين متكاملين", "Portfolio قوي يعرض مشاريع الطالب"],
       footnote: "حصص فردية (برايفت) · متاح التقسيط الشهري",
     },
     icon: <FlutterIcon />,
@@ -422,7 +393,7 @@ const SPECIALIZED = [
     duration: "6 شهور (كورسين)",
     sessions: "12 حصة/كورس",
     price: "5,997",
-    unit: "جنيه / كل 3 شهور",
+    unit: PRICE_UNIT,
     details: {
       intro:
         "مسار عملي يُعدّ الطالب ليصبح محلل بيانات (Data Analyst) قادرًا على جمع البيانات وتحليلها واكتشاف الأنماط واستخراج رؤى وتوصيات، مع مدخل تطبيقي لعالم الذكاء الاصطناعي (AI).",
@@ -435,14 +406,8 @@ const SPECIALIZED = [
         "عرض النتائج بشكل احترافي",
       ],
       modules: [
-        {
-          name: "Data Analysis Fundamentals",
-          text: "أساسيات تحليل البيانات — Excel/Sheets · SQL · Python.",
-        },
-        {
-          name: "Advanced Analysis & AI Intro",
-          text: "تحليل متقدم بـ Python ولوحات تفاعلية ومدخل للـ AI.",
-        },
+        { name: "Data Analysis Fundamentals", text: "أساسيات تحليل البيانات — Excel/Sheets · SQL · Python." },
+        { name: "Advanced Analysis & AI Intro", text: "تحليل متقدم بـ Python ولوحات تفاعلية ومدخل للـ AI." },
       ],
       extras: [
         "Portfolio يضم مشاريع وتقارير احترافية",
@@ -561,7 +526,7 @@ const CourseCard = ({ course, index, onOpen }) => {
         <div className="min-w-0 flex-1">
           <span
             dir="ltr"
-            className="block text-start text-xs font-extrabold leading-none sm:text-[11px]"
+            className="block text-start text-xs font-extrabold leading-none sm:text-[17px]"
             style={{ color: t.accent }}
           >
             {english}
@@ -962,7 +927,7 @@ const Tracks = () => {
               style={{ color: C.text }}
               className="mx-auto mt-3 max-w-xl text-xs font-semibold leading-8 sm:text-sm"
             >
-              رحلة على مرحلتين: نبدأ بالتأسيس، وبعدها يختار طفلك مساره المتخصص — اضغط
+              رحلة على مرحلتين: نبدأ بالتأسيس، وبعدها يختار  مساره التخصص — اضغط
               "اعرف المزيد" لكل التفاصيل والأسعار.
             </motion.p>
           </div>
