@@ -14,7 +14,7 @@ const INSTAGRAM_HANDLE = "3hd_academy";
 const INSTAGRAM_LINK = "https://instagram.com/3hd_academy";
 const FACEBOOK_NAME = "عهد أكاديمي";
 const FACEBOOK_LINK = "https://www.facebook.com/share/1AfSq4jBfw";
-const EMAIL = "ahdacademy123321@gmail.com";
+const EMAIL = "info@ahdacademy-tech.com";
 
 /* ---------- بيانات المطوّر ---------- */
 const DEV_NAME = "Mahmoud_ElSheShtawy";
