@@ -1304,7 +1304,7 @@ const Navbar = () => {
           {/* شمال: الروابط + زرار التسجيل + المنيو (موبايل)
               الترتيب في RTL: أول عنصر = أيمن. فالزرار الأخير هو أقصى الشمال.
               ديسكتوب: المجموعة كلها تتحرك 60px شمال (قلّل الرقم لو عايزها يمين أكتر) */}
-         <div className=" flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:translate-x-16 lg:gap-6 xl:gap-">            {/* روابط الديسكتوب */}
+         <div className=" flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:translate-x-16 lg:gap-6">            {/* روابط الديسكتوب */}
             <ul className=" hidden min-w-0 items-center gap-4 lg:flex xl:gap-10">
               {links.map((item) => (
                 <li key={item.name}>

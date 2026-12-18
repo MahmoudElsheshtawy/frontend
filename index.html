@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- العنوان: حروف عادية فقط (بدون حروف زخرفية) وفيه الاسم بالعربي والإنجليزي -->
     <title>عهد أكاديمي | AHD Academy - تعليم البرمجة للأطفال</title>
     <meta
       name="description"
@@ -16,15 +15,11 @@
 
     <link rel="icon" type="image/jpeg" href="/favicon.jpeg" />
 
-    <!-- الخط -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <!-- الخط Cairo بيتحمّل محلياً من main.jsx عبر @fontsource، فمفيش Google Fonts هنا -->
 
-    <!-- المعاينة عند مشاركة الرابط -->
+    <!-- preload لصورة الهيرو: فكّ التعليق وعدّل المسار بعد ما تحط الصورة في public -->
+    <!-- <link rel="preload" as="image" href="/hero.webp" fetchpriority="high" /> -->
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="عهد أكاديمي | AHD Academy" />
     <meta property="og:locale" content="ar_AR" />
@@ -37,7 +32,6 @@
     <meta property="og:image" content="https://www.ahdacademy-tech.com/logo.jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- بيانات منظمة تساعد جوجل يفهم إن ده اسم أكاديمية -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -54,7 +48,6 @@
   <body>
     <div id="root"></div>
 
-    <!-- محتوى بسيط لمحركات البحث اللي مبتشغّلش JavaScript -->
     <noscript>
       <h1>عهد أكاديمي | AHD Academy</h1>
       <p>أكاديمية لتعليم البرمجة للأطفال: Scratch وPython والفن الرقمي وتطوير الألعاب والتطبيقات والويب.</p>
