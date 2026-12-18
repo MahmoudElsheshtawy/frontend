@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, User, Users, Phone, CalendarDays } from "lucide-react";
 
-import heroImg from "../assets/frontend_assets/untitled.webp";
+import heroImg from "../assets/frontend_assets/Untitled.webp";
 
 const WHATSAPP_NUMBER = "201121360736";
 
