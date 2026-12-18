@@ -14,7 +14,7 @@
 import logoooooooooo from "./logoooooooooo.png";
 // import herooooo from "./herooooo.jpg";
 import logowhite from "./logowhite.png";
-import myvTrim from "./myvTrim.mp4";
+// import myvTrim from "./myvTrim.mp4";
 import mainnnnnnu from "./mainnnnnnu.png";
 import scratchtt from "./scratchtt.png";
 import master5 from "./master5.jpeg";
@@ -27,7 +27,7 @@ export const assets = {
 //   cart_icon,
   mainnnnnnu,
   Untitled,
-  myvTrim,
+  // myvTrim,
   master5,
 //   herooooo,
 //   ggggg,

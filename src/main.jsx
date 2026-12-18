@@ -10,6 +10,7 @@
 // );
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+
 import "@fontsource/cairo/arabic-400.css";
 import "@fontsource/cairo/arabic-600.css";
 import "@fontsource/cairo/arabic-800.css";

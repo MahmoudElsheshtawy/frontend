@@ -1388,7 +1388,7 @@ const Navbar = () => {
               </button>
             ))}
 
-            {pageLinks.map((item) => (
+            {/* {pageLinks.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
@@ -1402,7 +1402,7 @@ const Navbar = () => {
               >
                 {item.name}
               </Link>
-            ))}
+            ))} */}
           </nav>
 
           <div className="mt-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[400px]:px-5">

@@ -14,14 +14,13 @@ import {
   Maximize,
   Minimize,
 } from "lucide-react";
-import { assets } from "../assets/frontend_assets/assets";
 
 const EASE = [0.25, 0.1, 0.25, 1];
 const FONT = "'Cairo', sans-serif";
 
 /* ====== غيّر الفيديو من هنا ====== */
-const VIDEO_SRC = assets.myvTrim; // الفيديو من ملف assets (زي كمبوننت About)
-const VIDEO_POSTER = ""; // صورة الغلاف (اختياري)
+const VIDEO_SRC = "/video/intro.mp4"; // الملف في public/video/intro.mp4
+const VIDEO_POSTER = ""; // صورة الغلاف (اختياري)، مثال: "/video-poster.webp"
 
 const POINTS = [
   {
@@ -117,6 +116,19 @@ const VideoCard = () => {
     return () => document.removeEventListener("fullscreenchange", onFs);
   }, []);
 
+  /* لو الميتاداتا اتحمّلت قبل ما React يربط الـ handlers */
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v && Number.isFinite(v.duration) && v.duration > 0) {
+      setDuration(v.duration);
+    }
+  }, []);
+
+  const readDuration = (v) => {
+    const d = v.duration;
+    setDuration(Number.isFinite(d) && d > 0 ? d : 0);
+  };
+
   const togglePlay = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -147,14 +159,31 @@ const VideoCard = () => {
     }
   };
 
+  const seekTo = (time) => {
+    const v = videoRef.current;
+    if (!v) return;
+    const d = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : duration;
+    if (!d) return;
+    const t = Math.min(d, Math.max(0, time));
+    v.currentTime = t;
+    setCurrent(t);
+  };
+
   const seekFromEvent = (e) => {
     const v = videoRef.current;
     const track = trackRef.current;
-    if (!v || !track || !duration) return;
+    if (!v || !track) return;
+
+    /* لو المدة لسه ما اتحمّلتش، حمّل الميتاداتا */
+    if (!duration && (!Number.isFinite(v.duration) || v.duration <= 0)) {
+      v.load();
+      return;
+    }
+
     const rect = track.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    v.currentTime = ratio * duration;
-    setCurrent(v.currentTime);
+    const d = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : duration;
+    seekTo(ratio * d);
   };
 
   const onTrackDown = (e) => {
@@ -166,14 +195,33 @@ const VideoCard = () => {
     if (e.buttons === 1) seekFromEvent(e);
   };
 
+  const onTrackUp = (e) => {
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
   const onTrackKey = (e) => {
     const v = videoRef.current;
     if (!v) return;
-    if (e.key === "ArrowRight") v.currentTime = Math.min(duration, v.currentTime + 5);
-    if (e.key === "ArrowLeft") v.currentTime = Math.max(0, v.currentTime - 5);
+    const now = v.currentTime;
+
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      seekTo(now + 5);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      seekTo(now - 5);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      seekTo(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      seekTo(duration);
+    }
   };
 
-  const progress = duration ? (current / duration) * 100 : 0;
+  const progress = duration ? Math.min(100, (current / duration) * 100) : 0;
   /* الأدوات ثابتة تحت الفيديو طول ما الفيديو اتشغّل */
   const controlsVisible = started;
 
@@ -203,9 +251,13 @@ const VideoCard = () => {
             setPlaying(false);
             setStarted(false);
             if (videoRef.current) videoRef.current.currentTime = 0;
+            setCurrent(0);
           }}
-          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+          onLoadedMetadata={(e) => readDuration(e.currentTarget)}
+          onDurationChange={(e) => readDuration(e.currentTarget)}
           onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
+          onSeeking={(e) => setCurrent(e.currentTarget.currentTime)}
+          onSeeked={(e) => setCurrent(e.currentTarget.currentTime)}
           className={
             fullscreen
               ? "block h-full w-full cursor-pointer object-contain"
@@ -270,9 +322,11 @@ const VideoCard = () => {
             aria-label="موضع الفيديو"
             aria-valuemin={0}
             aria-valuemax={Math.round(duration) || 0}
-            aria-valuenow={Math.round(current)}
+            aria-valuenow={Math.round(current) || 0}
             onPointerDown={onTrackDown}
             onPointerMove={onTrackMove}
+            onPointerUp={onTrackUp}
+            onPointerCancel={onTrackUp}
             onKeyDown={onTrackKey}
             className="group/track relative mx-1 flex h-4 cursor-pointer touch-none items-center focus:outline-none"
           >

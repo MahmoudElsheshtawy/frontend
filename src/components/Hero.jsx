@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, User, Users, Phone, CalendarDays } from "lucide-react";
 
-import heroImg from "../assets/frontend_assets/Untitled.webp";
+// import heroImg from "../assets/frontend_assets/Untitled.webp";
 
 const WHATSAPP_NUMBER = "201121360736";
 
@@ -24,19 +24,18 @@ const EASE = [0.25, 0.1, 0.25, 1];
    HERO IMAGE (CSS animation: نفس الشكل، بدون انتظار JS)
 ================================ */
 const HeroImage = () => (
-  <div className="mx-auto w-full max-w-[420px] animate-heroImg motion-reduce:animate-none sm:max-w-[520px] sm:px-0 lg:max-w-[600px] xl:max-w-[680px]">
-    <img
-      src={heroImg}
-      alt="طفل يتعلم البرمجة على اللابتوب"
-      draggable={false}
-      loading="eager"
-      fetchPriority="high"
-      decoding="async"
-      width={680}
-      height={680}
-      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 520px, 680px"
-      className="block h-auto w-full select-none rounded-2xl shadow-[0_8px_24px_-16px_rgba(45,20,105,0.18)] sm:rounded-3xl"
-    />
+  <div className="mx-auto w-full max-w-[420px] sm:max-w-[520px] lg:max-w-[600px] xl:max-w-[680px]">
+ <img
+  src="/hero.webp"
+  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 520px, 680px"
+  alt="طفل يتعلم البرمجة على اللابتوب"
+  draggable={false}
+  fetchPriority="high"
+  decoding="async"
+  width={800}
+  height={800}
+  className="block h-auto w-full select-none rounded-2xl shadow-[0_8px_24px_-16px_rgba(45,20,105,0.18)] sm:rounded-3xl"
+/>
   </div>
 );
 
